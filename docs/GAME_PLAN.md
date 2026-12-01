@@ -313,6 +313,27 @@ A Tier 2 case needs roughly: 25 to 40 images, 60 to 120 voiced lines, 8 to 15 vi
 
 ---
 
+### 8.7 Measured asset prices (ElevenLabs estimates, no credits spent)
+
+Priced with the estimate option on the connected ElevenLabs workspace. These are quotes for default settings, not final bills, and retries multiply them.
+
+| Asset | Model | Credits | Approx. cost |
+|---|---|---|---|
+| One video clip | Seedance 2.5 | about 14,000 | $2.77 |
+| One photorealistic image | Seedream 5 Pro | about 820 | $0.16 |
+| One voiced line (about 30 words) | Eleven v4 | about 180 | $0.04 |
+
+What this means:
+
+- The workspace is on the Pro tier with 500,000 credits a month. One video clip is almost 3% of that, so **video is rationed**: the tutorial case is budgeted at 4 clips plus an intro.
+- Rough generation budget for the pilot case (14 images, 4 clips, an intro, 30 lines, interview loops), allowing two attempts per asset: 200,000 to 250,000 credits, in the range of $40 to $50.
+- A full Tier 2 case with 12 clips would not fit in one month of the current plan alongside other work. Volume production needs a higher tier or pay as you go credits.
+- Live AI interview minutes are billed separately and are still unmeasured.
+
+The first case file is at `content/cases/case-001/case.json`.
+
+---
+
 ## 9. Legal, ethics and store compliance
 
 This section decides whether the game can ship, so it is part of the design and not an afterthought.

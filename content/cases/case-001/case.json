@@ -1,0 +1,258 @@
+{
+  "schema_version": "0.1",
+  "id": "case-001",
+  "title": { "en": "The Quiet House", "es": "La Casa en Silencio" },
+  "type": "closed",
+  "tier": 1,
+  "estimated_minutes": 30,
+  "setting": { "place": "Harlow Bay, a fictional coastal suburb", "period": "present day, late March" },
+  "content_advisory": ["violence", "crime scene imagery", "infidelity"],
+  "disclaimer": {
+    "en": "Inspired by real events. Names, places, dates and details have been changed. All people shown are fictional. Images, video and voices are AI generated.",
+    "es": "Inspirado en hechos reales. Se han cambiado nombres, lugares, fechas y detalles. Todas las personas mostradas son ficticias. Las imagenes, videos y voces son generados por IA."
+  },
+
+  "source_case": {
+    "name": "Snyder and Gray case, Queens, New York, 1927",
+    "disclose_in_debrief": true,
+    "why_safe": "Historic case, almost 100 years old, all parties deceased, tried in open court.",
+    "facts": [
+      { "fact": "A husband was killed in his bedroom in the early hours of March 20, 1927, after the couple returned from a party.", "status": "verified" },
+      { "fact": "The wife said robbers attacked them, and the scene was staged as a burglary.", "status": "verified" },
+      { "fact": "Detectives found little sign of a break in.", "status": "verified" },
+      { "fact": "The jewelry reported stolen was found hidden under her mattress.", "status": "verified" },
+      { "fact": "A sash weight, the apparent weapon, was found in the basement.", "status": "verified" },
+      { "fact": "A pin with the initials J.G. was found on the bedroom floor, and her address book held an entry for a man with those initials.", "status": "verified" },
+      { "fact": "When asked about him she replied 'Has he confessed?'", "status": "verified" },
+      { "fact": "Wife and lover each blamed the other at trial. Both were convicted.", "status": "verified" },
+      { "fact": "The motive involved a life insurance policy with a double indemnity clause.", "status": "verified", "note": "Policy amounts and how it was signed not yet confirmed." },
+      { "fact": "The lover claimed to be in a hotel in another city, a friend helped fake the alibi, and a train ticket undid it.", "status": "to_verify", "note": "From general knowledge of the case, not confirmed against a source in this research pass." }
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Ruth_Snyder",
+      "https://encyclopedia.com/law/law-magazines/ruth-snyder-judd-gray-trial-1927",
+      "https://www.history.com/articles/double-indemnity-1920s-murder-crime-tabloids",
+      "https://daily.jstor.org/historys-most-notorious-true-crime-story"
+    ],
+    "changes_made": [
+      "Moved from 1927 New York to a fictional present day town.",
+      "All names, jobs and physical descriptions changed.",
+      "The couple's child removed from the story.",
+      "Weapon changed. Phone, hotel key card and digital insurance evidence are fictional modern equivalents.",
+      "An innocent third suspect added for gameplay."
+    ]
+  },
+
+  "synopsis_internal": "Laura Hale and her lover Graham Pike kill her husband Martin for a life insurance payout that doubles on violent death, then stage a burglary. Graham fakes an alibi at a hotel 280 km away with help from a friend. The player takes apart the burglary story, finds the lover through Laura's phone, breaks the alibi, and charges both.",
+
+  "characters": [
+    {
+      "id": "martin_hale", "role": "victim", "name": "Martin Hale", "age": 46,
+      "bio": "Marine surveyor. Quiet, routine driven, hard of hearing in one ear.",
+      "look": "Tall, thinning brown hair, weathered face. Shown only in life, in a framed photo and ID picture."
+    },
+    {
+      "id": "laura_hale", "role": "suspect", "guilty": true, "name": "Laura Hale", "age": 38,
+      "bio": "Victim's wife. Part time office manager at a dental clinic.",
+      "look": "Slim, shoulder length dark blonde hair, pale, grey cardigan over a nightshirt on the morning of the crime.",
+      "voice": "Female, late thirties, soft and controlled, speeds up when lying, flat when describing the attack."
+    },
+    {
+      "id": "graham_pike", "role": "suspect", "guilty": true, "name": "Graham Pike", "age": 41,
+      "bio": "Regional sales rep for a medical uniform company. Married. Travels weekly.",
+      "look": "Medium build, neat dark hair with grey at the temples, glasses, grey sweater.",
+      "voice": "Male, early forties, polite salesman warmth that thins out under pressure, nervous throat clearing."
+    },
+    {
+      "id": "owen_tate", "role": "witness", "name": "Owen Tate", "age": 43,
+      "bio": "Graham's old college friend, lives in Port Ansel. Agreed to cover for what he thought was an affair.",
+      "look": "Heavyset, beard, work jacket.",
+      "voice": "Male, forties, friendly and talkative, becomes quiet and short when frightened."
+    },
+    {
+      "id": "victor_sorn", "role": "suspect", "guilty": false, "name": "Victor Sorn", "age": 52,
+      "bio": "Boatyard owner. Martin's survey report cost him a sale last month and they argued in public.",
+      "look": "Broad, sunburnt, grey crew cut, oil stained hands.",
+      "voice": "Male, fifties, gruff, impatient, blunt but consistent."
+    },
+    {
+      "id": "ines_calder", "role": "witness", "name": "Ines Calder", "age": 67,
+      "bio": "Neighbor across the street. Light sleeper.",
+      "look": "Small, silver hair, reading glasses on a chain.",
+      "voice": "Female, sixties, precise, slightly offended at being doubted."
+    },
+    {
+      "id": "mentor", "role": "mentor", "name": "Sgt. Ray Okafor", "age": 58,
+      "bio": "The player's veteran partner. Delivers briefings and hints by phone.",
+      "voice": "Male, late fifties, deep, dry humor, patient."
+    }
+  ],
+
+  "truth_timeline": [
+    { "t": "3 months before", "event": "Laura takes out a 600,000 life policy on Martin with a violent death rider that doubles it. The e-signature is made from her own tablet." },
+    { "t": "2 days before, 17:20", "event": "Graham buys a steel trailer hitch pin at Dunmore Hardware in Port Ansel. Paid by card through his loyalty account." },
+    { "t": "Sat 18:05", "event": "Graham checks in at the Calloway Hotel, Port Ansel, 280 km from Harlow Bay." },
+    { "t": "Sat 21:10", "event": "Last key card entry to Graham's room. He leaves by the service stairs and drives a rental car south." },
+    { "t": "Sat 21:30", "event": "Owen eats alone at Brasa Grill, then goes to the hotel room, messes the bed and hangs the Do Not Disturb sign." },
+    { "t": "Sat 23:40", "event": "Martin and Laura return home from a dinner party." },
+    { "t": "Sun 00:55", "event": "Laura unlocks the back door from inside. Text to contact 'Gwen Salon': 'asleep'." },
+    { "t": "Sun 01:10 to 01:40", "event": "Martin is struck in his sleep. The pair empty drawers, hide the jewelry, and Graham ties Laura's wrists loosely." },
+    { "t": "Sun 01:52", "event": "Ines Calder sees a small white car leave the alley behind the house with its lights off." },
+    { "t": "Sun 05:15", "event": "Highway toll camera records the rental car northbound, 60 km from Port Ansel." },
+    { "t": "Sun 07:40", "event": "Graham enters his hotel room with his key card." },
+    { "t": "Sun 07:48", "event": "Laura calls emergency services." }
+  ],
+
+  "evidence": [
+    { "id": "ev_911", "name": "Emergency call recording", "type": "audio", "chapter": 1, "content_level": 0,
+      "detail": "Laura says two men hit her 'hours ago'. Calm until the operator asks if her husband is breathing." },
+    { "id": "ev_scene_bedroom", "name": "Master bedroom, scene photo", "type": "image", "chapter": 1, "content_level": 2,
+      "detail": "Victim in bed under a sheet, drawers pulled out.",
+      "protected_alt": "Forensic sketch of the room layout with a written description." },
+    { "id": "ev_backdoor", "name": "Back door and lock", "type": "image", "chapter": 1, "content_level": 0,
+      "detail": "No damage to frame or lock. Deadbolt is the thumb turn type, only opened from inside.", "hidden_detail": "Zoom: no scratches on the outside cylinder." },
+    { "id": "ev_drawers", "name": "Emptied drawers", "type": "image", "chapter": 1, "content_level": 0,
+      "detail": "Drawers pulled out and stacked neatly. Martin's wallet with cash sits untouched on the dresser." },
+    { "id": "ev_bindings", "name": "Cord from Laura's wrists", "type": "image", "chapter": 1, "content_level": 0,
+      "detail": "Curtain cord from the guest room. Paramedic note: loose enough to slip a hand out, no marks on the skin." },
+    { "id": "ev_paramedic", "name": "Paramedic report", "type": "document", "chapter": 1, "content_level": 0,
+      "detail": "No head wound, no swelling, pupils normal. Not consistent with six hours unconscious from a blow." },
+    { "id": "ev_jewelry", "name": "Towel under guest room mattress", "type": "image", "chapter": 1, "content_level": 0,
+      "detail": "Found only if the player searches the guest room. Holds every item on Laura's stolen property list." },
+    { "id": "ev_stolen_list", "name": "Stolen property list", "type": "document", "chapter": 1, "content_level": 0,
+      "detail": "Written by Laura at 09:30. Watch, two rings, a bracelet." },
+    { "id": "ev_hitch_pin", "name": "Steel hitch pin, basement toolbox", "type": "image", "chapter": 2, "content_level": 1,
+      "detail": "Wiped and dusted with fireplace ash. Lab finds blood in the thread. The Hales own no trailer.", "lab": { "request": "blood and prints", "delay_minutes": 20, "result": "Blood matches victim. No prints. Dunmore Hardware price sticker residue." } },
+    { "id": "ev_policy", "name": "Life insurance policy", "type": "document", "chapter": 2, "content_level": 0,
+      "detail": "600,000, doubles on violent death. Started three months ago. Beneficiary: Laura Hale." },
+    { "id": "ev_policy_audit", "name": "Insurer e-signature audit log", "type": "document", "chapter": 2, "content_level": 0,
+      "detail": "Signed on a tablet registered to Laura. Confirmation emails went to an address created the same day, not Martin's." },
+    { "id": "ev_phone_laura", "name": "Laura Hale's phone", "type": "device", "chapter": 2, "content_level": 0,
+      "warrant": { "requires_any_two": ["ev_jewelry", "ev_paramedic", "ev_backdoor", "ev_policy"] },
+      "unlock": { "code": "0914", "clue": "Wedding date on the framed invitation in the hallway photo: September 14." } },
+    { "id": "ev_calder_statement", "name": "Neighbor statement", "type": "statement", "chapter": 2, "content_level": 0,
+      "detail": "Small white car left the back alley at 01:52 with no lights. One person inside." },
+    { "id": "ev_hotel_keycard", "name": "Calloway Hotel key card log", "type": "document", "chapter": 3, "content_level": 0,
+      "detail": "Room 412. Entries at 18:05, 21:10, then nothing until 07:40." },
+    { "id": "ev_hotel_cctv", "name": "Hotel service stair camera", "type": "video", "chapter": 3, "content_level": 0,
+      "detail": "21:14, a man in a cap and glasses leaves by the service door carrying a sports bag." },
+    { "id": "ev_brasa_receipt", "name": "Brasa Grill receipt", "type": "document", "chapter": 3, "content_level": 0,
+      "detail": "Table for one, 21:30, paid by Owen Tate's card." },
+    { "id": "ev_rental", "name": "Car rental agreement", "type": "document", "chapter": 3, "content_level": 0,
+      "detail": "White compact, rented by G. Pike on Friday, returned Sunday with 590 km added." },
+    { "id": "ev_toll", "name": "Toll camera image", "type": "image", "chapter": 3, "content_level": 0,
+      "detail": "Sunday 05:15, northbound. Plate matches the rental." },
+    { "id": "ev_hardware", "name": "Dunmore Hardware purchase record", "type": "document", "chapter": 3, "content_level": 0,
+      "detail": "Hitch pin, loyalty account of Graham Pike, two days before the killing." }
+  ],
+
+  "phone": {
+    "evidence_id": "ev_phone_laura",
+    "apps": {
+      "messages": [
+        { "thread": "Martin", "items": ["Sat 16:02 Martin: Leaving the yard now. Do we need wine for tonight?", "Sat 16:05 Laura: Already got it."] },
+        { "thread": "Gwen Salon", "note": "Thread looks empty. Lab recovery restores it after 15 minutes.", "recovered": [
+          "Thu 17:41 Gwen Salon: Got it. Heavier than I thought.",
+          "Fri 12:10 Laura: He signed nothing and knows nothing. Stop worrying.",
+          "Sat 18:20 Gwen Salon: Checked in. O is set for dinner.",
+          "Sun 00:55 Laura: asleep",
+          "Sun 00:56 Laura: back door"
+        ], "clip_id": "ev_msgs_gwen" }
+      ],
+      "calls": [
+        { "contact": "Gwen Salon", "pattern": "41 calls in 30 days, most on weekdays between 13:00 and 14:00. Salon opening hours on its website: closed Mondays, yet 6 calls fall on Mondays.", "clip_id": "ev_calls_gwen" }
+      ],
+      "contacts": [ { "name": "Gwen Salon", "number_owner_lookup": "Registered to Graham Pike, Port Ansel", "clip_id": "ev_contact_gwen" } ],
+      "photos": [
+        { "desc": "Selfie in a hotel mirror, a man's jacket and glasses on the chair behind her", "meta": "5 weeks ago, Port Ansel", "content_level": 0, "clip_id": "ev_photo_hotel" }
+      ],
+      "browser": [ "how long does life insurance take to pay out", "violent death rider meaning", "can you tell if someone was unconscious" ],
+      "email": [ { "from": "Northgate Life", "subject": "Your policy is active", "note": "Sent to an address that is not Martin's", "clip_id": "ev_email_policy" } ],
+      "location_history": [ { "desc": "Phone never left the house between Sat 23:40 and Sun 07:48, and was unlocked 9 times between 00:50 and 02:05", "clip_id": "ev_phone_awake" } ]
+    }
+  },
+
+  "interviews": [
+    {
+      "character": "laura_hale", "available_from_chapter": 1,
+      "opening_state": "Shaken, cooperative, wants to be seen as a victim.",
+      "public_story": "Two men were in the hallway when she got up for water around 01:00. One hit her. She woke tied up at dawn and found Martin.",
+      "knows": ["House layout", "Martin's routine and hearing problem", "The dinner party guests"],
+      "lies": ["She was unconscious all night", "Jewelry was stolen", "She knows nobody in Port Ansel", "Gwen is her hairdresser"],
+      "secrets": [
+        { "id": "s_laura_awake", "reveal_when_presented": ["ev_paramedic", "ev_phone_awake"], "says": "Admits she was awake but 'too frightened to move'." },
+        { "id": "s_laura_jewelry", "reveal_when_presented": ["ev_jewelry"], "says": "Claims she hid the jewelry weeks ago and forgot. Composure drops sharply." },
+        { "id": "s_laura_graham", "reveal_when_presented": ["ev_contact_gwen", "ev_msgs_gwen"], "says": "Asks: 'What did he tell you?' before the player has said Graham was questioned." },
+        { "id": "s_laura_blame", "requires": ["s_laura_graham"], "reveal_when_presented": ["ev_hardware", "ev_toll"], "says": "Says Graham planned everything and she was afraid of him." }
+      ],
+      "composure": { "start": 80, "loses_on": "contradiction backed by evidence", "gains_on": "accusation without evidence", "shutdown_below": 0, "shutdown_line": "I want a lawyer." },
+      "never_says": ["A full confession to striking Martin", "Anything about events she was not present for"]
+    },
+    {
+      "character": "graham_pike", "available_from_chapter": 3,
+      "opening_state": "Helpful, mildly puzzled about why he is being asked.",
+      "public_story": "He was in Port Ansel for a Monday client meeting. Dinner with Owen Tate, then asleep in room 412 by 23:00. He knows Laura only as a customer contact at a dental clinic.",
+      "lies": ["He never left the hotel", "He had dinner with Owen", "He barely knows Laura", "He has never been to Harlow Bay"],
+      "secrets": [
+        { "id": "s_graham_affair", "reveal_when_presented": ["ev_photo_hotel", "ev_calls_gwen"], "says": "Admits the affair, begs for discretion because of his wife." },
+        { "id": "s_graham_left", "reveal_when_presented": ["ev_hotel_keycard", "ev_hotel_cctv", "ev_toll"], "says": "Admits he drove down 'only to talk to her'." },
+        { "id": "s_graham_blame", "requires": ["s_graham_left"], "reveal_when_presented": ["ev_hardware", "ev_hitch_pin"], "says": "Says Laura struck Martin and he only helped afterwards." }
+      ],
+      "composure": { "start": 90, "shutdown_below": 0, "shutdown_line": "I think I should stop talking now." }
+    },
+    {
+      "character": "owen_tate", "available_from_chapter": 3,
+      "opening_state": "Cheerful, rehearsed.",
+      "public_story": "Dinner with Graham at Brasa Grill until 23:00, walked him back to the hotel.",
+      "secrets": [
+        { "id": "s_owen_cover", "reveal_when_presented": ["ev_brasa_receipt"], "says": "Admits he ate alone and messed up the hotel bed. He thought he was covering for an affair." },
+        { "id": "s_owen_bag", "requires": ["s_owen_cover"], "says": "Graham asked him to keep a sports bag in his garage on Sunday. It is still there." }
+      ],
+      "composure": { "start": 60 }
+    },
+    {
+      "character": "victor_sorn", "available_from_chapter": 2,
+      "opening_state": "Angry at being suspected.",
+      "public_story": "He argued with Martin, yes. He was at his boatyard all night fixing a bilge pump before a Sunday launch.",
+      "truth": "Innocent. Yard security camera and a 02:10 call to a parts supplier's emergency line confirm it.",
+      "secrets": [ { "id": "s_sorn_alibi", "reveal_on_question_about": "proof of where he was", "says": "Offers the yard camera footage and the call record." } ]
+    },
+    {
+      "character": "ines_calder", "available_from_chapter": 2,
+      "public_story": "Saw a small white car leave the alley at 01:52, lights off. Knows the time because her clock projects it on the ceiling.",
+      "extra_on_good_questions": ["She has seen the same car parked in the alley on two weekday afternoons this month."]
+    }
+  ],
+
+  "solution_graph": [
+    { "step": 1, "deduction": "Nobody broke in.", "needs": ["ev_backdoor", "ev_drawers"],
+      "hints": ["Look at how they got in.", "Compare the back door lock with a normal burglary. Then look at what was left on the dresser.", "The deadbolt only opens from inside and the cash was not taken. Someone inside let the killer in."] },
+    { "step": 2, "deduction": "Laura's account of the night is false.", "needs": ["ev_paramedic", "ev_bindings", "ev_jewelry"],
+      "hints": ["Her story has a medical problem.", "Read the paramedic report, then search the rooms the 'burglars' did not touch.", "She has no head injury, the cord was loose, and the stolen jewelry is under the guest room mattress."] },
+    { "step": 3, "deduction": "There is a money motive Martin did not know about.", "needs": ["ev_policy", "ev_policy_audit"],
+      "hints": ["Who gains from this death?", "Ask the insurer how the policy was signed.", "The policy was signed on Laura's tablet and the emails went to an address Martin never used."] },
+    { "step": 4, "deduction": "Laura had a partner: 'Gwen Salon' is Graham Pike.", "needs": ["ev_phone_laura", "ev_contact_gwen", "ev_msgs_gwen"],
+      "hints": ["You have enough for a warrant on her phone.", "One contact gets far too many calls for what it claims to be. Send the phone to the lab.", "The salon number belongs to Graham Pike, and the recovered messages show them planning the night."] },
+    { "step": 5, "deduction": "Graham's alibi is fake.", "needs": ["ev_hotel_keycard", "ev_brasa_receipt", "ev_toll"],
+      "hints": ["A hotel knows more about its guests than they think.", "Check when room 412 was opened, and who paid for dinner.", "The room was empty from 21:10 to 07:40, Owen ate alone, and the rental car was on the highway at 05:15."] },
+    { "step": 6, "deduction": "Graham brought the weapon.", "needs": ["ev_hitch_pin", "ev_hardware"],
+      "hints": ["One object in that basement does not belong to the house.", "The lab found a sticker mark on it. Find the shop.", "Graham bought the hitch pin two days earlier with his loyalty account."] }
+  ],
+
+  "accusation": {
+    "correct": { "suspects": ["laura_hale", "graham_pike"], "motive": "Insurance payout and the affair", "means": "ev_hitch_pin", "opportunity": ["ev_backdoor", "ev_toll"] },
+    "partial": { "only_one_named": "The prosecutor accepts the charge but asks who opened the door, or who drove the car. 60 percent score." },
+    "wrong": { "victor_sorn": "Rejected. His yard camera clears him and the player loses XP per difficulty rules." }
+  },
+
+  "debrief": {
+    "what_happened": "Both planned it. Laura opened the door and Graham struck Martin. Each then tried to put the blow on the other.",
+    "real_case_note": "This case was inspired by a 1927 New York murder in which a wife and her lover killed her husband for insurance money and staged a burglary. Investigators found the 'stolen' jewelry under a mattress and little sign of a break in. Both were convicted.",
+    "fact_vs_reconstruction": "Real: staged burglary, hidden jewelry, weapon in the basement, insurance motive, the two blaming each other. Invented: every name, the town, the phone, the hotel records, the neighbor, and the innocent suspect."
+  },
+
+  "assets_needed": {
+    "images": 14, "video_clips": 4, "intro_video": 1, "voiced_lines_prerendered": 30, "designed_voices": 6, "sfx": 6, "music_cues": 2,
+    "interview_idle_loops": ["laura_hale: calm, anxious, defensive", "graham_pike: calm, anxious, defensive", "owen_tate: calm, anxious"]
+  }
+}
