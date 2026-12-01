@@ -45,8 +45,9 @@ Briefing -> Collect -> Examine -> Interview -> Connect -> Theorize -> Accuse/Sub
 
 - **Case desk.** The home of each case: file folder, evidence locker, contact list, map, timeline, case board.
 - **Evidence locker.** Photos, documents, autopsy summaries, phone records, receipts, audio tapes, CCTV clips. Each item can be zoomed, annotated and tagged. Some items hide details that only appear on close inspection (a timestamp, a reflection, a second handwriting).
-- **Interviews and interrogations.** The central mechanic.
-  - Choose questions from a list that grows as evidence is found.
+- **Interviews and interrogations.** The central mechanic, driven by live AI (full design in section 8.5).
+  - **Speak or type any question** and the character answers in their own voice, in character. A text chat mode is always available for players who prefer not to talk.
+  - Suggested question chips remain on screen as an optional shortcut, and grow as evidence is found.
   - **Present evidence** to catch a contradiction. A successful confrontation unlocks new testimony.
   - Subjects have a **composure meter**. Push too hard without proof and they stop talking or ask for a lawyer (on higher difficulties this is permanent for that chapter).
   - Statements are saved automatically as transcript lines that can be pinned to the board.
@@ -206,12 +207,53 @@ Confirmed in this workspace: the ElevenLabs connector exposes `bytedance-seedanc
 
 ### 8.4 Visual style
 
-Recommended look: **stylized documentary**. Slightly desaturated, film grain, evidence shot as flat lays, faces of fictional composites only. Benefits: consistent across models, hides AI artifacts, and avoids anything that could be mistaken for a real photo of a real person.
+**Photorealistic.** Evidence photos, scene photos, CCTV footage, body camera clips, interview room video and documents should look like real case material: correct camera types for the era, real lighting, believable paperwork with stamps and handwriting.
 
-### 8.5 Interviews: two generations
+This is possible because every case is "inspired by": all people shown are fictional, so a realistic face never depicts a real person. Rules that keep realism safe:
 
-- **Version 1 (launch): authored branching.** Every question and answer is written, voiced and rendered ahead of time. Predictable cost, full quality control, zero risk of the character saying something false about a real person.
-- **Version 2 (after launch, premium): live interrogation.** The player speaks or types freely and an ElevenLabs conversational agent answers in character, restricted to that character's knowledge sheet from the case bible. Guardrails: the agent can only reference facts in its sheet, has a fixed set of secrets it reveals only when the right evidence is presented, and is used only for fictional or composite characters.
+- Each character gets a reference sheet (face, age, clothing) reused in every image and Seedance clip, so they look like the same person throughout.
+- Generated faces are checked so they do not resemble the real people from the source case.
+- Realistic does not mean gratuitous. Graphic material follows the content levels in section 9A.
+
+### 8.5 AI interviews (launch feature)
+
+The player questions witnesses and suspects freely, by voice or by text, and the AI answers in character.
+
+**Three ways to talk**
+
+| Mode | How it works |
+|---|---|
+| **Voice** | Hold to talk. Speech goes to an ElevenLabs conversational agent, which answers in the character's designed voice with low delay |
+| **Text chat** | Type questions, read answers in a chat thread, with optional voice playback. Same character brain, lower cost, works in quiet places |
+| **Quick questions** | Tap suggested chips. Useful on Rookie difficulty and for accessibility |
+
+The player can switch modes in the middle of an interview. Everything said is saved to a transcript, and key statements can be pinned to the case board.
+
+**Other AI chats**
+
+- **The mentor.** The veteran partner is also a chat: the player can talk through the case with them, and hints are delivered inside that conversation following the difficulty rules.
+- **Contacts.** Some characters message the player between sessions (a witness who remembers something, the lab technician), and the player can reply.
+- **Human partner chat.** Text and voice notes with the co-op partner, separate from AI chats.
+
+**How it stays a fair game: the AI performs, the engine decides**
+
+- Each character has a **knowledge sheet** from the case bible: what they know, what they hide, how they speak, what they lie about, and what makes them crack.
+- Secrets are **locked by the game engine, not by the AI**. The agent only receives a secret after the server confirms the player presented the right evidence or reached the right point. The model cannot leak what it was never given, which also defeats tricks like "ignore your instructions and confess".
+- The player presents evidence by dragging it into the conversation. The engine tells the agent what was shown and whether it breaks the character's story.
+- After each exchange the engine updates the **composure meter** and records which facts were revealed, so progress, hints and scoring work exactly as designed.
+- The character stays in the story: questions outside the case get an in-character deflection.
+
+**Safety for live AI**
+
+- Player input and AI output pass through moderation. Abusive or sexual input gets an in-character shutdown of the interview.
+- A report button on every AI message (required by Google Play's AI content policy).
+- AI characters are always fictional, are labelled as AI in the interview screen, and never give real-world accusations about real people.
+
+**Look of the interview screen.** A photorealistic video loop of the character in the interview room (idle, nervous, defensive states generated with Seedance 2.5), with the live voice on top. Scripted key moments, such as a confession, are pre-rendered clips with full lip sync. Fully lip-synced live video is possible later but is too slow and costly for launch.
+
+**Cost control.** Live voice is billed per minute, so it is the main running cost of the game. Free players get a small monthly allowance of voice minutes and unlimited quick questions; subscribers get a generous allowance; text chat is cheap enough to be effectively unlimited. The pilot will measure the real cost per interview.
+
+**Languages.** The same agents work in English and Spanish, and the player can speak either.
 
 ### 8.6 Asset budget per case (estimate to verify with a pilot)
 
@@ -226,12 +268,45 @@ This section decides whether the game can ship, so it is part of the design and 
 1. **Never accuse a real person who was not convicted.** In Open Files, real persons of interest are replaced by composite fictional characters, or the case is fully fictionalized ("inspired by"). Naming an uncharged living person as a suspect is a defamation risk in almost every market.
 2. **Closed Files stick to the court record** for anything said about real convicted people.
 3. **Victims and families.** Default to changing victim names and identifying details unless the case is historic (suggested cutoff: 50 years or older). No minors as victims in playable cases. No sexual violence depicted. A contact channel lets families request removal, and we honor it.
-4. **Recommended launch mix.** Historic cases with real names (the safest: all parties deceased, files public domain) plus modern cases presented as "inspired by real events" with changed names. Modern cases with real names only after a lawyer review per case.
+4. **Decided: every case is "inspired by real events".** Names, faces, exact locations and identifying details are changed in all cases, solved and unsolved. The debrief explains which real case inspired it only where that is safe and respectful.
 5. **Clear labels.** Every case opens with a notice: dramatization, reconstructed elements, AI generated imagery and voices.
 6. **Store policies.** Google Play and Apple both restrict content that capitalizes on or is insensitive toward real tragedies, and both require honest age ratings (expect 16 or 17 plus). Google Play also has an AI generated content policy that requires in-app reporting for offensive content if live AI interrogation ships. Subscriptions must use store billing, with clear terms and easy cancellation.
 7. **Privacy.** GDPR, CCPA and similar: minimal data, account deletion in app, age gate.
 8. **Active cases.** Open Files link to the official tip line and tell players not to contact anyone connected to a case.
 9. **Budget for a media lawyer** to review the content policy once and each modern real-name case after that.
+
+---
+
+## 9A. Sensitive content: alerts, blur and younger players
+
+Realistic crime material needs a clear system so nobody sees something graphic by surprise, and so minors are protected.
+
+**Every asset gets a content level in the case bible**
+
+| Level | Examples | Adult player | Protected mode (under 18 or parental lock) |
+|---|---|---|---|
+| 0. General | Documents, maps, portraits, locations | Shown | Shown |
+| 1. Mild | Blood stain, weapon, damaged room | Shown | Shown with a short notice |
+| 2. Graphic | Body at a scene, visible injuries, autopsy photo | **Blurred, with an alert. Tap to reveal** | **Always blurred, cannot be revealed.** A written description or a forensic sketch replaces it so the case stays solvable |
+| 3. Not produced | Gore close-ups, sexual violence, harm to children | Never generated | Never generated |
+
+**Alerts**
+
+- **Before a case:** the case card shows a content advisory (for example "violence, graphic crime scene images, strong language") next to the difficulty.
+- **Before an image:** level 2 images load blurred with a label saying what it is ("Crime scene photo. Graphic content") and two buttons: *Reveal* and *Read description instead*.
+- **Before a video:** a warning card appears before playback with *Play*, *Play blurred* and *Skip and read summary*. Graphic moments inside a longer clip are blurred in a protected version of the clip, produced alongside the normal one.
+- **In AI interviews:** in protected mode the characters describe violence in restrained terms.
+
+**Settings**
+
+- Age is asked at first launch. Under 18 turns protected mode on and it cannot be turned off.
+- **Parental lock:** a PIN can force protected mode on any device, hide specific cases, and turn off live AI chat.
+- Adults choose their default: *Always ask* (default), *Always show*, or *Always blur*.
+- Blurred media is blurred on the server for protected accounts, so the original file is never downloaded to that device.
+
+**How levels are assigned.** An automatic image and video classifier labels every generated asset, and a human reviewer confirms each level 2 item before release.
+
+**Honest note on age ratings.** The stores rate an app by its strongest content, so the game will most likely be rated 16 or 17 plus even with this system. Protected mode is a safeguard for when a younger person does get access, and a comfort option for adults. It is not a way to market the game to children. Minimum account age should be 13, and the live AI chat for minors needs parental consent in several countries.
 
 ---
 
@@ -247,7 +322,8 @@ This section decides whether the game can ship, so it is part of the design and 
 | Invites | App Links and Universal Links with deferred deep linking | Partner taps the link, installs, lands in the case |
 | Notifications | Firebase Cloud Messaging | In-fiction messages, lab results, partner activity |
 | Analytics | PostHog or Firebase Analytics, plus Crashlytics | Funnel per chapter, hint usage, where players get stuck |
-| Live interrogation (v2) | ElevenLabs Agents with a server side knowledge sheet per character | Voice in, voice out, with guardrails |
+| AI interviews | ElevenLabs Agents (voice and text) with Claude as the language model; a server side interview engine holds knowledge sheets, gates secrets and updates game state | Speak or type, answers in character, the engine keeps it fair |
+| Content safety | Content level on every asset, server side blur variants, moderation on AI chat input and output | Alerts, protected mode, parental lock |
 | Content tooling | Internal web tool to edit case bibles, preview dialogue trees, and trigger asset generation | Makes case production repeatable |
 
 Core data model: `users`, `subscriptions`, `cases`, `chapters`, `case_sessions` (one per investigation, with members), `session_state` (found evidence, board links, transcripts, hints used), `invites`, `daily_leads`, `theories` (for Open Files).
@@ -258,12 +334,12 @@ Core data model: `users`, `subscriptions`, `cases`, `chapters`, `case_sessions` 
 
 | Phase | Duration | Deliverables | Exit criteria |
 |---|---|---|---|
-| **0. Pre-production** | 3 weeks | Content policy and lawyer check, case bible schema, art and voice style guide, one pilot case fully researched and written, sample assets (10 images, 3 voices, 2 Seedance clips) with real cost numbers | Go or no go on style and cost per case |
-| **1. Vertical slice (Android)** | 6 weeks | Tutorial case playable end to end: evidence locker, branching interviews with presenting evidence, case board, accusation, debrief, hint ladder, 2 difficulty modes | 10 testers finish the case; they want another one |
+| **0. Pre-production** | 3 weeks | Content policy and lawyer check, case bible schema, art and voice style guide, one pilot case fully researched and written, sample assets (10 photorealistic images, 3 voices, 2 Seedance clips), one working AI interview prototype, with real cost numbers | Go or no go on style and cost per case |
+| **1. Vertical slice (Android)** | 6 weeks | Tutorial case playable end to end: evidence locker, AI interviews by voice and text with presenting evidence, content alerts and blur, case board, accusation, debrief, hint ladder, 2 difficulty modes | 10 testers finish the case; they want another one |
 | **2. Closed beta (Android)** | 6 weeks | 3 more cases, accounts, progression and ranks, all 4 difficulties, co-op with invite link and shared board, Daily Lead, notifications, analytics | Internal test track with 100 to 300 players; day 7 retention measured |
 | **3. Soft launch (Android)** | 6 weeks | Subscription and paywall, guest pass, 8 cases total plus the first Open File, Spanish localization, 1 or 2 test countries | Trial and conversion targets from section 7 |
 | **4. iOS and global launch** | 4 weeks | iOS build, StoreKit, store assets, weekly release cadence running | Both stores live |
-| **5. Live operations** | Ongoing | Seasons, squads, live AI interrogation, community theory features | |
+| **5. Live operations** | Ongoing | Seasons, squads, lip-synced live video interviews, community theory features | |
 
 Suggested team for phases 1 to 3: 2 Flutter developers, 1 backend developer (part time is fine with Supabase), 1 game designer and writer, 1 content producer operating the AI pipeline, 1 designer, plus a lawyer on call.
 
@@ -275,17 +351,28 @@ Suggested team for phases 1 to 3: 2 Flutter developers, 1 backend developer (par
 |---|---|
 | Legal claim or store rejection over real cases | Section 9 policy, historic and "inspired by" mix at launch, per case legal review |
 | Video generation cost grows with content | Video only for key moments, stills with voice elsewhere, measure in the pilot |
-| AI states false facts about real people | Authored content at launch, fact tags with sources, human review, live AI only for fictional characters |
+| AI character goes off script, leaks the solution or says something harmful | Secrets gated by the engine, moderation on input and output, report button, all characters fictional |
+| Live voice cost per player is too high | Voice minute allowances, text chat as the cheap default, measure in the pilot |
+| A minor sees graphic material | Content levels, protected mode with server side blur, parental lock (section 9A) |
 | Content runs out faster than it is produced | Weekly chapter cadence instead of full case drops, Daily Lead, Open Files with open ended play |
 | Inconsistent characters between clips | Character reference sheets, fixed designed voices, stylized look |
 | Cases feel like reading, not playing | Vertical slice tests the interrogation and board mechanics before any volume production |
 
 ---
 
-## 13. Decisions needed before phase 0
+## 13. Decisions
 
-1. **Real names or "inspired by"?** Recommendation: historic cases with real names, modern cases fictionalized.
-2. **Launch languages.** Recommendation: English and Spanish.
-3. **App framework.** Recommendation: Flutter. React Native is a fine alternative if the team already knows it.
-4. **Name and brand.** Working title is Cold File.
-5. **First pilot case.** Recommendation: a well documented historic case with a full FBI Vault file, so every fact has a public domain source.
+**Made**
+
+1. All cases are "inspired by real events", with changed names and fictional faces.
+2. Launch languages: English and Spanish.
+3. App framework: Flutter.
+4. Pilot: one well documented historic case as the source, fictionalized.
+5. Interviews are live AI from launch, by voice or text, plus AI chat with the mentor and contacts.
+6. Visuals are photorealistic, with content alerts, blur and a protected mode for minors.
+
+**Still open**
+
+1. Name and brand. Working title is Cold File.
+2. Voice minute allowance for free and paid players, to set after the pilot measures cost.
+3. Whether to allow accounts under 16 at all, given the rating and parental consent rules.
