@@ -39,7 +39,7 @@
       reset: "Reset progress", resetAsk: "Erase all progress?", yes: "Yes, erase", graphic: "Graphic content", reveal: "Reveal", readInstead: "Read description", protectedOn: "Blurred in protected mode.",
       partner: "Investigate together", partnerBody: "Share a case code. Anyone who opens this page and enters the same code joins your investigation.", code: "Case code", join: "Join", leave: "Leave", peers: "Detectives on this case", you: "you",
       coopOff: "Playing together is not available in this view.", chat: "Message your partner", newCh: "New leads opened", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "PHONE", stm: "STMT", clp: "CLIP",
-      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", media404: "Media not loaded"
+      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", hintsUsedL: "Hints used", media404: "Media not loaded"
     },
     es: {
       tagline: "Casos reales. Tu investigación.", ageTitle: "Antes de empezar", ageBody: "Cold Files trata crímenes violentos. Indica tu año de nacimiento.",
@@ -71,7 +71,7 @@
       reset: "Reiniciar progreso", resetAsk: "¿Borrar todo el progreso?", yes: "Sí, borrar", graphic: "Contenido gráfico", reveal: "Mostrar", readInstead: "Leer descripción", protectedOn: "Difuminado en modo protegido.",
       partner: "Investigar en equipo", partnerBody: "Comparte un código de caso. Quien abra esta página e ingrese el mismo código se une a tu investigación.", code: "Código de caso", join: "Unirse", leave: "Salir", peers: "Detectives en este caso", you: "tú",
       coopOff: "Jugar en equipo no está disponible en esta vista.", chat: "Escribe a tu compañero", newCh: "Nuevas pistas abiertas", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "TEL", stm: "DECL", clp: "RECORTE",
-      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", media404: "Medio no cargado"
+      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
     }
   };
 
@@ -98,7 +98,7 @@
   function has(id) { return !!S.found[id]; }
   var DIFF = { rookie: { hints: Infinity, depth: 3, mult: 1, shut: false }, detective: { hints: 3, depth: 2, mult: 1.5, shut: false },
     veteran: { hints: 1, depth: 1, mult: 2.5, shut: true }, cold: { hints: 0, depth: 0, mult: 4, shut: true } };
-  function toast(msg) { var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  function toast(msg) { var old = document.querySelector(".toast"); if (old) old.remove(); var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
   function kindTag(e) { return { doc: t("doc"), audio: t("aud"), video: t("vid"), device: t("dev"), statement: t("stm"), clip: t("clp") }[e.kind] || ""; }
 
   function addEv(id, quiet) {
@@ -173,7 +173,7 @@
     var src = MEDIA + file, graphic = level >= 2;
     var blurred = graphic && (prot() || S.contentPref === "blur" || (S.contentPref === "ask" && !S.revealed[file]));
     if (kind === "audio") return '<audio controls preload="none" src="' + esc(src) + '" style="width:100%"></audio>';
-    if (kind === "video") return '<div class="media"><video controls playsinline preload="metadata" src="' + esc(src) + '" data-miss="1"></video></div>';
+    if (kind === "video") return '<div class="media"><video controls playsinline preload="metadata" src="' + esc(src) + '#t=0.6" data-miss="1"></video></div>';
     var h = '<div class="media' + (blurred ? " blur" : "") + '"><img src="' + esc(src) + '" alt="' + esc(altText || "") + '" data-miss="1">';
     if (blurred) {
       h += '<div class="veil"><span class="tag warn">' + esc(t("graphic")) + "</span>";
@@ -501,7 +501,7 @@
   function debrief() {
     var R = S.result, D = C.debrief;
     $app.innerHTML = '<div class="screen wrap"><div class="tapeline"></div><div class="mono">' + esc(t("debrief")) + " · " + esc(L(C.title)) + "</div><h1>" + esc(R.verdict === "good" ? t("verdictGood") : t("verdictPartial")) + "</h1>" +
-      '<div class="card row"><div class="score">' + R.pts + '</div><div class="grow"><div class="mono">' + esc(t("score")) + "</div><p>" + esc(t("d_" + S.diff)) + " x" + DIFF[S.diff].mult + " = <b>" + R.xp + " XP</b></p><p class=\"mute\">" + esc(t("hint")) + ": " + S.totalHints + "</p></div></div>" +
+      '<div class="card row"><div class="score">' + R.pts + '</div><div class="grow"><div class="mono">' + esc(t("score")) + "</div><p>" + esc(t("d_" + S.diff)) + " x" + DIFF[S.diff].mult + " = <b>" + R.xp + " XP</b></p><p class=\"mute\">" + esc(t("hintsUsedL")) + ": " + S.totalHints + "</p></div></div>" +
       '<div class="card col"><h3>' + esc(t("happened")) + "</h3><p>" + esc(L(D.happened)) + "</p></div>" +
       '<div class="card col"><h3>' + esc(t("real")) + "</h3><p>" + esc(L(D.real)) + "</p></div>" +
       '<div class="card col"><h3>' + esc(t("fact")) + '</h3><p style="white-space:pre-wrap">' + esc(L(D.fact)) + "</p></div>" +
