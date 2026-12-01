@@ -179,7 +179,7 @@ Guardrail: no punishing mechanics. Streaks can be frozen, no content expires for
 | Plan | Suggested price (to validate by market) | Includes |
 |---|---|---|
 | Free | $0 | Tutorial case complete with full AI interviews, chapter 1 of every case, Daily Lead, joining a partner's case as guest |
-| Monthly | $7.99 | All cases, weekly chapters, Open Files, guest pass, more Intuition, offline download |
+| Monthly | $7.99 | All cases, weekly chapters, Open Files, guest pass, 120 live voice minutes a month, more Intuition, offline download |
 | Annual | $49.99 | Same, about 48% cheaper than monthly |
 | Free trial | 7 days | Offered at the end of the tutorial case and at the first chapter 1 cliffhanger |
 
@@ -187,6 +187,7 @@ Guardrail: no punishing mechanics. Streaks can be frozen, no content expires for
 
 - **Case packs** as a one-time purchase ($3.99 to $5.99) for players who refuse subscriptions.
 - **Intuition packs** (hints) as consumables.
+- **Voice minute packs** (60 live minutes for $2.99) as consumables.
 - **Rewarded ads, opt in only**, on the free tier in exchange for one hint. No banners or interstitials: they destroy the atmosphere.
 - **Gift a case** to a friend.
 
@@ -290,7 +291,19 @@ The player can switch modes in the middle of an interview. Everything said is sa
 
 **Look of the interview screen.** A photorealistic video loop of the character in the interview room (idle, nervous, defensive states generated with Seedance 2.5), with the live voice on top. Scripted key moments, such as a confession, are pre-rendered clips with full lip sync. Fully lip-synced live video is possible later but is too slow and costly for launch.
 
-**Cost control.** Live voice is billed per minute, so it is the main running cost of the game. Free players get a small monthly allowance of voice minutes and unlimited quick questions; subscribers get a generous allowance; text chat is cheap enough to be effectively unlimited. The pilot will measure the real cost per interview.
+**Voice allowance (decided).**
+
+| Player | Live voice minutes | Text chat and quick questions |
+|---|---|---|
+| Free | Tutorial case: voice included, up to 15 minutes. After that, 10 minutes per month | Unlimited within fair use |
+| Subscriber (monthly or annual) | 120 minutes per month | Unlimited within fair use |
+| Guest in a subscriber's case | Uses the host's minutes | Unlimited within fair use |
+
+- **Why 120.** An interview runs about 3 to 5 minutes and a case has around 6 of them, so a case uses roughly 30 minutes of voice. 120 minutes covers about 4 cases a month, more than the weekly release pace, so a normal subscriber never sees the limit.
+- **When minutes run out, the interview never stops.** The game switches to text chat with the answer read aloud in the character's voice. It feels almost the same, with a slightly longer pause, and costs a fraction of live voice.
+- **Top up:** 60 extra live minutes for $2.99. Unused minutes do not roll over.
+- **The counter is visible** in the interview screen, and it only counts time when someone is actually speaking, not time spent thinking or reading evidence.
+- **Why a cap at all.** Live voice is billed to us per minute and is the main running cost of the game. Working assumption: around $0.08 to $0.10 per minute, so a subscriber who uses all 120 minutes costs more than the subscription earns, while the average player should use far less. The pilot must confirm the real rate and average usage; if the numbers are better or worse, the 120 changes, not the design.
 
 **Languages.** The same agents work in English and Spanish, and the player can speak either.
 
@@ -411,8 +424,8 @@ Suggested team for phases 1 to 3: 2 Flutter developers, 1 backend developer (par
 6. Visuals are photorealistic, with content alerts, blur and a protected mode for minors.
 7. Name for now: Cold Files. Minimum age: 16.
 8. Seized phones and other devices are explorable evidence (section 3A).
+9. Voice allowance: 10 free minutes a month, 120 for subscribers, automatic fallback to text chat with spoken answers, top up packs (section 8.5). To be confirmed against pilot costs.
 
 **Still open**
 
-1. Voice minute allowance for free and paid players, to set after the pilot measures cost.
-2. Final name and trademark check before the store listing (several detective games already use "Cold Case" style names).
+1. Final name and trademark check before the store listing (several detective games already use "Cold Case" style names).
