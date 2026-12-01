@@ -108,6 +108,12 @@ window.CASE = {
     ev_hardware: { ch: 3, kind: "doc", level: 0,
       name: { en: "Dunmore Hardware purchase", es: "Compra en Dunmore Hardware" },
       text: { en: "DUNMORE HARDWARE, Port Ansel\nThursday 17:20\n\n1 steel trailer hitch pin, 5/8 in\n\nLoyalty account: PIKE, GRAHAM", es: "DUNMORE HARDWARE, Port Ansel\nJueves 17:20\n\n1 pasador de enganche de acero, 5/8\"\n\nCuenta de cliente: PIKE, GRAHAM" } },
+    ev_insurer_call: { ch: 2, kind: "statement", level: 0,
+      name: { en: "Call to the insurer", es: "Llamada a la aseguradora" },
+      text: { en: "Northgate Life call log: on Friday at 12:31 a woman phoned the claims line and asked how quickly a violent death claim is paid. The call came from the Hale house landline. Martin was at work.", es: "Registro de Northgate Life: el viernes a las 12:31 una mujer llamó a la línea de reclamos y preguntó qué tan rápido se paga un reclamo por muerte violenta. La llamada salió del teléfono fijo de la casa Hale. Martin estaba en el trabajo." } },
+    ev_bag: { ch: 3, kind: "statement", level: 0,
+      name: { en: "Sports bag from Owen's garage", es: "Bolso deportivo del garaje de Owen" },
+      text: { en: "Port Ansel police opened the bag Graham Pike left in Owen Tate's garage on Sunday: a dark cap, leather gloves, a Calloway Hotel key card sleeve for room 412, and a towel with ash on it.", es: "La policía de Port Ansel abrió el bolso que Graham Pike dejó en el garaje de Owen Tate el domingo: una gorra oscura, guantes de cuero, una funda de tarjeta del Hotel Calloway de la habitación 412 y una toalla con ceniza." } },
     ev_owen_admits: { ch: 3, kind: "statement", level: 0,
       name: { en: "Owen Tate's admission", es: "Confesión de Owen Tate" },
       text: { en: "Owen Tate: \"I ate alone. Then I went up to his room, messed up the bed and hung the sign. He said it was about a woman. I swear that is all I knew.\"", es: "Owen Tate: \"Cené solo. Luego subí a su habitación, desordené la cama y colgué el cartel. Dijo que era por una mujer. Juro que es todo lo que sabía.\"" } }
@@ -173,7 +179,7 @@ window.CASE = {
         { id: "s_laura_graham", on: ["ev_contact_gwen", "ev_msgs_gwen", "ev_voicemail"],
           brief: "The detective knows 'Gwen Salon' is Graham Pike. Your first reaction is to ask 'What did he tell you?'. You admit the affair but say it has nothing to do with Martin's death.",
           line: { en: "What did he tell you? ... Yes. Graham and I. It has been a year. That does not make me a murderer.", es: "¿Qué le dijo él? ... Sí. Graham y yo. Hace un año. Eso no me convierte en asesina." } },
-        { id: "s_laura_blame", needs: ["s_laura_graham"], on: ["ev_hardware", "ev_toll", "ev_hitch_pin"],
+        { id: "s_laura_blame", needs: ["s_laura_graham"], on: ["ev_hardware", "ev_toll", "ev_hitch_pin", "ev_bag"],
           brief: "You now blame Graham completely: he planned it, he came to the house, he hit Martin, and you were afraid of him. You still deny striking anyone and deny the insurance was your idea.",
           line: { en: "It was him. All of it. He said if I did not open the door he would ruin me. I never touched Martin. I was terrified of Graham.", es: "Fue él. Todo. Dijo que si no abría la puerta me destruiría. Yo nunca toqué a Martin. Le tenía terror a Graham." } }
       ],
@@ -215,7 +221,7 @@ window.CASE = {
         { id: "s_graham_affair", on: ["ev_photo_hotel", "ev_contact_gwen", "ev_msgs_gwen", "ev_voicemail"],
           brief: "You admit the affair with Laura and beg for discretion because of your wife. You still insist you were in Port Ansel all night.",
           line: { en: "All right. Laura and I are... involved. Please, my wife cannot hear this. But I was in Port Ansel on Saturday. All night.", es: "De acuerdo. Laura y yo estamos... involucrados. Por favor, mi esposa no puede enterarse. Pero el sábado estuve en Port Ansel. Toda la noche." } },
-        { id: "s_graham_left", on: ["ev_hotel_keycard", "ev_hotel_cctv", "ev_toll", "ev_rental", "ev_owen_admits"], count: 2,
+        { id: "s_graham_left", on: ["ev_hotel_keycard", "ev_hotel_cctv", "ev_toll", "ev_rental", "ev_owen_admits", "ev_bag"], count: 2,
           brief: "Faced with two pieces of proof you admit you left the hotel and drove to Harlow Bay, but claim you 'only went to talk to her' and stayed outside.",
           line: { en: "Yes. I drove down. I only went to talk to her, I swear. I sat in the car in the alley. I never went inside that house.", es: "Sí. Manejé hasta allá. Solo fui a hablar con ella, lo juro. Me quedé en el auto, en el callejón. Nunca entré a esa casa." } },
         { id: "s_graham_blame", needs: ["s_graham_left"], on: ["ev_hardware", "ev_hitch_pin"],
@@ -246,6 +252,26 @@ window.CASE = {
 
   mentor: { img: "mentor.jpg", voice: "buttery", name: "Sgt. Ray Okafor",
     persona: "Sergeant Ray Okafor, 58, a veteran homicide detective and the player's partner. Deep, dry humor, patient. You guide by asking questions back. You never name the killer or state a conclusion the detective has not reached. You may discuss only what is in the CASE NOTES below." },
+
+  /* ---------- dispatch: messages that arrive on the detective's phone as the case moves ---------- */
+  dispatch: [
+    { id: "d_medic", when: { started: true }, delay: 75, from: "Sgt. Okafor",
+      text: { en: "Paramedic who treated the wife just stopped me. Says something about her does not fit six hours out cold. Read his report before you sit down with her.", es: "El paramédico que atendió a la esposa me acaba de parar. Dice que algo no cuadra con seis horas inconsciente. Lea su informe antes de sentarse con ella." } },
+    { id: "d_neighbor", when: { ch: 2 }, delay: 30, from: { en: "Patrol, Larch Lane", es: "Patrulla, Larch Lane" },
+      text: { en: "Detective, the lady across the street says she saw a car leave the back alley in the middle of the night. She will only talk to whoever is in charge. Come by.", es: "Detective, la señora de enfrente dice que vio un auto salir del callejón de madrugada. Solo quiere hablar con quien esté a cargo. Pase por aquí." } },
+    { id: "d_insurer", when: { found: "ev_policy" }, delay: 40, from: "Northgate Life", gives: ["ev_insurer_call"],
+      text: { en: "Following up on your request. Our claims line logged a call on Friday asking how fast a violent death claim pays out. It came from the Hale home number. Sending you the log.", es: "Seguimiento a su solicitud. Nuestra línea de reclamos registró una llamada el viernes preguntando qué tan rápido paga un reclamo por muerte violenta. Salió del número fijo de los Hale. Le envío el registro." } },
+    { id: "d_lab_pin", when: { labDone: "ev_hitch_pin" }, delay: 3, from: { en: "Forensic lab", es: "Laboratorio forense" },
+      text: { en: "Results on the hitch pin are in. The blood is Martin Hale's. And there is glue from a price sticker: Dunmore Hardware, Port Ansel. Somebody bought this recently.", es: "Llegaron los resultados del pasador. La sangre es de Martin Hale. Y hay pegamento de una etiqueta de precio: Dunmore Hardware, Port Ansel. Alguien lo compró hace poco." } },
+    { id: "d_lab_thread", when: { recovered: true }, delay: 3, from: { en: "Digital forensics", es: "Forense digital" },
+      text: { en: "We got the deleted thread back from her phone. Five messages. You need to read the last two yourself.", es: "Recuperamos la conversación borrada de su teléfono. Cinco mensajes. Tiene que leer los dos últimos usted mismo." } },
+    { id: "d_bag", when: { ch: 3 }, delay: 50, from: { en: "Port Ansel Police", es: "Policía de Port Ansel" }, gives: ["ev_bag"],
+      text: { en: "Heads up. A man named Owen Tate walked in and said a friend left a sports bag in his garage on Sunday. We opened it. Cap, gloves, a hotel key card sleeve, a towel with ash on it. Details in your evidence.", es: "Aviso. Un hombre llamado Owen Tate vino a decir que un amigo dejó un bolso deportivo en su garaje el domingo. Lo abrimos. Gorra, guantes, una funda de tarjeta de hotel, una toalla con ceniza. Detalles en su evidencia." } },
+    { id: "d_wife", when: { secret: "s_graham_affair" }, delay: 25, from: "Sgt. Okafor",
+      text: { en: "Pike's wife just rang the front desk asking why we have her husband. He told her Port Ansel all weekend too. Either he is telling the truth to everyone, or lying to everyone.", es: "La esposa de Pike acaba de llamar a recepción preguntando por qué tenemos a su marido. A ella también le dijo que estuvo en Port Ansel todo el fin de semana. O le dice la verdad a todos, o les miente a todos." } },
+    { id: "d_da", when: { solved: 5 }, delay: 20, from: { en: "District Attorney's office", es: "Fiscalía" },
+      text: { en: "I hear the alibi is gone. Bring me who, why, the weapon and how they got in, and I will file today.", es: "Me dicen que la coartada se cayó. Tráigame quién, por qué, el arma y cómo entraron, y presento cargos hoy." } }
+  ],
 
   /* ---------- deductions (the case board) ---------- */
   deductions: [
@@ -297,7 +323,7 @@ window.CASE = {
   phone: {
     code: "0914",
     warrantNeeds: 2,
-    warrantFrom: ["ev_jewelry", "ev_paramedic", "ev_backdoor", "ev_drawers", "ev_bindings", "ev_policy", "ev_policy_audit"],
+    warrantFrom: ["ev_insurer_call", "ev_jewelry", "ev_paramedic", "ev_backdoor", "ev_drawers", "ev_bindings", "ev_policy", "ev_policy_audit"],
     threads: [
       { name: "Martin", lines: [
         { en: "Sat 16:02  Martin: Leaving the yard now. Do we need wine for tonight?", es: "Sáb 16:02  Martin: Salgo del astillero. ¿Hace falta vino para esta noche?" },

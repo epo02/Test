@@ -39,7 +39,7 @@
       reset: "Reset progress", resetAsk: "Erase all progress?", yes: "Yes, erase", graphic: "Graphic content", reveal: "Reveal", readInstead: "Read description", protectedOn: "Blurred in protected mode.",
       partner: "Investigate together", partnerBody: "Share a case code. Anyone who opens this page and enters the same code joins your investigation.", code: "Case code", join: "Join", leave: "Leave", peers: "Detectives on this case", you: "you",
       coopOff: "Playing together is not available in this view.", chat: "Message your partner", newCh: "New leads opened", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "PHONE", stm: "STMT", clp: "CLIP",
-      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", m_calm: "Composed", m_nervous: "Rattled", enter: "Enter the house", hintsUsedL: "Hints used", media404: "Media not loaded"
+      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", msgApp: "Messages", now: "now", noMsgs: "No messages yet. They arrive as the case moves.", msgLater: "New message. Read it after the interview.", m_calm: "Composed", m_nervous: "Rattled", enter: "Enter the house", hintsUsedL: "Hints used", media404: "Media not loaded"
     },
     es: {
       tagline: "Casos reales. Tu investigación.", ageTitle: "Antes de empezar", ageBody: "Cold Files trata crímenes violentos. Indica tu año de nacimiento.",
@@ -71,7 +71,7 @@
       reset: "Reiniciar progreso", resetAsk: "¿Borrar todo el progreso?", yes: "Sí, borrar", graphic: "Contenido gráfico", reveal: "Mostrar", readInstead: "Leer descripción", protectedOn: "Difuminado en modo protegido.",
       partner: "Investigar en equipo", partnerBody: "Comparte un código de caso. Quien abra esta página e ingrese el mismo código se une a tu investigación.", code: "Código de caso", join: "Unirse", leave: "Salir", peers: "Detectives en este caso", you: "tú",
       coopOff: "Jugar en equipo no está disponible en esta vista.", chat: "Escribe a tu compañero", newCh: "Nuevas pistas abiertas", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "TEL", stm: "DECL", clp: "RECORTE",
-      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", m_calm: "Tranquilo", m_nervous: "Alterado", enter: "Entrar a la casa", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
+      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", msgApp: "Mensajes", now: "ahora", noMsgs: "Aún no hay mensajes. Llegan a medida que avanza el caso.", msgLater: "Mensaje nuevo. Léalo después de la entrevista.", m_calm: "Tranquilo", m_nervous: "Alterado", enter: "Entrar a la casa", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
     }
   };
 
@@ -80,7 +80,7 @@
     return { v: 1, lang: (navigator.language || "en").slice(0, 2) === "es" ? "es" : "en", birth: 0, name: "", parental: false, contentPref: "ask",
       diff: "detective", started: false, tab: "scene", speak: true,
       found: {}, seen: {}, closer: {}, lab: {}, labDone: {}, solved: {}, secrets: {}, composure: {}, strikes: {}, shut: {}, met: {},
-      chats: {}, mentorChat: [], hintsUsed: {}, hintLevel: {}, totalHints: 0, attach: {}, warrant: false, unlocked: false, recovered: false,
+      chats: {}, mentorChat: [], hintsUsed: {}, hintLevel: {}, totalHints: 0, attach: {}, disp: {}, warrant: false, unlocked: false, recovered: false,
       ch: 1, result: null, wrongAccusations: 0, failed: false, room: "", revealed: {} };
   }
   var S = fresh();
@@ -127,6 +127,45 @@
     if (changed) { save(); render(); if (modalKey && !cur) reopen(); }
   }
   setInterval(labTick, 1000);
+
+  /* ---------- dispatch: story messages that arrive over time ---------- */
+  function dispCond(w) {
+    if (w.started) return S.started; if (w.ch) return S.started && S.ch >= w.ch; if (w.found) return has(w.found);
+    if (w.labDone) return !!S.labDone[w.labDone]; if (w.recovered) return S.recovered; if (w.secret) return !!S.secrets[w.secret];
+    if (w.solved) return !!S.solved[w.solved]; return false;
+  }
+  function unread() { return (C.dispatch || []).filter(function (e) { var st = S.disp[e.id]; return st && st.got && !st.read; }).length; }
+  function dispTick() {
+    if (!S.started || (S.result && S.result.done)) return;
+    var now = Date.now(), fresh = [], changed = false;
+    (C.dispatch || []).forEach(function (e) {
+      var st = S.disp[e.id];
+      if (!st) { if (dispCond(e.when)) { S.disp[e.id] = { due: now + e.delay * 1000 }; changed = true; } return; }
+      if (!st.got && st.due <= now) { st.got = now; (e.gives || []).forEach(function (g) { addEv(g, true); }); fresh.push(e); changed = true; }
+    });
+    if (!changed) return;
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {}
+    if (fresh.length) { banner(fresh[fresh.length - 1], fresh.length); if (!cur && !modalKey) render(); else { var b = document.getElementById("msgbtn"); if (b) b.classList.add("live"); } }
+  }
+  function banner(e, n) {
+    var old = document.querySelector(".push"); if (old) old.remove();
+    var d = document.createElement("button"); d.className = "push"; d.setAttribute("data-act", "inbox");
+    var h = document.createElement("span"); h.className = "mono"; h.textContent = t("msgApp") + (n > 1 ? " (" + n + ")" : "") + " · " + t("now");
+    var who = document.createElement("b"); who.textContent = L(e.from);
+    var tx = document.createElement("span"); tx.textContent = L(e.text);
+    d.appendChild(h); d.appendChild(who); d.appendChild(tx); document.body.appendChild(d);
+    try { if (navigator.vibrate) navigator.vibrate([80, 60, 80]); } catch (err) {}
+    setTimeout(function () { d.remove(); }, 9000);
+  }
+  function inboxModal() {
+    var list = (C.dispatch || []).filter(function (e) { return S.disp[e.id] && S.disp[e.id].got; }).sort(function (a, b) { return S.disp[b.id].got - S.disp[a.id].got; });
+    var h = list.length ? '<div class="list">' + list.map(function (e) {
+      var st = S.disp[e.id], isNew = !st.read; st.read = true;
+      return '<div class="card col"><div class="spread"><b>' + esc(L(e.from)) + "</b>" + (isNew ? '<span class="tag new">' + esc(t("newEv").split(" ")[0]) + "</span>" : "") + "</div><p>" + esc(L(e.text)) + "</p>" + (e.gives ? '<button class="btn small ghost" data-act="ev" data-id="' + esc(e.gives[0]) + '">' + esc(L(ev(e.gives[0]).name)) + "</button>" : "") + "</div>";
+    }).join("") + "</div>" : '<p class="mute">' + esc(t("noMsgs")) + "</p>";
+    save(); render(); modal(t("msgApp"), h, "inbox");
+  }
+  setInterval(dispTick, 1000);
 
   /* ---------- capabilities (all optional) ---------- */
   var cap = { sample: null, tts: null, dict: null, room: null, named: null };
@@ -200,7 +239,7 @@
     var tabs = { scene: scene, evidence: evidenceTab, people: peopleTab, board: board, mentor: mentorTab };
     var newCount = Object.keys(S.found).filter(function (k) { return !S.seen[k]; }).length;
     var body = (tabs[S.tab] || scene)();
-    $app.innerHTML = '<div class="top wrap"><div class="spread"><div class="grow"><div class="mono">' + esc(det()) + " · " + esc(t("chapter")) + " " + S.ch + "/3</div><h2>" + esc(L(C.title)) + '</h2></div><button class="icon" data-act="partner" aria-label="' + esc(t("partner")) + '">' + (cap.named ? "2P" : "+1") + '</button><button class="icon" data-act="settings" aria-label="' + esc(t("settings")) + '">SET</button></div></div>' +
+    $app.innerHTML = '<div class="top wrap"><div class="spread"><div class="grow"><div class="mono">' + esc(det()) + " · " + esc(t("chapter")) + " " + S.ch + "/3</div><h2>" + esc(L(C.title)) + '</h2></div><button class="icon' + (unread() ? " live" : "") + '" id="msgbtn" data-act="inbox" aria-label="' + esc(t("msgApp")) + '">' + (unread() ? unread() : "MSG") + '</button><button class="icon" data-act="partner" aria-label="' + esc(t("partner")) + '">' + (cap.named ? "2P" : "+1") + '</button><button class="icon" data-act="settings" aria-label="' + esc(t("settings")) + '">SET</button></div></div>' +
       '<div class="screen wrap">' + body + "</div>" +
       '<nav class="nav"><div class="inner">' + ["scene", "evidence", "people", "board", "mentor"].map(function (k) {
         return '<button data-act="tab" data-id="' + k + '" aria-current="' + (S.tab === k) + '">' + esc(t(k)) + (k === "evidence" && newCount ? '<span class="dot"></span>' : "") + "</button>";
@@ -556,7 +595,7 @@
     if (under != null) { $layer.innerHTML = under; under = null; if (cur) { drawChat(); var q = document.getElementById("q"); if (q) q.addEventListener("keydown", function (e) { if (e.key === "Enter") sendQ(); }); } return; }
     $layer.innerHTML = ""; modalKey = null; cur = null; phoneApp = ""; pin = ""; render();
   }
-  function reopen() { if (!modalKey) return; if (modalKey.indexOf("ev:") === 0) evModal(modalKey.slice(3)); else if (modalKey === "phone") phoneModal(); else if (modalKey === "settings") settingsModal(); else if (modalKey === "partner") partnerModal(); else if (modalKey === "accuse") accuseModal(); else if (modalKey.indexOf("loc:") === 0) locModal(modalKey.slice(4)); }
+  function reopen() { if (!modalKey) return; if (modalKey.indexOf("ev:") === 0) evModal(modalKey.slice(3)); else if (modalKey === "phone") phoneModal(); else if (modalKey === "inbox") inboxModal(); else if (modalKey === "settings") settingsModal(); else if (modalKey === "partner") partnerModal(); else if (modalKey === "accuse") accuseModal(); else if (modalKey.indexOf("loc:") === 0) locModal(modalKey.slice(4)); }
 
   /* ---------- actions ---------- */
   var ACT = {
@@ -567,7 +606,7 @@
     begin: function () { cinema();},
     startCase: function () { S.started = true; Object.keys(C.evidence).forEach(function (id) { if (ev(id).start) addEv(id, true); }); $layer.innerHTML = ""; modalKey = null; save(); render(); window.scrollTo(0, 0); },
     tab: function (id) { S.tab = id; save(); render(); window.scrollTo(0, 0); },
-    settings: settingsModal, partner: partnerModal, closeModal: function () { closeModal(); },
+    settings: settingsModal, partner: partnerModal, inbox: function () { var p = document.querySelector(".push"); if (p) p.remove(); if (cur) return toast(t("msgLater")); inboxModal(); }, closeModal: function () { closeModal(); },
     loc: function (id) { locModal(id); },
     search: function (id) {
       var p = id.split(":"), loc = C.locations.filter(function (l) { return l.id === p[0]; })[0], a = loc.actions[+p[1]];
