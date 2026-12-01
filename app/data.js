@@ -7,6 +7,7 @@ window.CASE = {
     es: "Un hombre muerto en su cama. Su esposa dice que fueron dos ladrones."
   },
   cover: "exterior.jpg",
+  vo: { en: ["graham_q0", "graham_q1", "graham_q2", "graham_s_graham_affair", "graham_s_graham_blame", "graham_s_graham_left", "helen_q0", "helen_q1", "helen_q2", "helen_s_helen_end", "helen_s_helen_knew", "helen_s_helen_visit", "ines_q0", "ines_q1", "ines_q2", "laura_q0", "laura_q1", "laura_q2", "laura_q3", "laura_s_laura_awake", "laura_s_laura_blame", "laura_s_laura_graham", "laura_s_laura_jewelry", "owen_q0", "owen_q1", "owen_s_owen_cover", "victor_q0", "victor_q1", "victor_q2"], es: [] },
   intro: "opening.mp4",
   officer: {
     en: "Officer at the door: Detective. Victim is Martin Hale, forty six, upstairs in the bedroom. His wife called at seven forty eight. She says two men broke in around one, knocked her out and tied her up. Drawers are dumped, jewelry is gone. But the back door was unlocked, and I can't find a single sign of a break in. She's in the kitchen. Nobody has touched the room.",
