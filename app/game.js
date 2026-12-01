@@ -39,7 +39,7 @@
       reset: "Reset progress", resetAsk: "Erase all progress?", yes: "Yes, erase", graphic: "Graphic content", reveal: "Reveal", readInstead: "Read description", protectedOn: "Blurred in protected mode.",
       partner: "Investigate together", partnerBody: "Share a case code. Anyone who opens this page and enters the same code joins your investigation.", code: "Case code", join: "Join", leave: "Leave", peers: "Detectives on this case", you: "you",
       coopOff: "Playing together is not available in this view.", chat: "Message your partner", newCh: "New leads opened", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "PHONE", stm: "STMT", clp: "CLIP",
-      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", msgApp: "Messages", now: "now", noMsgs: "No messages yet. They arrive as the case moves.", msgLater: "New message. Read it after the interview.", m_calm: "Composed", m_nervous: "Rattled", enter: "Enter the house", hintsUsedL: "Hints used", media404: "Media not loaded"
+      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", reopenBtn: "Reopen the case", verdictFinal: "Third conspirator charged. Case closed.", firstClose: "first close", closedNote: "Case closed. The file goes to the prosecutor.", msgApp: "Messages", now: "now", noMsgs: "No messages yet. They arrive as the case moves.", msgLater: "New message. Read it after the interview.", m_calm: "Composed", m_nervous: "Rattled", enter: "Enter the house", hintsUsedL: "Hints used", media404: "Media not loaded"
     },
     es: {
       tagline: "Casos reales. Tu investigación.", ageTitle: "Antes de empezar", ageBody: "Cold Files trata crímenes violentos. Indica tu año de nacimiento.",
@@ -71,7 +71,7 @@
       reset: "Reiniciar progreso", resetAsk: "¿Borrar todo el progreso?", yes: "Sí, borrar", graphic: "Contenido gráfico", reveal: "Mostrar", readInstead: "Leer descripción", protectedOn: "Difuminado en modo protegido.",
       partner: "Investigar en equipo", partnerBody: "Comparte un código de caso. Quien abra esta página e ingrese el mismo código se une a tu investigación.", code: "Código de caso", join: "Unirse", leave: "Salir", peers: "Detectives en este caso", you: "tú",
       coopOff: "Jugar en equipo no está disponible en esta vista.", chat: "Escribe a tu compañero", newCh: "Nuevas pistas abiertas", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "TEL", stm: "DECL", clp: "RECORTE",
-      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", msgApp: "Mensajes", now: "ahora", noMsgs: "Aún no hay mensajes. Llegan a medida que avanza el caso.", msgLater: "Mensaje nuevo. Léalo después de la entrevista.", m_calm: "Tranquilo", m_nervous: "Alterado", enter: "Entrar a la casa", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
+      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", reopenBtn: "Reabrir el caso", verdictFinal: "Tercera conspiradora acusada. Caso cerrado.", firstClose: "primer cierre", closedNote: "Caso cerrado. El expediente pasa a la fiscalía.", msgApp: "Mensajes", now: "ahora", noMsgs: "Aún no hay mensajes. Llegan a medida que avanza el caso.", msgLater: "Mensaje nuevo. Léalo después de la entrevista.", m_calm: "Tranquilo", m_nervous: "Alterado", enter: "Entrar a la casa", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
     }
   };
 
@@ -81,7 +81,7 @@
       diff: "detective", started: false, tab: "scene", speak: true,
       found: {}, seen: {}, closer: {}, lab: {}, labDone: {}, solved: {}, secrets: {}, composure: {}, strikes: {}, shut: {}, met: {},
       chats: {}, mentorChat: [], hintsUsed: {}, hintLevel: {}, totalHints: 0, attach: {}, disp: {}, warrant: false, unlocked: false, recovered: false,
-      ch: 1, result: null, wrongAccusations: 0, failed: false, room: "", revealed: {} };
+      ch: 1, reopened: false, result1: null, result: null, wrongAccusations: 0, failed: false, room: "", revealed: {} };
   }
   var S = fresh();
   try { var raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
@@ -113,6 +113,7 @@
     var ch = 1;
     if (S.solved[1] && S.solved[2]) ch = 2;
     if (ch === 2 && S.solved[4]) ch = 3;
+    if (S.reopened) ch = 4;
     if (ch > S.ch) { S.ch = ch; S.shut = S.diff === "cold" ? S.shut : {}; setTimeout(function () { toast(t("chapter") + " " + ch + ". " + t("newCh")); }, 900); }
   }
   function labTick() {
@@ -132,11 +133,11 @@
   function dispCond(w) {
     if (w.started) return S.started; if (w.ch) return S.started && S.ch >= w.ch; if (w.found) return has(w.found);
     if (w.labDone) return !!S.labDone[w.labDone]; if (w.recovered) return S.recovered; if (w.secret) return !!S.secrets[w.secret];
-    if (w.solved) return !!S.solved[w.solved]; return false;
+    if (w.solved) return !!S.solved[w.solved]; if (w.closed) return !!(S.result && S.result.done && !S.result.final && !S.reopened); return false;
   }
   function unread() { return (C.dispatch || []).filter(function (e) { var st = S.disp[e.id]; return st && st.got && !st.read; }).length; }
   function dispTick() {
-    if (!S.started || (S.result && S.result.done)) return;
+    if (!S.started || (S.result && S.result.done && S.result.final)) return;
     var now = Date.now(), fresh = [], changed = false;
     (C.dispatch || []).forEach(function (e) {
       var st = S.disp[e.id];
@@ -145,6 +146,8 @@
     });
     if (!changed) return;
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (err) {}
+    var tw = fresh.filter(function (e) { return e.twist; })[0];
+    if (tw) { S.disp[tw.id].read = true; banner(tw, 1); setTimeout(twistModal, 1600); return; }
     if (fresh.length) { banner(fresh[fresh.length - 1], fresh.length); if (!cur && !modalKey) render(); else { var b = document.getElementById("msgbtn"); if (b) b.classList.add("live"); } }
   }
   function banner(e, n) {
@@ -156,6 +159,10 @@
     d.appendChild(h); d.appendChild(who); d.appendChild(tx); document.body.appendChild(d);
     try { if (navigator.vibrate) navigator.vibrate([80, 60, 80]); } catch (err) {}
     setTimeout(function () { d.remove(); }, 9000);
+  }
+  function twistModal() {
+    var T = C.twist; var p = document.querySelector(".push"); if (p) p.remove();
+    $layer.innerHTML = '<div class="modal"><div class="inner"><div class="screen wrap" style="padding-bottom:32px"><div class="tapeline"></div><div class="mono">' + esc(det()) + '</div><h1 style="color:var(--alert)">' + esc(L(T.title)) + "</h1>" + mediaHTML(T.img, 0, "") + '<p style="white-space:pre-wrap">' + esc(L(T.body)) + '</p><button class="btn danger" data-act="reopen">' + esc(t("reopenBtn")) + "</button></div></div></div>";
   }
   function inboxModal() {
     var list = (C.dispatch || []).filter(function (e) { return S.disp[e.id] && S.disp[e.id].got; }).sort(function (a, b) { return S.disp[b.id].got - S.disp[a.id].got; });
@@ -239,7 +246,7 @@
     var tabs = { scene: scene, evidence: evidenceTab, people: peopleTab, board: board, mentor: mentorTab };
     var newCount = Object.keys(S.found).filter(function (k) { return !S.seen[k]; }).length;
     var body = (tabs[S.tab] || scene)();
-    $app.innerHTML = '<div class="top wrap"><div class="spread"><div class="grow"><div class="mono">' + esc(det()) + " · " + esc(t("chapter")) + " " + S.ch + "/3</div><h2>" + esc(L(C.title)) + '</h2></div><button class="icon' + (unread() ? " live" : "") + '" id="msgbtn" data-act="inbox" aria-label="' + esc(t("msgApp")) + '">' + (unread() ? unread() : "MSG") + '</button><button class="icon" data-act="partner" aria-label="' + esc(t("partner")) + '">' + (cap.named ? "2P" : "+1") + '</button><button class="icon" data-act="settings" aria-label="' + esc(t("settings")) + '">SET</button></div></div>' +
+    $app.innerHTML = '<div class="top wrap"><div class="spread"><div class="grow"><div class="mono">' + esc(det()) + " · " + esc(t("chapter")) + " " + S.ch + "/" + (S.reopened ? 4 : 3) + "</div><h2>" + esc(L(C.title)) + '</h2></div><button class="icon' + (unread() ? " live" : "") + '" id="msgbtn" data-act="inbox" aria-label="' + esc(t("msgApp")) + '">' + (unread() ? unread() : "MSG") + '</button><button class="icon" data-act="partner" aria-label="' + esc(t("partner")) + '">' + (cap.named ? "2P" : "+1") + '</button><button class="icon" data-act="settings" aria-label="' + esc(t("settings")) + '">SET</button></div></div>' +
       '<div class="screen wrap">' + body + "</div>" +
       '<nav class="nav"><div class="inner">' + ["scene", "evidence", "people", "board", "mentor"].map(function (k) {
         return '<button data-act="tab" data-id="' + k + '" aria-current="' + (S.tab === k) + '">' + esc(t(k)) + (k === "evidence" && newCount ? '<span class="dot"></span>' : "") + "</button>";
@@ -271,6 +278,7 @@
     var h = '<div class="card col"><div class="spread"><h3>' + esc(t("briefing")) + " · " + esc(C.mentor.name) + "</h3></div>" + mediaHTML(C.intro, 0, "", "video") + '<p class="mute" style="font-size:13px">' + esc(L(C.briefing)) + '</p><p class="mute" style="font-size:13px">' + esc(L(C.officer)) + "</p></div>";
     h += '<div class="mono">' + esc(t("search")) + '</div><div class="list">';
     C.locations.forEach(function (loc) {
+      if (loc.ch > 3 && !S.reopened) return;
       var open = loc.ch <= S.ch, total = 0, got = 0;
       loc.actions.forEach(function (a) { (a.gives || []).forEach(function (g) { total++; if (has(g)) got++; }); });
       h += '<button class="item" data-act="loc" data-id="' + loc.id + '"' + (open ? "" : " disabled") + '><span class="glyph">' + (open ? got + "/" + total : "CH " + loc.ch) + '</span><span class="grow"><b>' + esc(L(loc.name)) + '</b><br><span class="mute">' + (open ? (got === total ? esc(t("found")) : "") : esc(t("locked"))) + "</span></span></button>";
@@ -334,7 +342,7 @@
       var p = C.people[k];
       h += '<button class="item" data-act="talk" data-id="' + k + '"><img class="thumb" src="' + MEDIA + esc(p.img) + '" alt="" data-miss="1"><span class="grow"><b>' + esc(p.name) + ", " + p.age + '</b><br><span class="mute">' + esc(L(p.role)) + "</span></span>" + (S.shut[k] ? '<span class="tag warn">' + esc(t("locked")) + "</span>" : '<span class="tag">' + esc(t("talk")) + "</span>") + "</button>";
     });
-    Object.keys(C.people).forEach(function (k) { var p = C.people[k]; if (p.ch > S.ch) h += '<div class="item" style="opacity:.5"><span class="glyph">CH ' + p.ch + '</span><span class="grow mute">' + esc(t("locked")) + "</span></div>"; });
+    Object.keys(C.people).forEach(function (k) { var p = C.people[k]; if (p.ch > S.ch && (p.ch <= 3 || S.reopened)) h += '<div class="item" style="opacity:.5"><span class="glyph">CH ' + p.ch + '</span><span class="grow mute">' + esc(t("locked")) + "</span></div>"; });
     return h + "</div>";
   }
   var cur = null, busy = false;
@@ -439,6 +447,7 @@
   function board() {
     var h = '<p class="mute">' + esc(t("boardIntro")) + "</p>", open = 0;
     C.deductions.forEach(function (d) {
+      if (d.ch > 3 && !S.reopened) return;
       if (d.ch > S.ch) { h += '<div class="card" style="opacity:.5"><div class="mono">' + esc(t("locked")) + " · " + esc(t("chapter")) + " " + d.ch + "</div></div>"; return; }
       var sel = S.attach[d.id] || [];
       if (S.solved[d.id]) { h += '<div class="card col"><div class="spread"><h3>' + esc(L(d.q)) + '</h3><span class="tag ok">' + esc(t("solved")) + '</span></div><p class="note lab">' + esc(L(d.concl)) + "</p></div>"; return; }
@@ -532,37 +541,37 @@
   var acc = { who: [], why: "", weapon: "", entry: "" };
   function accuseModal() {
     if (S.failed) return modal(t("accuse"), '<p class="note alert">' + esc(t("closed")) + '</p><button class="btn" data-act="reset2">' + esc(t("replay")) + "</button>");
-    var A = C.accuse, imgs = Object.keys(S.found).filter(function (id) { return ev(id).kind !== "device"; });
+    var A = S.reopened ? C.accuse2 : C.accuse, LB = A.labels || {}, imgs = Object.keys(S.found).filter(function (id) { return ev(id).kind !== "device"; });
     function opts(name, list, val) { return '<select id="' + name + '"><option value="">-</option>' + list.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (val === o[0] ? " selected" : "") + ">" + esc(o[1]) + "</option>"; }).join("") + "</select>"; }
     var evOpts = imgs.map(function (id) { return [id, L(ev(id).name)]; });
-    var h = '<div class="mono">' + esc(t("who")) + '</div><div class="list">' + A.suspects.map(function (s) { return '<button class="pick" data-act="who" data-id="' + s.id + '" aria-pressed="' + (acc.who.indexOf(s.id) >= 0) + '"><b>' + esc(L(s.name)) + "</b></button>"; }).join("") + "</div>" +
+    var h = '<div class="mono">' + esc(LB.who ? L(LB.who) : t("who")) + '</div><div class="list">' + A.suspects.map(function (s) { return '<button class="pick" data-act="who" data-id="' + s.id + '" aria-pressed="' + (acc.who.indexOf(s.id) >= 0) + '"><b>' + esc(L(s.name)) + "</b></button>"; }).join("") + "</div>" +
       '<label class="f" for="why">' + esc(t("why")) + opts("why", A.motives.map(function (m) { return [m.id, L(m.label)]; }), acc.why) + "</label>" +
-      '<label class="f" for="weapon">' + esc(t("weapon")) + opts("weapon", evOpts, acc.weapon) + "</label>" +
-      '<label class="f" for="entry">' + esc(t("entry")) + opts("entry", evOpts, acc.entry) + "</label>" +
+      '<label class="f" for="weapon">' + esc(LB.weapon ? L(LB.weapon) : t("weapon")) + opts("weapon", evOpts, acc.weapon) + "</label>" +
+      '<label class="f" for="entry">' + esc(LB.entry ? L(LB.entry) : t("entry")) + opts("entry", evOpts, acc.entry) + "</label>" +
       '<button class="btn danger" data-act="submitAcc">' + esc(t("submit")) + "</button>";
     modal(t("accuse"), h, "accuse");
   }
   function readAcc() { ["why", "weapon", "entry"].forEach(function (k) { var el = document.getElementById(k); if (el) acc[k] = el.value; }); }
   function submitAcc() {
-    readAcc(); var A = C.accuse; if (!acc.who.length) return;
+    readAcc(); var A = S.reopened ? C.accuse2 : C.accuse; if (!acc.who.length) return;
     var okWho = acc.who.filter(function (w) { return A.guilty.indexOf(w) >= 0; }).length, bad = acc.who.length - okWho;
-    var pts = (bad ? 0 : okWho * 25) + ((A.motives.filter(function (m) { return m.id === acc.why; })[0] || {}).ok ? 20 : 0) + (acc.weapon === A.weapon ? 15 : 0) + (A.entry.indexOf(acc.entry) >= 0 ? 15 : 0);
+    var pts = (bad ? 0 : Math.round(50 * okWho / A.guilty.length)) + ((A.motives.filter(function (m) { return m.id === acc.why; })[0] || {}).ok ? 20 : 0) + (acc.weapon === A.weapon ? 15 : 0) + (A.entry.indexOf(acc.entry) >= 0 ? 15 : 0);
     pts = Math.max(0, pts - S.totalHints * 3 - S.wrongAccusations * 10);
-    var verdict = bad || okWho === 0 ? "bad" : okWho === 2 ? "good" : "partial";
+    var verdict = bad || okWho === 0 ? "bad" : okWho === A.guilty.length ? "good" : "partial";
     if (verdict === "bad") {
       S.wrongAccusations++; if (S.diff === "cold") S.failed = true;
       save(); closeModal(); modal(t("accuse"), '<p class="note alert">' + esc(t("verdictBad")) + "</p><p>" + esc(S.failed ? t("closed") : t("retry")) + "</p>" + (S.failed ? '<button class="btn" data-act="reset2">' + esc(t("replay")) + "</button>" : '<button class="btn" data-act="closeModal">' + esc(t("close")) + "</button>")); return;
     }
-    S.result = { done: true, pts: pts, verdict: verdict, xp: Math.round(pts * DIFF[S.diff].mult) }; save(); closeModal(); render(); window.scrollTo(0, 0);
+    S.result = { done: true, final: !!S.reopened, pts: pts, verdict: verdict, xp: Math.round(pts * DIFF[S.diff].mult) }; acc = { who: [], why: "", weapon: "", entry: "" }; save(); closeModal(); render(); window.scrollTo(0, 0);
   }
   function debrief() {
-    var R = S.result, D = C.debrief;
-    $app.innerHTML = '<div class="screen wrap"><div class="tapeline"></div><div class="mono">' + esc(t("debrief")) + " · " + esc(det()) + "</div><h1>" + esc(R.verdict === "good" ? t("verdictGood") : t("verdictPartial")) + "</h1>" +
-      '<div class="card row"><div class="score">' + R.pts + '</div><div class="grow"><div class="mono">' + esc(t("score")) + "</div><p>" + esc(t("d_" + S.diff)) + " x" + DIFF[S.diff].mult + " = <b>" + R.xp + " XP</b></p><p class=\"mute\">" + esc(t("hintsUsedL")) + ": " + S.totalHints + "</p></div></div>" +
+    var R = S.result, D = R.final ? C.debrief2 : C.debrief, R1 = S.result1;
+    $app.innerHTML = '<div class="screen wrap"><div class="tapeline"></div><div class="mono">' + esc(t("debrief")) + " · " + esc(det()) + "</div><h1>" + esc(R.final ? t("verdictFinal") : R.verdict === "good" ? t("verdictGood") : t("verdictPartial")) + "</h1>" +
+      '<div class="card row"><div class="score">' + R.pts + '</div><div class="grow"><div class="mono">' + esc(t("score")) + "</div><p>" + esc(t("d_" + S.diff)) + " x" + DIFF[S.diff].mult + " = <b>" + R.xp + " XP</b></p><p class=\"mute\">" + esc(t("hintsUsedL")) + ": " + S.totalHints + (R1 ? " · " + esc(t("firstClose")) + ": " + R1.pts : "") + "</p></div></div>" +
       '<div class="card col"><h3>' + esc(t("happened")) + "</h3><p>" + esc(L(D.happened)) + "</p></div>" +
       '<div class="card col"><h3>' + esc(t("real")) + "</h3><p>" + esc(L(D.real)) + "</p></div>" +
       '<div class="card col"><h3>' + esc(t("fact")) + '</h3><p style="white-space:pre-wrap">' + esc(L(D.fact)) + "</p></div>" +
-      '<div class="card col" style="border-color:var(--marker)"><div class="mono">' + esc(t("next")) + "</div><p>" + esc(t("nextBody")) + '</p><button class="btn" data-act="pay">' + esc(t("trial")) + "</button></div>" +
+      (R.final ? '<div class="card col" style="border-color:var(--marker)"><div class="mono">' + esc(t("next")) + "</div><p>" + esc(t("nextBody")) + '</p><button class="btn" data-act="pay">' + esc(t("trial")) + "</button></div>" : '<p class="note">' + esc(t("closedNote")) + "</p>") +
       '<button class="btn ghost" data-act="reset2">' + esc(t("replay")) + "</button></div>";
   }
 
@@ -633,7 +642,8 @@
     app: function (id) { phoneApp = id; phoneModal(); },
     clip: function (id) { addEv(id); save(); phoneModal(); },
     recover: function () { S.lab.thread = Date.now() + (S.diff === "rookie" ? 12 : C.phone.threads[2].recoverSecs) * 1000; save(); phoneModal(); },
-    accuse: function () { if (S.ch < 3) return toast(t("accuseLocked")); accuseModal(); },
+    accuse: function () { if (S.ch < 3 || (S.reopened && !S.solved[7])) return toast(t("accuseLocked")); accuseModal(); },
+    reopen: function () { S.result1 = S.result; S.result = null; S.reopened = true; S.ch = 4; S.tab = "scene"; S.shut = {}; $layer.innerHTML = ""; modalKey = null; save(); render(); window.scrollTo(0, 0); toast(t("chapter") + " 4. " + t("newCh")); },
     who: function (id) { readAcc(); var i = acc.who.indexOf(id); if (i >= 0) acc.who.splice(i, 1); else acc.who.push(id); accuseModal(); },
     submitAcc: submitAcc, pay: function () { toast(t("demoPay")); },
     pref: function (id) { S.contentPref = id; S.revealed = {}; save(); settingsModal(); },
