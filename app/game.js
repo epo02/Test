@@ -5,7 +5,7 @@
   var $app = document.getElementById("app");
   var $layer = document.getElementById("layer");
   var MEDIA = "media/";
-  var KEY = "coldfiles.v1";
+  var KEY = "coldfiles.v2";
 
   /* ---------- UI strings ---------- */
   var UI = {
