@@ -39,7 +39,7 @@
       reset: "Reset progress", resetAsk: "Erase all progress?", yes: "Yes, erase", graphic: "Graphic content", reveal: "Reveal", readInstead: "Read description", protectedOn: "Blurred in protected mode.",
       partner: "Investigate together", partnerBody: "Share a case code. Anyone who opens this page and enters the same code joins your investigation.", code: "Case code", join: "Join", leave: "Leave", peers: "Detectives on this case", you: "you",
       coopOff: "Playing together is not available in this view.", chat: "Message your partner", newCh: "New leads opened", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "PHONE", stm: "STMT", clp: "CLIP",
-      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", enter: "Enter the house", hintsUsedL: "Hints used", media404: "Media not loaded"
+      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", m_calm: "Composed", m_nervous: "Rattled", enter: "Enter the house", hintsUsedL: "Hints used", media404: "Media not loaded"
     },
     es: {
       tagline: "Casos reales. Tu investigación.", ageTitle: "Antes de empezar", ageBody: "Cold Files trata crímenes violentos. Indica tu año de nacimiento.",
@@ -71,7 +71,7 @@
       reset: "Reiniciar progreso", resetAsk: "¿Borrar todo el progreso?", yes: "Sí, borrar", graphic: "Contenido gráfico", reveal: "Mostrar", readInstead: "Leer descripción", protectedOn: "Difuminado en modo protegido.",
       partner: "Investigar en equipo", partnerBody: "Comparte un código de caso. Quien abra esta página e ingrese el mismo código se une a tu investigación.", code: "Código de caso", join: "Unirse", leave: "Salir", peers: "Detectives en este caso", you: "tú",
       coopOff: "Jugar en equipo no está disponible en esta vista.", chat: "Escribe a tu compañero", newCh: "Nuevas pistas abiertas", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "TEL", stm: "DECL", clp: "RECORTE",
-      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", enter: "Entrar a la casa", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
+      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", m_calm: "Tranquilo", m_nervous: "Alterado", enter: "Entrar a la casa", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
     }
   };
 
@@ -186,7 +186,8 @@
     return h + "</div>";
   }
   document.addEventListener("error", function (e) {
-    var el = e.target; if (!el || !el.getAttribute || !el.getAttribute("data-miss")) return;
+    var el = e.target; if (!el || !el.getAttribute || !(el.getAttribute("data-miss") || el.getAttribute("data-stage"))) return;
+    if (el.getAttribute("data-stage")) { var im = document.createElement("img"); im.src = MEDIA + el.getAttribute("data-stage"); im.alt = ""; el.replaceWith(im); return; }
     var box = el.closest(".media"); if (box && el.tagName === "VIDEO") { box.remove(); } else if (box) { box.classList.remove("blur"); box.innerHTML = '<div class="missing">' + esc(t("media404")) + "</div>"; } else { el.style.visibility = "hidden"; }
   }, true);
 
@@ -299,11 +300,18 @@
   }
   var cur = null, busy = false;
   function comp(k) { return S.composure[k] == null ? C.people[k].composure : S.composure[k]; }
+  function mood(k) { var p = C.people[k]; return p.loops && p.loops.nervous && (S.shut[k] || comp(k) < 60) ? "nervous" : "calm"; }
+  function stageHTML(k) {
+    var p = C.people[k], m = mood(k), f = p.loops && (p.loops[m] || p.loops.calm);
+    var inner = f ? '<video autoplay loop muted playsinline preload="auto" poster="' + MEDIA + esc(p.img) + '" src="' + MEDIA + esc(f) + '" data-stage="' + esc(p.img) + '"></video>' : '<img src="' + MEDIA + esc(p.img) + '" alt="" data-miss="1">';
+    return inner + '<span class="tag ' + (m === "nervous" ? "warn" : "ok") + '">' + esc(t(m === "nervous" ? "m_nervous" : "m_calm")) + "</span>";
+  }
+  function setStage() { var el = document.getElementById("stage"); if (!el || !cur) return; if (el.getAttribute("data-mood") === mood(cur)) return; el.setAttribute("data-mood", mood(cur)); el.innerHTML = stageHTML(cur); }
   function interview(k) {
     cur = k; var p = C.people[k]; S.chats[k] = S.chats[k] || [];
     var c = comp(k);
     var chips = p.quick.map(function (q, i) { return '<button class="chip" data-act="quick" data-id="' + i + '">' + esc(L(q.q)) + "</button>"; }).join("");
-    var h = '<div class="top wrap"><div class="row"><button class="icon" data-act="closeTalk" aria-label="' + esc(t("back")) + '">&lt;</button><img class="face" src="' + MEDIA + esc(p.img) + '" alt="" data-miss="1"><div class="grow"><h3>' + esc(p.name) + '</h3><div class="mono">' + esc(t("aiLabel")) + " · " + esc(t("composure")) + '</div><div class="meter' + (c < 35 ? " low" : "") + '" id="meter"><i style="width:' + c + '%"></i></div></div><button class="icon" data-act="speak" id="spk" aria-label="' + esc(t("speakOn")) + '">' + (S.speak ? "VOX" : "MUTE") + "</button></div></div>" +
+    var h = '<div class="top wrap"><div class="row"><button class="icon" data-act="closeTalk" aria-label="' + esc(t("back")) + '">&lt;</button><img class="face" src="' + MEDIA + esc(p.img) + '" alt="" data-miss="1"><div class="grow"><h3>' + esc(p.name) + '</h3><div class="mono">' + esc(t("aiLabel")) + " · " + esc(t("composure")) + '</div><div class="meter' + (c < 35 ? " low" : "") + '" id="meter"><i style="width:' + c + '%"></i></div></div><button class="icon" data-act="speak" id="spk" aria-label="' + esc(t("speakOn")) + '">' + (S.speak ? "VOX" : "MUTE") + '</button></div><div class="stage" id="stage" data-mood="' + mood(k) + '">' + stageHTML(k) + "</div></div>" +
       '<div class="chat wrap" id="chat"></div>' +
       '<div class="composer wrap"><div class="chips">' + chips + '</div><div class="line"><button class="icon" data-act="present" aria-label="' + esc(t("present")) + '">EV</button><input id="q" type="text" autocomplete="off" placeholder="' + esc(t("ask")) + '"><button class="icon" id="mic" data-act="mic"' + (cap.dict ? "" : " hidden") + ">" + esc(t("mic")) + '</button><button class="btn" data-act="sendq">' + esc(t("send")) + "</button></div></div>";
     $layer.innerHTML = '<div class="modal keep"><div class="inner">' + h + "</div></div>";
@@ -384,7 +392,7 @@
       if (DIFF[S.diff].shut && S.strikes[cur] >= 3) { S.shut[cur] = true; S.chats[cur].push({ r: "them", t: t("lawyer") }); save(); drawChat(); }
       else reply(cur, t("irrelevant"));
     }
-    var m = document.getElementById("meter"); if (m) { m.firstElementChild.style.width = comp(cur) + "%"; m.classList.toggle("low", comp(cur) < 35); }
+    setStage(); var m = document.getElementById("meter"); if (m) { m.firstElementChild.style.width = comp(cur) + "%"; m.classList.toggle("low", comp(cur) < 35); }
     save();
   }
 

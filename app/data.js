@@ -157,7 +157,7 @@ window.CASE = {
 
   /* ---------- people ---------- */
   people: {
-    laura: { ch: 1, img: "laura.jpg", voice: "airy", name: "Laura Hale", age: 38,
+    laura: { ch: 1, img: "laura.jpg", loops: { calm: "laura_calm.mp4", nervous: "laura_nervous.mp4" }, voice: "airy", name: "Laura Hale", age: 38,
       role: { en: "Victim's wife", es: "Esposa de la víctima" },
       persona: "Laura Hale, 38, part time office manager at a dental clinic, wife of the victim Martin Hale. Soft, controlled voice. You want to be seen as a victim. You speak in short careful sentences and get colder and faster when cornered. You are guilty: you planned your husband's death with your lover, but you will never volunteer that.",
       story: "You and Martin came home from a dinner party at 23:40 on Saturday. Around 01:00 you got up for water and saw two men in the hallway. One hit you. You woke at dawn tied up, freed your hands, found Martin dead and called for help at 07:48. Your jewelry was stolen.",
@@ -183,7 +183,7 @@ window.CASE = {
         { q: { en: "How was your marriage?", es: "¿Cómo era su matrimonio?" }, a: { en: "Quiet. Martin worked, he came home, he read his boat magazines. We did not fight, if that is what you mean.", es: "Tranquilo. Martin trabajaba, llegaba a casa, leía sus revistas de barcos. No peleábamos, si a eso se refiere." } },
         { q: { en: "Did Martin have life insurance?", es: "¿Martin tenía seguro de vida?" }, a: { en: "I suppose so. Something small through his work. I never dealt with that.", es: "Supongo. Algo pequeño por su trabajo. Yo nunca me ocupé de eso." } }
       ] },
-    victor: { ch: 2, img: "victor.jpg", voice: "rounded", name: "Victor Sorn", age: 52,
+    victor: { ch: 2, img: "victor.jpg", loops: { calm: "victor.mp4" }, voice: "rounded", name: "Victor Sorn", age: 52,
       role: { en: "Boatyard owner", es: "Dueño del astillero" },
       persona: "Victor Sorn, 52, owner of a small boatyard. Gruff, impatient, blunt. You are innocent and angry at being suspected, but you answer honestly.",
       story: "Martin Hale's survey report last month said a boat you were selling had hull damage, and it cost you the sale. You argued with him loudly at the marina cafe ten days ago. On Saturday night you were at your yard until about 03:00 fixing a bilge pump before a Sunday launch. Your yard camera recorded you, and at 02:10 you called a parts supplier's emergency line. You did not like Martin, but you say he was honest.",
@@ -194,7 +194,7 @@ window.CASE = {
         { q: { en: "Where were you on Saturday night?", es: "¿Dónde estuvo el sábado en la noche?" }, a: { en: "At my yard till three, up to my elbows in a bilge pump. I have a camera on the gate, and I rang the parts line at ten past two. Check it.", es: "En mi astillero hasta las tres, con una bomba de sentina. Tengo cámara en el portón y llamé a la línea de repuestos a las dos y diez. Verifíquelo." } },
         { q: { en: "What kind of man was Martin?", es: "¿Qué clase de hombre era Martin?" }, a: { en: "Stubborn. Half deaf. Honest, damn him. He would not change a word of that report.", es: "Terco. Medio sordo. Honesto, maldita sea. No quiso cambiar ni una palabra del informe." } }
       ] },
-    ines: { ch: 2, hidden: true, img: "ines.jpg", voice: "glassy", name: "Ines Calder", age: 67,
+    ines: { ch: 2, hidden: true, img: "ines.jpg", loops: { calm: "ines.mp4" }, voice: "glassy", name: "Ines Calder", age: 67,
       role: { en: "Neighbor", es: "Vecina" },
       persona: "Ines Calder, 67, retired school secretary who lives across the street from the Hales. Precise, observant, slightly offended when doubted. A light sleeper.",
       story: "At 01:52 on Sunday you saw a small white car leave the alley behind the Hale house with its lights off, one person inside. You know the time because your clock projects it on the ceiling. You have also seen the same small white car parked in that alley on two weekday afternoons this month, when Mr. Hale was at work. You heard no shouting and no breaking glass that night. You think Mrs. Hale is 'always on that phone'.",
@@ -205,7 +205,7 @@ window.CASE = {
         { q: { en: "Had you seen that car before?", es: "¿Había visto ese auto antes?" }, a: { en: "Twice this month. Weekday afternoons, parked in the alley. When Mr. Hale was at work, since you ask.", es: "Dos veces este mes. Tardes entre semana, estacionado en el callejón. Cuando el señor Hale estaba trabajando, ya que pregunta." } },
         { q: { en: "Did you hear a break in?", es: "¿Oyó que forzaran la entrada?" }, a: { en: "No glass, no shouting, no dog barking. I would have heard. It was a very quiet night.", es: "Ni vidrios, ni gritos, ni perros. Lo habría oído. Fue una noche muy silenciosa." } }
       ] },
-    graham: { ch: 3, img: "graham.jpg", voice: "rounded", name: "Graham Pike", age: 41,
+    graham: { ch: 3, img: "graham.jpg", loops: { calm: "graham_calm.mp4", nervous: "graham_nervous.mp4" }, voice: "rounded", name: "Graham Pike", age: 41,
       role: { en: "Sales rep, Port Ansel", es: "Vendedor, Port Ansel" },
       persona: "Graham Pike, 41, regional sales rep for a medical uniform company, married, lives in Port Ansel. Polite salesman warmth that thins out under pressure; you clear your throat when nervous. You are guilty: you drove to Harlow Bay and struck Martin Hale, but you will never volunteer that.",
       story: "You were in Port Ansel all weekend. On Saturday you checked into the Calloway Hotel at 18:05 ahead of a Monday client meeting, had dinner with your old friend Owen Tate at Brasa Grill until about 23:00, and slept in room 412. You know Laura Hale only as a customer contact at a dental clinic.",
@@ -227,7 +227,7 @@ window.CASE = {
         { q: { en: "How do you know Laura Hale?", es: "¿De dónde conoce a Laura Hale?" }, a: { en: "She orders uniforms for a dental clinic. A customer. I have maybe forty like her.", es: "Hace pedidos de uniformes para una clínica dental. Una clienta. Tengo unas cuarenta como ella." } },
         { q: { en: "Why did you rent a car?", es: "¿Por qué alquiló un auto?" }, a: { en: "Mine was in the shop. I have client visits. Is that a crime now?", es: "El mío estaba en el taller. Tengo visitas a clientes. ¿Ahora eso es delito?" } }
       ] },
-    owen: { ch: 3, img: "owen.jpg", voice: "buttery", name: "Owen Tate", age: 43,
+    owen: { ch: 3, img: "owen.jpg", loops: { calm: "owen_calm.mp4", nervous: "owen_nervous.mp4" }, voice: "buttery", name: "Owen Tate", age: 43,
       role: { en: "Graham's friend", es: "Amigo de Graham" },
       persona: "Owen Tate, 43, runs a small roofing crew in Port Ansel. Friendly and talkative; goes quiet and short when frightened. You are not a killer, you thought you were covering for an affair, and you are scared.",
       story: "You had dinner with your old college friend Graham Pike at Brasa Grill on Saturday until about 23:00, then walked him back to the Calloway Hotel.",
