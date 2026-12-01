@@ -39,7 +39,7 @@
       reset: "Reset progress", resetAsk: "Erase all progress?", yes: "Yes, erase", graphic: "Graphic content", reveal: "Reveal", readInstead: "Read description", protectedOn: "Blurred in protected mode.",
       partner: "Investigate together", partnerBody: "Share a case code. Anyone who opens this page and enters the same code joins your investigation.", code: "Case code", join: "Join", leave: "Leave", peers: "Detectives on this case", you: "you",
       coopOff: "Playing together is not available in this view.", chat: "Message your partner", newCh: "New leads opened", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "PHONE", stm: "STMT", clp: "CLIP",
-      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", hintsUsedL: "Hints used", media404: "Media not loaded"
+      aiLabel: "AI character", report: "Report reply", reported: "Thanks. The reply was flagged.", objectives: "Open questions", enter: "Enter the house", hintsUsedL: "Hints used", media404: "Media not loaded"
     },
     es: {
       tagline: "Casos reales. Tu investigación.", ageTitle: "Antes de empezar", ageBody: "Cold Files trata crímenes violentos. Indica tu año de nacimiento.",
@@ -71,7 +71,7 @@
       reset: "Reiniciar progreso", resetAsk: "¿Borrar todo el progreso?", yes: "Sí, borrar", graphic: "Contenido gráfico", reveal: "Mostrar", readInstead: "Leer descripción", protectedOn: "Difuminado en modo protegido.",
       partner: "Investigar en equipo", partnerBody: "Comparte un código de caso. Quien abra esta página e ingrese el mismo código se une a tu investigación.", code: "Código de caso", join: "Unirse", leave: "Salir", peers: "Detectives en este caso", you: "tú",
       coopOff: "Jugar en equipo no está disponible en esta vista.", chat: "Escribe a tu compañero", newCh: "Nuevas pistas abiertas", doc: "DOC", aud: "AUDIO", vid: "VIDEO", dev: "TEL", stm: "DECL", clp: "RECORTE",
-      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
+      aiLabel: "Personaje de IA", report: "Reportar respuesta", reported: "Gracias. La respuesta fue marcada.", objectives: "Preguntas abiertas", enter: "Entrar a la casa", hintsUsedL: "Pistas usadas", media404: "Medio no cargado"
     }
   };
 
@@ -216,9 +216,17 @@
       '<div class="col"><div class="mono">' + esc(t("difficulty")) + "</div>" + d + '</div><button class="btn" data-act="begin">' + esc(t("begin")) + "</button></div>";
   }
 
+  /* ---------- opening cinematic ---------- */
+  function cinema() {
+    var h = '<div class="media"><video controls autoplay playsinline preload="auto" src="' + MEDIA + esc(C.intro) + '" data-miss="1"></video></div>' +
+      '<div class="mono">' + esc(C.mentor.name) + '</div><p>' + esc(L(C.briefing)) + '</p><p class="note">' + esc(L(C.officer)) + '</p>' +
+      '<button class="btn" data-act="startCase">' + esc(t("enter")) + "</button>";
+    $layer.innerHTML = '<div class="modal"><div class="inner"><div class="top wrap"><div class="mono">' + esc(t("caseFile")) + "</div><h2>" + esc(L(C.title)) + '</h2></div><div class="screen wrap" style="padding-bottom:32px">' + h + "</div></div></div>";
+  }
+
   /* ---------- scene ---------- */
   function scene() {
-    var h = '<div class="card col"><div class="spread"><h3>' + esc(t("briefing")) + " · " + esc(C.mentor.name) + "</h3></div>" + mediaHTML(C.intro, 0, "", "video") + mediaHTML(C.briefing.audio, 0, "", "audio") + '<p class="mute" style="font-size:13px">' + esc(L(C.briefing)) + "</p></div>";
+    var h = '<div class="card col"><div class="spread"><h3>' + esc(t("briefing")) + " · " + esc(C.mentor.name) + "</h3></div>" + mediaHTML(C.intro, 0, "", "video") + '<p class="mute" style="font-size:13px">' + esc(L(C.briefing)) + '</p><p class="mute" style="font-size:13px">' + esc(L(C.officer)) + "</p></div>";
     h += '<div class="mono">' + esc(t("search")) + '</div><div class="list">';
     C.locations.forEach(function (loc) {
       var open = loc.ch <= S.ch, total = 0, got = 0;
@@ -546,7 +554,8 @@
     age: function () { var y = parseInt(document.getElementById("birth").value, 10); if (!(y > 1900 && y <= new Date().getFullYear())) return; S.birth = y; save(); render(); },
     regate: function () { S.birth = 0; save(); render(); },
     diff: function (id) { S.diff = id; save(); render(); },
-    begin: function () { S.started = true; Object.keys(C.evidence).forEach(function (id) { if (ev(id).start) addEv(id, true); }); save(); render(); window.scrollTo(0, 0); },
+    begin: function () { cinema();},
+    startCase: function () { S.started = true; Object.keys(C.evidence).forEach(function (id) { if (ev(id).start) addEv(id, true); }); $layer.innerHTML = ""; modalKey = null; save(); render(); window.scrollTo(0, 0); },
     tab: function (id) { S.tab = id; save(); render(); window.scrollTo(0, 0); },
     settings: settingsModal, partner: partnerModal, closeModal: function () { closeModal(); },
     loc: function (id) { locModal(id); },

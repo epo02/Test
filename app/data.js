@@ -7,7 +7,11 @@ window.CASE = {
     es: "Un hombre muerto en su cama. Su esposa dice que fueron dos ladrones."
   },
   cover: "exterior.jpg",
-  intro: "intro.mp4",
+  intro: "opening.mp4",
+  officer: {
+    en: "Officer at the door: Detective. Victim is Martin Hale, forty six, upstairs in the bedroom. His wife called at seven forty eight. She says two men broke in around one, knocked her out and tied her up. Drawers are dumped, jewelry is gone. But the back door was unlocked, and I can't find a single sign of a break in. She's in the kitchen. Nobody has touched the room.",
+    es: "Agente en la puerta: Detective. La víctima es Martin Hale, cuarenta y seis años, arriba en el dormitorio. Su esposa llamó a las siete cuarenta y ocho. Dice que dos hombres entraron cerca de la una, la dejaron inconsciente y la ataron. Los cajones están volcados, las joyas no están. Pero la puerta trasera estaba sin seguro y no encuentro ni una señal de entrada forzada. Ella está en la cocina. Nadie ha tocado el cuarto."
+  },
   advisory: {
     en: ["Violence", "Crime scene images", "Infidelity"],
     es: ["Violencia", "Imágenes de escena del crimen", "Infidelidad"]
