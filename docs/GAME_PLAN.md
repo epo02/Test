@@ -1,6 +1,6 @@
-# Cold File: Game Plan
+# Cold Files: Game Plan
 
-Working title: **Cold File** (alternatives: *Open Case*, *Case Unsealed*).
+Working title: **Cold Files**.
 A mobile detective game where the player works real solved crimes and real unsolved cases as an investigator: reading files, examining evidence, interviewing witnesses and suspects, building a theory and defending it.
 
 Platforms: Android first, then iOS. Business model: subscription with a free entry case.
@@ -51,12 +51,51 @@ Briefing -> Collect -> Examine -> Interview -> Connect -> Theorize -> Accuse/Sub
   - **Present evidence** to catch a contradiction. A successful confrontation unlocks new testimony.
   - Subjects have a **composure meter**. Push too hard without proof and they stop talking or ask for a lawyer (on higher difficulties this is permanent for that chapter).
   - Statements are saved automatically as transcript lines that can be pinned to the board.
+- **Seized devices: phone access.** See section 3A. The victim's or a suspect's phone is a fully explorable device and one of the richest evidence sources in each case.
 - **Case board.** Cork board with pins and string. The player links people, places, items and statements. Valid links unlock deductions; this is how the game checks understanding without multiple choice.
 - **Timeline builder.** Drag events into order. Conflicts between two testimonies light up, pointing to who is lying.
 - **Lab and records requests.** Send an item for fingerprints, DNA, ballistics, phone tower data. Results arrive after a real time delay (minutes to hours), which creates a natural reason to return.
 - **Field visits.** Scene exploration through panoramic stills or short video walkthroughs with tappable hotspots.
 - **The accusation.** Name the suspect, motive, means and opportunity, and attach supporting evidence to each. Weak support gets the case rejected by the prosecutor character, with feedback.
 - **Debrief.** A short documentary style ending: what happened in reality, what the player got right, and which parts of the game were reconstructed.
+
+---
+
+## 3A. Phone access and other digital evidence
+
+Most modern investigations are solved on a phone, so each case from Tier 2 up includes at least one seized device that the player operates like a real handset.
+
+**Getting in**
+
+- **Warrant first.** The player must show probable cause to a judge character by attaching evidence to the request. Weak request, no warrant. This makes the phone a reward for good work instead of a free handout.
+- **Unlocking.** The phone is locked. The code comes from the case itself: a birthday in a file, a date on a photo frame, a smudge pattern on the screen, a pet's name mentioned in an interview. On easier difficulties the lab can crack it after a real time delay.
+
+**What is inside**
+
+| App | What the player finds |
+|---|---|
+| Messages and chat apps | Full threads with contacts, group chats, deleted gaps, unsent drafts |
+| Calls and voicemail | Call log with durations, and voicemails the player listens to (voiced with ElevenLabs) |
+| Photos and videos | Gallery with date, time and location data on each item; screenshots; a hidden album |
+| Maps and location history | Where the phone was, hour by hour, to check against alibis |
+| Email, notes, calendar | Appointments, passwords written down, half finished letters |
+| Browser | Search history and open tabs |
+| Banking and payments | Transfers, withdrawals, ride and delivery receipts |
+| Social media | Posts, private messages, who blocked whom |
+| Health and smart home | Step counts, door lock logs, alarm events with timestamps |
+
+**How it plays**
+
+- Any message, photo or log entry can be **clipped as evidence** and sent to the case board or presented in an AI interview ("You told me you were home. Your phone was at the marina at 11:42 pm.").
+- **Deleted data.** Missing messages show as gaps. Sending the phone to the forensic lab recovers them after a delay.
+- **Cross checking.** Location history and timestamps drop directly into the timeline builder, where they collide with witness statements.
+- **Live moments.** While the player holds the phone, a new message or call can arrive from someone who does not know the owner is dead or in custody. The player decides whether to answer, and the reply is an AI conversation.
+- **More devices in later tiers:** laptops, car GPS units, doorbell cameras, smartwatches, a burner phone with almost nothing on it.
+- **Co-op:** only one partner can hold a device at a time, so one reads the messages while the other works the bank records.
+
+**The detective's own phone.** The game's main menu is also styled as the player's work phone: calls from the mentor, texts from witnesses and the lab, the case list, and settings.
+
+**Privacy line.** All of this is simulated game content. The app never reads the player's real messages, contacts, photos or location. The only real permissions it asks for are the microphone (voice interviews) and notifications.
 
 ---
 
@@ -139,7 +178,7 @@ Guardrail: no punishing mechanics. Streaks can be frozen, no content expires for
 
 | Plan | Suggested price (to validate by market) | Includes |
 |---|---|---|
-| Free | $0 | Tutorial case, chapter 1 of every case, Daily Lead, joining a partner's case as guest |
+| Free | $0 | Tutorial case complete with full AI interviews, chapter 1 of every case, Daily Lead, joining a partner's case as guest |
 | Monthly | $7.99 | All cases, weekly chapters, Open Files, guest pass, more Intuition, offline download |
 | Annual | $49.99 | Same, about 48% cheaper than monthly |
 | Free trial | 7 days | Offered at the end of the tutorial case and at the first chapter 1 cliffhanger |
@@ -283,7 +322,7 @@ Realistic crime material needs a clear system so nobody sees something graphic b
 
 **Every asset gets a content level in the case bible**
 
-| Level | Examples | Adult player | Protected mode (under 18 or parental lock) |
+| Level | Examples | Adult player | Protected mode (ages 16 and 17, or parental lock) |
 |---|---|---|---|
 | 0. General | Documents, maps, portraits, locations | Shown | Shown |
 | 1. Mild | Blood stain, weapon, damaged room | Shown | Shown with a short notice |
@@ -299,14 +338,14 @@ Realistic crime material needs a clear system so nobody sees something graphic b
 
 **Settings**
 
-- Age is asked at first launch. Under 18 turns protected mode on and it cannot be turned off.
+- **Minimum age is 16.** Age is asked at first launch and younger users cannot create an account. Players aged 16 and 17 get protected mode on, and it cannot be turned off.
 - **Parental lock:** a PIN can force protected mode on any device, hide specific cases, and turn off live AI chat.
 - Adults choose their default: *Always ask* (default), *Always show*, or *Always blur*.
 - Blurred media is blurred on the server for protected accounts, so the original file is never downloaded to that device.
 
 **How levels are assigned.** An automatic image and video classifier labels every generated asset, and a human reviewer confirms each level 2 item before release.
 
-**Honest note on age ratings.** The stores rate an app by its strongest content, so the game will most likely be rated 16 or 17 plus even with this system. Protected mode is a safeguard for when a younger person does get access, and a comfort option for adults. It is not a way to market the game to children. Minimum account age should be 13, and the live AI chat for minors needs parental consent in several countries.
+**Honest note on age ratings.** The stores rate an app by its strongest content, so the game will most likely be rated 16 or 17 plus even with this system. Protected mode is a safeguard for when a younger person does get access, and a comfort option for adults. It is not a way to market the game to children. The minimum age of 16 matches the expected store rating and avoids the parental consent rules that apply to younger users of AI chat and data collection in the US and the EU.
 
 ---
 
@@ -335,7 +374,7 @@ Core data model: `users`, `subscriptions`, `cases`, `chapters`, `case_sessions` 
 | Phase | Duration | Deliverables | Exit criteria |
 |---|---|---|---|
 | **0. Pre-production** | 3 weeks | Content policy and lawyer check, case bible schema, art and voice style guide, one pilot case fully researched and written, sample assets (10 photorealistic images, 3 voices, 2 Seedance clips), one working AI interview prototype, with real cost numbers | Go or no go on style and cost per case |
-| **1. Vertical slice (Android)** | 6 weeks | Tutorial case playable end to end: evidence locker, AI interviews by voice and text with presenting evidence, content alerts and blur, case board, accusation, debrief, hint ladder, 2 difficulty modes | 10 testers finish the case; they want another one |
+| **1. Vertical slice (Android)** | 6 weeks | Tutorial case playable end to end: evidence locker, one explorable seized phone, AI interviews by voice and text with presenting evidence, content alerts and blur, case board, accusation, debrief, hint ladder, 2 difficulty modes | 10 testers finish the case; they want another one |
 | **2. Closed beta (Android)** | 6 weeks | 3 more cases, accounts, progression and ranks, all 4 difficulties, co-op with invite link and shared board, Daily Lead, notifications, analytics | Internal test track with 100 to 300 players; day 7 retention measured |
 | **3. Soft launch (Android)** | 6 weeks | Subscription and paywall, guest pass, 8 cases total plus the first Open File, Spanish localization, 1 or 2 test countries | Trial and conversion targets from section 7 |
 | **4. iOS and global launch** | 4 weeks | iOS build, StoreKit, store assets, weekly release cadence running | Both stores live |
@@ -370,9 +409,10 @@ Suggested team for phases 1 to 3: 2 Flutter developers, 1 backend developer (par
 4. Pilot: one well documented historic case as the source, fictionalized.
 5. Interviews are live AI from launch, by voice or text, plus AI chat with the mentor and contacts.
 6. Visuals are photorealistic, with content alerts, blur and a protected mode for minors.
+7. Name for now: Cold Files. Minimum age: 16.
+8. Seized phones and other devices are explorable evidence (section 3A).
 
 **Still open**
 
-1. Name and brand. Working title is Cold File.
-2. Voice minute allowance for free and paid players, to set after the pilot measures cost.
-3. Whether to allow accounts under 16 at all, given the rating and parental consent rules.
+1. Voice minute allowance for free and paid players, to set after the pilot measures cost.
+2. Final name and trademark check before the store listing (several detective games already use "Cold Case" style names).
