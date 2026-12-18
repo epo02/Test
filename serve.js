@@ -24,6 +24,14 @@ http.createServer((req, res) => {
       if (req.method === "HEAD") return res.end();
       return fs.createReadStream(file, { start, end }).pipe(res);
     }
+    if (/\.html$/i.test(file)) {
+      // The page is written for Claude, which adds the document header itself. Add it here so phones size it correctly.
+      let html = fs.readFileSync(file, "utf8");
+      if (!/<!doctype/i.test(html.slice(0, 200))) html = '<!doctype html>\n<html lang="en">\n<head>\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n<meta name="theme-color" content="#10151c">\n' + html.replace(/<style>/i, "</head>\n<body>\n<style>") + "\n</body>\n</html>\n";
+      const buf = Buffer.from(html, "utf8");
+      res.writeHead(200, Object.assign(head, { "Content-Length": buf.length }));
+      return res.end(req.method === "HEAD" ? undefined : buf);
+    }
     res.writeHead(200, Object.assign(head, { "Content-Length": st.size }));
     if (req.method === "HEAD") return res.end();
     fs.createReadStream(file).pipe(res);
