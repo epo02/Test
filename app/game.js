@@ -6,10 +6,10 @@
   var VOICES = window.VOICES || { cases: {} };
   CASES.forEach(function (c) {
     var d = VOICES.cases[c.id]; if (!d) return;
-    c.vo = d.vo; c.introVO = d.intro;
+    c.vo = d.vo; c.introVO = d.intro; if (d.introVideo) c.introLong = d.introVideo;
     Object.keys(d.people).forEach(function (k) {
       var p = c.people[k], x = d.people[k]; if (!p) return;
-      p.gender = x.g; p.voiceId = x.id; p.tone = x.tone; p.hitMood = x.hitMood;
+      p.gender = x.g; p.voiceId = x.id; p.tone = x.tone; p.hitMood = x.hitMood; if (x.angry) { p.loops = p.loops || {}; p.loops.angry = x.angry; }
       p.voice = x.g === "f" ? (p.voice === "glassy" ? "glassy" : "airy") : (p.voice === "rounded" ? "rounded" : "buttery");
     });
   });
@@ -441,17 +441,19 @@
   function hasIntroVO() { return !!(C.introVO && C.introVO[S.lang]); }
   function introHTML() {
     if (!hasIntroVO()) return '<div class="media"><video controls autoplay playsinline preload="auto" src="' + MEDIA + esc(C.intro) + '" data-miss="1"></video></div>';
-    return '<div class="media"><video id="introV" autoplay muted loop playsinline preload="auto" src="' + MEDIA + esc(C.intro) + '" data-miss="1"></video></div>' +
+    return '<div class="media"><video id="introV" autoplay muted playsinline preload="auto" src="' + MEDIA + esc(C.introLong || C.intro) + '" data-miss="1"></video></div>' +
       '<button class="btn small ghost" data-act="introAudio" id="introBtn">&#9654; ' + esc(t("introPlay")) + "</button>";
   }
   function stopIntro(keepVideo) { if (introA) { try { introA.pause(); } catch (e) {} introA = null; } var b = document.getElementById("introBtn"); if (b) b.hidden = false; }
   function startIntro() {
     if (!hasIntroVO()) return;
     stopIntro(); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-    var v = document.getElementById("introV"), b = document.getElementById("introBtn");
-    if (v) { v.loop = true; v.currentTime = 0; v.play().catch(function () {}); }
+    /* the picture lasts exactly as long as the narration: speed it slightly to match, loop only if it is far too short, stop when he stops */
+    var v = document.getElementById("introV"), b = document.getElementById("introBtn"), say = C.introVO[S.lang][1];
+    var fit = function () { if (!v || !v.duration) return; var r = v.duration / say; if (r >= 0.8 && r <= 1.25) { v.loop = false; v.playbackRate = r; } else { v.playbackRate = 1; v.loop = v.duration < say; } };
+    if (v) { v.currentTime = 0; if (v.readyState >= 1) fit(); else v.addEventListener("loadedmetadata", fit, { once: true }); v.play().catch(function () {}); }
     var a = introA = clip(C.introVO[S.lang]);
-    a.onended = function () { if (introA === a) introA = null; var v2 = document.getElementById("introV"); if (v2) v2.loop = false; var b2 = document.getElementById("introBtn"); if (b2) b2.hidden = false; };
+    a.onended = function () { if (introA === a) introA = null; var v2 = document.getElementById("introV"); if (v2) { v2.loop = false; v2.pause(); } var b2 = document.getElementById("introBtn"); if (b2) b2.hidden = false; };
     a.play().then(function () { if (b) b.hidden = true; }, function () { if (introA === a) introA = null; if (b) b.hidden = false; });
   }
   function cinema() {
