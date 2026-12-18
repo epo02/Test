@@ -56,6 +56,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tag.new{border-color:var(--marker);color:var(--marker)}
 .tag.ok{border-color:var(--ok);color:var(--ok)}
 .tag.warn{border-color:var(--alert);color:var(--alert)}
+.tag.bad{border-color:#e5484d;color:#ff6b6b;background:rgba(229,72,77,.12)}
 
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink2);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 .nav .inner{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
@@ -198,5 +199,6 @@ select,input[type=number]{background:var(--ink2);border:1px solid var(--line);bo
 <script src="cases/c08.js"></script>
 <script src="cases/c09.js"></script>
 <script src="cases/c10.js"></script>
+<script src="cases/voices.js"></script>
 <script src="cases/rooms.js"></script>
 <script src="game.js"></script>
