@@ -293,13 +293,34 @@
     return mine.filter(function (v) { return re.test(v.name) && !(gender === "f" && /\bmale/i.test(v.name)); })[0] || null;
   }
   var lineAudio = null;
-  function hasVO(k, key) { var m = C.vo && C.vo[S.lang]; return !!(m && m.indexOf(k + "_" + key) >= 0); }
+  function hasVO(k, key) { var m = C.vo && C.vo[S.lang]; return !!(m && m[k + "_" + key]); }
+  /* Recorded lines live in one file per case and language (vo/<lang>/lines.mp3); seg = [start, seconds].
+     clip() plays one slice and behaves like an Audio element for pause/onended/onerror. */
+  var SPR = {};
+  function clip(seg) {
+    var url = MEDIA + "vo/" + S.lang + "/lines.mp3", a = SPR[url];
+    if (!a) { a = SPR[url] = new Audio(url); a.preload = "auto"; }
+    var o = { onended: null, onerror: null }, live = true, timer = null;
+    function tu() { if (live && a.currentTime >= seg[0] + seg[1]) end(); }
+    function halt() { live = false; clearTimeout(timer); a.removeEventListener("timeupdate", tu); try { a.pause(); } catch (e) {} }
+    function end() { if (!live) return; halt(); if (o.onended) o.onended(); }
+    o.pause = function () { if (live) halt(); };
+    o.play = function () {
+      return new Promise(function (ok, no) {
+        var seek = function () { if (!live) return; a.addEventListener("seeked", function () { if (!live) return; a.muted = false; a.addEventListener("timeupdate", tu); timer = setTimeout(end, (seg[1] + 0.3) * 1000); ok(); }, { once: true }); try { a.currentTime = seg[0]; } catch (e) { no(e); } };
+        a.addEventListener("error", function () { if (live) { halt(); if (o.onerror) o.onerror(); no(new Error("load")); } }, { once: true });
+        a.muted = true;
+        a.play().then(function () { if (a.readyState >= 1) seek(); else a.addEventListener("loadedmetadata", seek, { once: true }); }, function (e) { halt(); no(e); });
+      });
+    };
+    return o;
+  }
   function playLine(k, key, text) {
     var p = C.people[k];
     if (!S.speak) { vstate("idle"); return; }
     if (!hasVO(k, key)) return say(k, text);
     try {
-      stopSpeak(); lineAudio = new Audio(MEDIA + "vo/" + S.lang + "/" + k + "_" + key + ".mp3");
+      stopSpeak(); lineAudio = clip(C.vo[S.lang][k + "_" + key]);
       var done = function () { if (cur && vnow === "speaking") vstate("idle"); };
       lineAudio.onended = done; lineAudio.onerror = function () { speak(text, p.voice, moodRate(k), p.gender); };
       vstate("speaking"); lineAudio.play().catch(function () { speak(text, p.voice, moodRate(k), p.gender); });
@@ -429,7 +450,7 @@
     stopIntro(); try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
     var v = document.getElementById("introV"), b = document.getElementById("introBtn");
     if (v) { v.loop = true; v.currentTime = 0; v.play().catch(function () {}); }
-    var a = introA = new Audio(MEDIA + "vo/" + S.lang + "/intro.mp3");
+    var a = introA = clip(C.introVO[S.lang]);
     a.onended = function () { if (introA === a) introA = null; var v2 = document.getElementById("introV"); if (v2) v2.loop = false; var b2 = document.getElementById("introBtn"); if (b2) b2.hidden = false; };
     a.play().then(function () { if (b) b.hidden = true; }, function () { if (introA === a) introA = null; if (b) b.hidden = false; });
   }
