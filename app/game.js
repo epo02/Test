@@ -394,10 +394,10 @@
     for (var f = 0; f < 6; f++) h += '<div class="face" style="width:' + (S2 + 2) + "px;height:" + (S2 + 2) + "px;margin:" + (-S2 / 2 - 1) + "px 0 0 " + (-S2 / 2 - 1) + "px;background-image:url('" + esc(src) + "');background-position:" + f * 20 + "% 0;transform:" + rot[f] + "translateZ(" + (-S2 / 2) + 'px)"></div>';
     room.acts.forEach(function (i, k) {
       var sp = (room.spots || {})[i] || [(k - (room.acts.length - 1) / 2) * 60, -15];
-      var m = spotMark(loc, i, "rotateY(" + (-sp[0]) + "deg) rotateX(" + (-sp[1]) + "deg) translateZ(" + (-S2 / 2 + 40) + "px) scale(1.15) translate(-50%,-50%)"); if (m.got) done++; h += m.html;
+      var m = spotMark(loc, i, "rotateY(" + (-sp[0]) + "deg) rotateX(" + (-sp[1]) + "deg) translateZ(" + (-S2 / 2 + 40) + "px) scale(1.15) translate(-50%,-50%)"); if (m.got) done++; h += m.html.replace('<button class="spot', '<button data-yp="' + sp[0] + "," + sp[1] + '" class="spot');
     });
     var chips = R.length > 1 ? '<div class="rooms">' + R.map(function (r, j) { var n = 0, g = 0; r.acts.forEach(function (i) { n++; var a = loc.actions[i]; if ((a.gives || []).length ? a.gives.every(has) : S.seen["act_" + loc.id + i]) g++; }); return '<button class="chip' + (j === ri ? " on" : "") + '" data-act="room" data-id="' + loc.id + ":" + j + '">' + esc(L(r.name)) + (g === n ? " &#10003;" : "") + "</button>"; }).join("") + "</div>" : "";
-    return chips + '<div class="pano" data-mode="cube" data-key="' + loc.id + ":" + room.id + '"><div class="world">' + h + '</div><div class="pano-ui"><span class="mono">' + esc(L(room.name)) + " · " + esc(t("lookHint")) + '</span><span class="tag' + (done === room.acts.length ? " ok" : "") + '">' + esc(t("logged")) + " " + done + "/" + room.acts.length + '</span></div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
+    return chips + '<div class="pano" data-mode="cube" data-key="' + loc.id + ":" + room.id + '"><div class="world">' + h + '</div><div class="pano-ui"><span class="mono">' + esc(L(room.name)) + " · " + esc(t("lookHint")) + '</span></div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
   }
   function panoHTML(loc) {
     var A = PANO.arc * Math.PI / 180, n = PANO.n, th = A / n, r = 900, w = 2 * r * Math.tan(th / 2), W = w * n, H = W * 9 / 16, src = MEDIA + loc.img, h = "";
@@ -412,17 +412,73 @@
       total++; if (got) done++;
       h += '<button class="spot' + (got ? " got" : need ? "" : " lock") + '" data-act="spot" data-id="' + loc.id + ":" + i + '"' + (got || !need ? " disabled" : "") + ' style="transform:rotateY(' + ang.toFixed(5) + "rad) translateZ(" + (-r + 40) + "px) translateY(" + y.toFixed(1) + 'px) scale(1.4) translate(-50%,-50%)"><span class="tent">' + (got ? "&#10003;" : i + 1) + '</span><span class="lbl">' + esc(L(a.label)) + "</span></button>";
     });
-    return '<div class="pano" data-r="' + r + '" data-h="' + H.toFixed(1) + '"><div class="world">' + h + '</div><div class="pano-ui"><span class="mono">' + esc(t("lookHint")) + '</span><span class="tag' + (done === total ? " ok" : "") + '">' + esc(t("logged")) + " " + done + "/" + total + '</span></div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
+    return '<div class="pano" data-r="' + r + '" data-h="' + H.toFixed(1) + '"><div class="world">' + h + '</div><div class="pano-ui"><span class="mono">' + esc(t("lookHint")) + '</span></div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
+  }
+  /* WebGL cube renderer: per-pixel ray lookup, so no CSS 3D clipping gaps on phones. v.pitch > 0 looks down. */
+  function glCube(el, world) {
+    var face = world.querySelector(".face"); if (!face) return null;
+    var url = (face.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/) || [])[1]; if (!url) return null;
+    var cv = document.createElement("canvas"), g = null;
+    try { g = cv.getContext("webgl", { antialias: false, alpha: false }) || cv.getContext("experimental-webgl"); } catch (e) {}
+    if (!g) return null;
+    var vs = "attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}";
+    var fs = "precision highp float;varying vec2 q;uniform vec2 T;uniform float Y,X;uniform sampler2D s;uniform float E;" +
+      "void main(){vec3 c=vec3(q.x*T.x,q.y*T.y,1.);float y1=c.y*cos(X)+sin(X),z1=-c.y*sin(X)+cos(X);" +
+      "vec3 d=vec3(c.x*cos(Y)+z1*sin(Y),y1,-c.x*sin(Y)+z1*cos(Y));vec3 a=abs(d);float f,u,v;" +
+      "if(a.z>=a.x&&a.z>=a.y){if(d.z>0.){f=0.;u=d.x/a.z;v=-d.y/a.z;}else{f=2.;u=-d.x/a.z;v=-d.y/a.z;}}" +
+      "else if(a.x>=a.y){if(d.x>0.){f=1.;u=-d.z/a.x;v=-d.y/a.x;}else{f=3.;u=d.z/a.x;v=-d.y/a.x;}}" +
+      "else{if(d.y>0.){f=4.;u=d.x/a.y;v=d.z/a.y;}else{f=5.;u=d.x/a.y;v=-d.z/a.y;}}" +
+      "u=clamp((u+1.)*.5,E,1.-E);v=clamp((v+1.)*.5,E,1.-E);gl_FragColor=texture2D(s,vec2((f+u)/6.,v));}";
+    function sh(t, src) { var o = g.createShader(t); g.shaderSource(o, src); g.compileShader(o); return o; }
+    var pr = g.createProgram(); g.attachShader(pr, sh(g.VERTEX_SHADER, vs)); g.attachShader(pr, sh(g.FRAGMENT_SHADER, fs)); g.linkProgram(pr);
+    if (!g.getProgramParameter(pr, g.LINK_STATUS)) return null;
+    g.useProgram(pr);
+    var b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
+    var lp = g.getAttribLocation(pr, "p"); g.enableVertexAttribArray(lp); g.vertexAttribPointer(lp, 2, g.FLOAT, false, 0, 0);
+    var uT = g.getUniformLocation(pr, "T"), uY = g.getUniformLocation(pr, "Y"), uX = g.getUniformLocation(pr, "X"), uE = g.getUniformLocation(pr, "E");
+    var ready = false, last = null, tex = g.createTexture();
+    cv.className = "glpano"; el.insertBefore(cv, el.firstChild);
+    var spots = [].slice.call(world.querySelectorAll(".spot")), layer = document.createElement("div"); layer.className = "spots";
+    spots.forEach(function (sp) { sp.classList.add("flat"); sp.style.transform = ""; layer.appendChild(sp); });
+    world.parentNode.replaceChild(layer, world);
+    var img = new Image();
+    img.onload = function () {
+      var max = g.getParameter(g.MAX_TEXTURE_SIZE), src = img, fw = img.height;
+      if (img.width > max) { var k = max / img.width, c2 = document.createElement("canvas"); c2.width = max; c2.height = Math.floor(img.height * k); c2.getContext("2d").drawImage(img, 0, 0, c2.width, c2.height); src = c2; fw = c2.height; }
+      g.bindTexture(g.TEXTURE_2D, tex);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+      g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, src);
+      g.uniform1f(uE, 0.75 / fw); ready = true; if (last) draw.apply(null, last);
+    };
+    img.src = url;
+    function draw(yaw, pitch, P) {
+      last = [yaw, pitch, P];
+      var w = el.clientWidth, h = el.clientHeight, dpr = Math.min(2, window.devicePixelRatio || 1), up = -pitch;
+      if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+      if (ready) { g.viewport(0, 0, cv.width, cv.height); g.uniform2f(uT, w / 2 / P, h / 2 / P); g.uniform1f(uY, yaw); g.uniform1f(uX, up); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); }
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(up), spn = Math.sin(up);
+      spots.forEach(function (sp) {
+        var a = (sp.getAttribute("data-yp") || "0,0").split(","), ty = +a[0] * Math.PI / 180, tp = +a[1] * Math.PI / 180;
+        var wx = Math.cos(tp) * Math.sin(ty), wy = Math.sin(tp), wz = Math.cos(tp) * Math.cos(ty);
+        var x1 = wx * cy - wz * sy, z1 = wx * sy + wz * cy, y2 = wy * cp - z1 * spn, z2 = wy * spn + z1 * cp;
+        if (z2 < 0.15) { sp.style.visibility = "hidden"; return; }
+        sp.style.visibility = ""; sp.style.transform = "translate(" + (w / 2 + P * x1 / z2).toFixed(1) + "px," + (h / 2 - P * y2 / z2).toFixed(1) + "px) translate(-32px,-50%)";
+      });
+    }
+    return { draw: draw };
   }
   function initPano(loc) {
     var el = $layer.querySelector(".pano"); if (!el) return;
     var world = el.querySelector(".world"), r = +el.dataset.r, H = +el.dataset.h, A = PANO.arc * Math.PI / 180, cube = el.dataset.mode === "cube", key = el.dataset.key || loc.id;
-    var v = PANO.view[key] || (PANO.view[key] = { yaw: 0, pitch: cube ? -0.12 : 0, zoom: 1 });
+    var v = PANO.view[key] || (PANO.view[key] = { yaw: 0, pitch: cube ? 0.15 : 0, zoom: 1 });
+    var gl = cube ? glCube(el, world) : null;
     function fit() { return cube ? (el.clientHeight / 2) / Math.tan(37 * Math.PI / 180) : Math.max(el.clientHeight * r / H, (el.clientWidth / 2) / Math.tan(A / 2 * 0.92)); }
     function draw() {
       var vw = el.clientWidth, vh = el.clientHeight; v.zoom = Math.min(3.5, Math.max(1, v.zoom));
       var P = fit() * v.zoom, hf = Math.atan(vw / 2 / P), vf = Math.atan(vh / 2 / P), my = cube ? 1e9 : Math.max(0, A / 2 - hf), mp = cube ? 1.45 : Math.max(0, Math.atan(H / 2 / r) - vf);
       v.yaw = Math.max(-my, Math.min(my, v.yaw)); v.pitch = Math.max(-mp, Math.min(mp, v.pitch));
+      if (gl) { gl.draw(v.yaw, v.pitch, P); return; }
       el.style.perspective = P.toFixed(1) + "px";
       world.style.transform = "translateZ(" + P.toFixed(1) + "px) rotateX(" + (-v.pitch).toFixed(5) + "rad) rotateY(" + v.yaw.toFixed(5) + "rad)";
     }
@@ -439,7 +495,7 @@
     el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
     el.addEventListener("click", function (e) { if (moved > 6) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
     el.addEventListener("wheel", function (e) { e.preventDefault(); v.zoom *= Math.exp(-e.deltaY * 0.0015); draw(); }, { passive: false });
-    el.querySelectorAll("[data-zoom]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); var z = +b.dataset.zoom; if (z) v.zoom *= z; else { v.zoom = 1; v.yaw = 0; v.pitch = cube ? -0.12 : 0; } draw(); }); });
+    el.querySelectorAll("[data-zoom]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); var z = +b.dataset.zoom; if (z) v.zoom *= z; else { v.zoom = 1; v.yaw = 0; v.pitch = cube ? 0.15 : 0; } draw(); }); });
     el.tabIndex = 0;
     el.addEventListener("keydown", function (e) { var s = 0.08, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key]; if (m) { e.preventDefault(); v.yaw += m[0]; v.pitch -= m[1]; draw(); } });
     draw();
