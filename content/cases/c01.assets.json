@@ -1,0 +1,66 @@
+{
+  "case": "c01",
+  "images": [
+    {
+      "file": "cover.jpg",
+      "prompt": "Photorealistic documentary photograph at grey morning, first person view from the pavement. A narrow three storey brick terraced house with a dark green front door and bay window in a quiet residential street, wet pavement, one unmarked police car parked outside, bare trees, muted cold colours, no people, no readable text."
+    },
+    {
+      "file": "club.jpg",
+      "prompt": "Photorealistic documentary photograph of a small empty jazz club in the afternoon, first person view from the entrance. Velvet red curtains behind a small stage with a microphone stand, round tables with upturned chairs, a long bar with bottles, warm dim lamps and a shaft of daylight from a door, no people, no readable text."
+    },
+    {
+      "file": "passport.jpg",
+      "prompt": "Photorealistic police evidence photograph, on-camera flash, shot from above. An open wooden dresser drawer full of folded silk scarves, with a dark red passport half hidden underneath them, a yellow evidence marker number 1 beside it, a gloved hand lifting a scarf at the edge of frame. No readable text."
+    },
+    {
+      "file": "wardrobe.jpg",
+      "prompt": "Photorealistic police evidence photograph, on-camera flash. An open bedroom wardrobe still full of a woman's sequined stage dresses and two winter coats on hangers, rows of high heeled stage shoes below, an empty leather suitcase lying on top of the wardrobe, yellow evidence marker number 2. Documentary forensic photography, no people."
+    },
+    {
+      "file": "brooch.jpg",
+      "prompt": "Realistic flash photograph from a charity dinner, slightly grainy event photography. A shy young woman of 27 with dark hair pinned up, pale blue evening dress, smiling uncertainly at the camera; a large diamond sunburst brooch is clearly pinned to her dress. Round tables, candles and guests softly blurred behind her. No readable text."
+    },
+    {
+      "file": "basement.jpg",
+      "prompt": "Photorealistic police scene photograph, harsh work lamp light, a low brick-floored basement. In one corner several bricks have been lifted and stacked, revealing pale lime powder and loose earth beneath, yellow evidence markers numbered 3 and 4, a crime scene tape across the stairs. No body, no remains visible. Documentary forensic photography, dust in the air."
+    },
+    {
+      "file": "henry.jpg",
+      "prompt": "Photorealistic still from a police interview room camera, seen from the interviewer's seat across a plain metal table. A slight mild-looking man of 48 with thinning sandy hair, a neat moustache and thick round glasses, tweed jacket and tie, hands folded, polite nervous smile, looking at the camera. Grey acoustic wall panels, flat fluorescent light. Head and shoulders, documentary realism."
+    },
+    {
+      "file": "ethel.jpg",
+      "prompt": "Photorealistic still from a police interview room camera, seen from the interviewer's seat across a plain metal table. A shy slim young woman of 27 with dark hair in a low bun, plain grey cardigan over a white collar, wide anxious eyes, hands in her lap. Grey acoustic wall panels, flat fluorescent light. Head and shoulders, documentary realism."
+    },
+    {
+      "file": "lillian.jpg",
+      "prompt": "Photorealistic documentary portrait at the bar of a small jazz club in the afternoon, seen from a visitor's eye level. An ordinary-looking woman of 46 with curly greying black hair tied back, round face, small gold hoop earrings, burgundy cardigan, leaning on the bar with a cup of coffee, worried and determined expression looking at the camera. Warm dim lamps, bottles out of focus behind her. Head and shoulders, natural skin, not glamorous."
+    }
+  ],
+  "videos": [
+    {
+      "file": "opening.mp4",
+      "duration": 8,
+      "prompt": "Photorealistic first person point of view footage at grey morning, the camera is the eyes of someone walking. No part of the walker is ever visible: no hands, no body, no shadow, no reflection. The view walks along a quiet wet street of narrow brick terraced houses toward a dark green front door, climbs three stone steps, and the door is opened from inside by a uniformed police officer who steps aside. Inside, a narrow hallway and a basement door standing ajar with a work lamp glowing below. Natural walking motion, muted cold colours. Sound: footsteps, distant traffic, a door creak. No speech, no music, no on-screen text."
+    },
+    {
+      "file": "henry_calm.mp4",
+      "duration": 4,
+      "ref": "henry.jpg",
+      "prompt": "Static locked-off camera from the interviewer's seat across the table. He sits politely, takes off his round glasses, polishes them slowly with a handkerchief, puts them back on and gives a small mild smile at the camera. He does not speak, mouth closed. Maintain exact appearance from the reference image, no camera movement, no text."
+    },
+    {
+      "file": "henry_nervous.mp4",
+      "duration": 4,
+      "ref": "henry.jpg",
+      "prompt": "Static locked-off camera from the interviewer's seat across the table. He is visibly frightened: sweat on his forehead, he swallows hard, fiddles with his glasses, his hands tremble on the table and his eyes dart to the door. He does not speak, mouth closed. Maintain exact appearance from the reference image, no camera movement, no text."
+    },
+    {
+      "file": "ethel_calm.mp4",
+      "duration": 4,
+      "ref": "ethel.jpg",
+      "prompt": "Static locked-off camera from the interviewer's seat across the table. She sits small and shy, twists a handkerchief in her hands, glances down, then looks up at the camera with wide uncertain eyes. She does not speak, mouth closed. Maintain exact appearance from the reference image, no camera movement, no text."
+    }
+  ]
+}

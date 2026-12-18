@@ -1,6 +1,8 @@
 /* Cold Files, case 001 "The Quiet House". All people and places are fictional. */
-window.CASE = {
-  id: "case-001",
+window.CASES = window.CASES || [];
+window.CASES.push({
+  id: "c02", order: 2, media: "media/", chapters: 3, gates: { 2: [1, 2], 3: [4] },
+  length: { en: "60 min", es: "60 min" },
   title: { en: "The Quiet House", es: "La Casa en Silencio" },
   tagline: {
     en: "A man is dead in his bed. His wife says two burglars did it.",
@@ -381,7 +383,8 @@ window.CASE = {
 
   /* ---------- the seized phone ---------- */
   phone: {
-    code: "0914",
+    owner: "Laura", code: "0914",
+    warrantBody: { en: "Show the judge probable cause. Attach at least two findings that contradict Laura's account.", es: "Muestra causa probable al juez. Adjunta al menos dos hallazgos que contradigan la versión de Laura." },
     warrantNeeds: 2,
     warrantFrom: ["ev_insurer_call", "ev_jewelry", "ev_paramedic", "ev_backdoor", "ev_drawers", "ev_bindings", "ev_policy", "ev_policy_audit"],
     threads: [
@@ -457,4 +460,4 @@ window.CASE = {
     real: { en: "This case was inspired by a 1927 New York murder in which a wife and her lover killed her husband for insurance money and staged a burglary. Investigators found the 'stolen' jewelry under a mattress, the weapon in the basement and little sign of a break in. Each blamed the other, and both were convicted.", es: "Este caso se inspiró en un asesinato de 1927 en Nueva York: una esposa y su amante mataron al esposo por el dinero del seguro y fingieron un robo. Los investigadores hallaron las joyas 'robadas' bajo un colchón, el arma en el sótano y pocas señales de entrada forzada. Se culparon mutuamente y ambos fueron condenados." },
     fact: { en: "From the real case: the staged burglary, the hidden jewelry, the weapon in the basement, the insurance motive, the two blaming each other.\n\nInvented for the game: every name, the town, the phone, the hotel and car records, the neighbor, and Victor Sorn.", es: "Del caso real: el robo fingido, las joyas escondidas, el arma en el sótano, el motivo del seguro, las acusaciones mutuas.\n\nInventado para el juego: todos los nombres, el pueblo, el teléfono, los registros del hotel y del auto, la vecina y Victor Sorn." }
   }
-};
+});
