@@ -82,10 +82,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .memo ul{margin:4px 0 0 18px;padding:0;display:flex;flex-direction:column;gap:6px}
 .memo .mono{color:#5b5440}
 .stamp{position:absolute;top:12px;right:10px;transform:rotate(-8deg);border:3px solid;border-radius:4px;padding:2px 8px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;opacity:.85}
+.places-h{font-size:24px;margin:0}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.place{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:96px;background:var(--ink2);border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:0;text-align:left;color:var(--text)}
+.place.pic{grid-column:1/-1;min-height:150px}
+.place .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.place .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,10,0) 35%,rgba(5,7,10,.9))}
+.place .ph.soft{filter:blur(10px) brightness(.6);transform:scale(1.15)}
+.place .pin{position:absolute;top:8px;right:12px;font-size:20px;color:var(--marker)}
+.place:not(.pic) .pt{padding-top:30px}
+.place .pt{position:relative;display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:12px}
+.place .pt b{font-size:15px;line-height:1.25}
+.place.pic .pt b{font-size:18px}
+.place.hot{border-color:var(--marker);box-shadow:0 0 0 1px var(--marker)}
+.place[disabled]{opacity:.45}
+.brief{background:var(--ink2);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.brief summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none;min-height:36px}
+.brief summary::-webkit-details-marker{display:none}
 .pano{position:relative;height:58vh;min-height:300px;max-height:620px;overflow:hidden;border-radius:6px;background:radial-gradient(ellipse at center,#1b2230,#05070a);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
 .pano:active{cursor:grabbing}
 .pano:focus-visible{box-shadow:inset 0 0 0 2px var(--marker)}
 .pano .world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.pano .face{position:absolute;left:0;top:0;background-size:600% 100%;background-repeat:no-repeat;backface-visibility:hidden}
+.rooms{display:flex;gap:6px;flex-wrap:wrap}
+.place .ph.cube{background-size:600% auto;background-position:0 55%}
 .pano .slice{position:absolute;left:0;top:0;background-repeat:no-repeat;backface-visibility:hidden}
 .pano .spot{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:10px;min-height:80px;color:#fff;cursor:pointer}
 .pano .tent{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(5,7,10,.55);border:3px solid #fff;color:#fff;font-family:var(--mono);font-weight:700;font-size:24px;box-shadow:0 0 0 6px rgba(255,255,255,.22),0 4px 10px #000}
@@ -169,4 +189,5 @@ select,input[type=number]{background:var(--ink2);border:1px solid var(--line);bo
 <script src="cases/c08.js"></script>
 <script src="cases/c09.js"></script>
 <script src="cases/c10.js"></script>
+<script src="cases/rooms.js"></script>
 <script src="game.js"></script>

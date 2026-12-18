@@ -20,7 +20,7 @@
       caseFile: "Case file 001", open: "Open case", resume: "Resume case", advisory: "Content advisory", difficulty: "Difficulty",
       d_rookie: "Rookie", d_detective: "Detective", d_veteran: "Veteran", d_cold: "Cold Blooded",
       dd_rookie: "Unlimited hints, full guidance.", dd_detective: "3 hints per chapter.", dd_veteran: "1 vague hint per chapter. Suspects can stop talking.", dd_cold: "No hints. A wrong accusation closes the case.",
-      begin: "Begin investigation", replayIntro: "Replay intro", lookHint: "Drag to look · pinch to zoom", logged: "Logged", briefing: "Briefing", play: "Play", scene: "Scene", evidence: "Evidence", people: "People", board: "Board", mentor: "Partner",
+      begin: "Begin investigation", replayIntro: "Replay intro", cleared: "cleared", lookHint: "Drag to look · pinch to zoom", logged: "Logged", briefing: "Briefing", play: "Play", scene: "Scene", evidence: "Evidence", people: "People", board: "Board", mentor: "Partner",
       chapter: "Chapter", search: "Places to search", locked: "Locked", found: "Logged", nothing: "Nothing useful here.", newEv: "New evidence",
       closer: "Look closer", lab: "Send to lab", labWait: "Lab working", labDone: "Lab result", present: "Present evidence", send: "Send",
       ask: "Ask a question, or type anything", talk: "Interview", composure: "Composure", speakOn: "Voice on", speakOff: "Voice off",
@@ -52,7 +52,7 @@
       caseFile: "Expediente 001", open: "Abrir caso", resume: "Continuar caso", advisory: "Aviso de contenido", difficulty: "Dificultad",
       d_rookie: "Novato", d_detective: "Detective", d_veteran: "Veterano", d_cold: "Sangre Fría",
       dd_rookie: "Pistas ilimitadas, guía completa.", dd_detective: "3 pistas por capítulo.", dd_veteran: "1 pista vaga por capítulo. Los sospechosos pueden dejar de hablar.", dd_cold: "Sin pistas. Una acusación errónea cierra el caso.",
-      begin: "Iniciar investigación", replayIntro: "Ver intro otra vez", lookHint: "Arrastre para mirar · pellizque para zoom", logged: "Registrado", briefing: "Informe", play: "Reproducir", scene: "Escena", evidence: "Evidencia", people: "Personas", board: "Tablero", mentor: "Compañero",
+      begin: "Iniciar investigación", replayIntro: "Ver intro otra vez", cleared: "completados", lookHint: "Arrastre para mirar · pellizque para zoom", logged: "Registrado", briefing: "Informe", play: "Reproducir", scene: "Escena", evidence: "Evidencia", people: "Personas", board: "Tablero", mentor: "Compañero",
       chapter: "Capítulo", search: "Lugares por registrar", locked: "Bloqueado", found: "Registrado", nothing: "Nada útil aquí.", newEv: "Nueva evidencia",
       closer: "Mirar de cerca", lab: "Enviar al laboratorio", labWait: "Laboratorio trabajando", labDone: "Resultado del laboratorio", present: "Presentar evidencia", send: "Enviar",
       ask: "Haz una pregunta o escribe lo que quieras", talk: "Entrevistar", composure: "Compostura", speakOn: "Voz activada", speakOff: "Voz apagada",
@@ -357,25 +357,47 @@
 
   /* ---------- scene ---------- */
   function scene() {
-    var h = '<div class="card col"><div class="spread"><h3>' + esc(t("briefing")) + " · " + esc(mentor().name) + "</h3>" + (C.intro ? '<button class="btn small ghost" data-act="replayIntro">&#9654; ' + esc(t("replayIntro")) + "</button>" : "") + "</div>" + '<p class="mute" style="font-size:13px">' + esc(L(C.briefing)) + "</p>" + (C.officer ? '<p class="mute" style="font-size:13px">' + esc(L(C.officer)) + "</p>" : "") + "</div>";
-    h += '<div class="mono">' + esc(t("search")) + '</div><div class="list">';
+    var cards = "", nOpen = 0, nDone = 0;
     C.locations.forEach(function (loc) {
       if (loc.ch > lastCh() && !S.reopened) return;
       var open = loc.ch <= S.ch, total = 0, got = 0;
       loc.actions.forEach(function (a) { (a.gives || []).forEach(function (g) { total++; if (has(g)) got++; }); });
-      h += '<button class="item" data-act="loc" data-id="' + loc.id + '"' + (open ? "" : " disabled") + '><span class="glyph">' + (open ? got + "/" + total : "CH " + loc.ch) + '</span><span class="grow"><b>' + esc(L(loc.name)) + '</b><br><span class="mute">' + (open ? (got === total ? esc(t("found")) : "") : esc(t("locked"))) + "</span></span></button>";
+      if (open) { nOpen++; if (got === total) nDone++; }
+      var state = !open ? '<span class="tag">' + esc(t("locked")) + " · CH " + loc.ch + "</span>" : got === total ? '<span class="tag ok">' + esc(t("found")) + "</span>" : '<span class="tag new">' + got + "/" + total + "</span>";
+      var R = roomsOf(loc), pic = !open ? "" : R ? ROOT + "pano/" + C.id + "_" + loc.id + "_" + R[0].id + ".jpg" : loc.img && !loc.hideImg ? MEDIA + loc.img : "", hot = open && got < total;
+      cards += '<button class="place' + (pic ? " pic" : "") + (hot ? " hot" : "") + '" data-act="loc" data-id="' + loc.id + '"' + (open ? "" : " disabled") + ">" +
+        (pic ? '<span class="ph' + (R ? " cube" : (loc.level || 0) >= 2 ? " soft" : "") + '" style="background-image:url(\'' + esc(pic) + '\')"></span>' : '<span class="pin">' + (open ? "&#9906;" : "&#128274;") + "</span>") +
+        '<span class="pt"><b>' + esc(L(loc.name)) + "</b>" + state + "</span></button>";
     });
-    h += "</div>";
+    var h = '<div class="spread"><h2 class="places-h">' + esc(t("search")) + '</h2><span class="mono">' + nDone + "/" + nOpen + " " + esc(t("cleared")) + "</span></div>" + '<div class="places">' + cards + "</div>";
     if (S.ch >= lastCh()) h += '<button class="btn" data-act="accuse">' + esc(t(C.open ? "theory" : "accuse")) + "</button>";
+    h += '<details class="brief"><summary><span class="mono">' + esc(t("briefing")) + " · " + esc(mentor().name) + "</span>" + (C.intro ? '<button class="btn small ghost" data-act="replayIntro">&#9654; ' + esc(t("replayIntro")) + "</button>" : "") + "</summary>" +
+      '<p class="mute" style="font-size:13px">' + esc(L(C.briefing)) + "</p>" + (C.officer ? '<p class="mute" style="font-size:13px">' + esc(L(C.officer)) + "</p>" : "") + "</details>";
     return h;
   }
   /* ---------- 3D look-around scene ---------- */
-  var PANO = { arc: 110, n: 24, view: {} };
+  var PANO = { arc: 110, n: 24, view: {}, room: {} };
   function spotAt(loc, i) {
     var a = loc.actions[i], k = loc.actions.length;
     if (a.at) return a.at;
     var u = k === 1 ? 0.5 : 0.26 + 0.48 * i / (k - 1);
     return [u, i % 2 ? 0.62 : 0.76];
+  }
+  function roomsOf(loc) { var R = window.ROOMS && window.ROOMS[C.id] && window.ROOMS[C.id][loc.id]; return R && R.length ? R : null; }
+  function spotMark(loc, i, tr) {
+    var a = loc.actions[i], got = (a.gives || []).length ? a.gives.every(has) : !!S.seen["act_" + loc.id + i], need = (a.needs || []).every(has);
+    return { got: got, html: '<button class="spot' + (got ? " got" : need ? "" : " lock") + '" data-act="spot" data-id="' + loc.id + ":" + i + '"' + (got || !need ? " disabled" : "") + ' style="transform:' + tr + '"><span class="tent">' + (got ? "&#10003;" : i + 1) + '</span><span class="lbl">' + esc(L(a.label)) + "</span></button>" };
+  }
+  function cubeHTML(loc, R, ri) {
+    var room = R[ri], S2 = 800, src = ROOT + "pano/" + C.id + "_" + loc.id + "_" + room.id + ".jpg", h = "", done = 0;
+    var rot = ["", "rotateY(-90deg) ", "rotateY(180deg) ", "rotateY(90deg) ", "rotateX(-90deg) ", "rotateX(90deg) "];
+    for (var f = 0; f < 6; f++) h += '<div class="face" style="width:' + (S2 + 2) + "px;height:" + (S2 + 2) + "px;margin:" + (-S2 / 2 - 1) + "px 0 0 " + (-S2 / 2 - 1) + "px;background-image:url('" + esc(src) + "');background-position:" + f * 20 + "% 0;transform:" + rot[f] + "translateZ(" + (-S2 / 2) + 'px)"></div>';
+    room.acts.forEach(function (i, k) {
+      var sp = (room.spots || {})[i] || [(k - (room.acts.length - 1) / 2) * 60, -15];
+      var m = spotMark(loc, i, "rotateY(" + (-sp[0]) + "deg) rotateX(" + (-sp[1]) + "deg) translateZ(" + (-S2 / 2 + 40) + "px) scale(1.15) translate(-50%,-50%)"); if (m.got) done++; h += m.html;
+    });
+    var chips = R.length > 1 ? '<div class="rooms">' + R.map(function (r, j) { var n = 0, g = 0; r.acts.forEach(function (i) { n++; var a = loc.actions[i]; if ((a.gives || []).length ? a.gives.every(has) : S.seen["act_" + loc.id + i]) g++; }); return '<button class="chip' + (j === ri ? " on" : "") + '" data-act="room" data-id="' + loc.id + ":" + j + '">' + esc(L(r.name)) + (g === n ? " &#10003;" : "") + "</button>"; }).join("") + "</div>" : "";
+    return chips + '<div class="pano" data-mode="cube" data-key="' + loc.id + ":" + room.id + '"><div class="world">' + h + '</div><div class="pano-ui"><span class="mono">' + esc(L(room.name)) + " · " + esc(t("lookHint")) + '</span><span class="tag' + (done === room.acts.length ? " ok" : "") + '">' + esc(t("logged")) + " " + done + "/" + room.acts.length + '</span></div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
   }
   function panoHTML(loc) {
     var A = PANO.arc * Math.PI / 180, n = PANO.n, th = A / n, r = 900, w = 2 * r * Math.tan(th / 2), W = w * n, H = W * 9 / 16, src = MEDIA + loc.img, h = "";
@@ -394,12 +416,12 @@
   }
   function initPano(loc) {
     var el = $layer.querySelector(".pano"); if (!el) return;
-    var world = el.querySelector(".world"), r = +el.dataset.r, H = +el.dataset.h, A = PANO.arc * Math.PI / 180;
-    var v = PANO.view[loc.id] || (PANO.view[loc.id] = { yaw: 0, pitch: 0, zoom: 1 });
-    function fit() { return Math.max(el.clientHeight * r / H, (el.clientWidth / 2) / Math.tan(A / 2 * 0.92)); }
+    var world = el.querySelector(".world"), r = +el.dataset.r, H = +el.dataset.h, A = PANO.arc * Math.PI / 180, cube = el.dataset.mode === "cube", key = el.dataset.key || loc.id;
+    var v = PANO.view[key] || (PANO.view[key] = { yaw: 0, pitch: cube ? -0.12 : 0, zoom: 1 });
+    function fit() { return cube ? (el.clientHeight / 2) / Math.tan(37 * Math.PI / 180) : Math.max(el.clientHeight * r / H, (el.clientWidth / 2) / Math.tan(A / 2 * 0.92)); }
     function draw() {
       var vw = el.clientWidth, vh = el.clientHeight; v.zoom = Math.min(3.5, Math.max(1, v.zoom));
-      var P = fit() * v.zoom, hf = Math.atan(vw / 2 / P), vf = Math.atan(vh / 2 / P), my = Math.max(0, A / 2 - hf), mp = Math.max(0, Math.atan(H / 2 / r) - vf);
+      var P = fit() * v.zoom, hf = Math.atan(vw / 2 / P), vf = Math.atan(vh / 2 / P), my = cube ? 1e9 : Math.max(0, A / 2 - hf), mp = cube ? 1.45 : Math.max(0, Math.atan(H / 2 / r) - vf);
       v.yaw = Math.max(-my, Math.min(my, v.yaw)); v.pitch = Math.max(-mp, Math.min(mp, v.pitch));
       el.style.perspective = P.toFixed(1) + "px";
       world.style.transform = "translateZ(" + P.toFixed(1) + "px) rotateX(" + (-v.pitch).toFixed(5) + "rad) rotateY(" + v.yaw.toFixed(5) + "rad)";
@@ -417,7 +439,7 @@
     el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
     el.addEventListener("click", function (e) { if (moved > 6) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
     el.addEventListener("wheel", function (e) { e.preventDefault(); v.zoom *= Math.exp(-e.deltaY * 0.0015); draw(); }, { passive: false });
-    el.querySelectorAll("[data-zoom]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); var z = +b.dataset.zoom; if (z) v.zoom *= z; else { v.zoom = 1; v.yaw = 0; v.pitch = 0; } draw(); }); });
+    el.querySelectorAll("[data-zoom]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); var z = +b.dataset.zoom; if (z) v.zoom *= z; else { v.zoom = 1; v.yaw = 0; v.pitch = cube ? -0.12 : 0; } draw(); }); });
     el.tabIndex = 0;
     el.addEventListener("keydown", function (e) { var s = 0.08, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key]; if (m) { e.preventDefault(); v.yaw += m[0]; v.pitch -= m[1]; draw(); } });
     draw();
@@ -427,7 +449,9 @@
     var blocked = loc.needsLab && !S.labDone[loc.needsLab];
     var h = "";
     var flat = (loc.level || 0) >= 2 && (prot() || S.contentPref === "blur" || (S.contentPref === "ask" && !S.revealed[loc.img]));
-    if (loc.img && !loc.hideImg) h += flat ? mediaHTML(loc.img, loc.level || 0, L(loc.name)) : panoHTML(loc);
+    var R = roomsOf(loc), ri = R ? Math.min(PANO.room[loc.id] || 0, R.length - 1) : 0;
+    if (R) h += cubeHTML(loc, R, ri);
+    else if (loc.img && !loc.hideImg) h += flat ? mediaHTML(loc.img, loc.level || 0, L(loc.name)) : panoHTML(loc);
     if (loc.note) h += '<p class="note">' + esc(L(loc.note)) + "</p>";
     if (blocked) h += '<p class="note alert">' + esc(L(loc.lockedNote)) + "</p>";
     else loc.actions.forEach(function (a, i) {
@@ -436,7 +460,7 @@
       h += '<button class="item" data-act="search" data-id="' + id + ":" + i + '"' + (done || !need ? " disabled" : "") + '><span class="grow"><b>' + esc(L(a.label)) + "</b>" + (a.note && S.seen["act_" + id + i] ? '<br><span class="mute">' + esc(L(a.note)) + "</span>" : "") + "</span>" + (done ? '<span class="tag ok">' + esc(t("found")) + "</span>" : "") + "</button>";
     });
     modal(L(loc.name), h, "loc:" + id);
-    if (loc.img && !loc.hideImg && !flat) initPano(loc);
+    if (R || (loc.img && !loc.hideImg && !flat)) initPano(loc);
   }
 
   /* ---------- evidence ---------- */
@@ -830,6 +854,7 @@
       save(); locModal(p[0]);
     },
     spot: function (id) { ACT.search(id); },
+    room: function (id) { var p = id.split(":"); PANO.room[p[0]] = +p[1]; locModal(p[0]); },
     replayIntro: function () { modal(t("briefing"), '<div class="media"><video controls autoplay playsinline preload="auto" src="' + MEDIA + esc(C.intro) + '" data-miss="1"></video></div><p>' + esc(L(C.briefing)) + '</p><button class="btn" data-act="closeModal">' + esc(t("close")) + '</button>', "intro"); },
     ev: evModal, closer: function (id) { S.closer[id] = true; save(); evModal(id); },
     lab: function (id) { S.lab[id] = Date.now() + (S.diff === "rookie" ? 15 : ev(id).lab.secs) * 1000; save(); evModal(id); },
