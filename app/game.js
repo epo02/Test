@@ -9,7 +9,7 @@
   var $app = document.getElementById("app");
   var $layer = document.getElementById("layer");
   var ROOT = "media/", MEDIA = ROOT;
-  var KEY = "coldfiles.v4";
+  var KEY = "coldfiles.v5";
 
   /* ---------- UI strings ---------- */
   var UI = {
@@ -104,7 +104,7 @@
   function closeCase() { if (S.cur && C) S.saves[S.cur] = pickCase(); S.cur = null; setCase(null); }
   function caseState(id) { return id === S.cur ? pickCase() : (S.saves[id] || null); }
   function lastCh() { return C.chapters || C.deductions.reduce(function (m, d) { return C.twist && d.ch === C.twist.ch ? m : Math.max(m, d.ch); }, 1); }
-  function twistCh() { return C.twist ? C.twist.ch : lastCh() + 1; }
+  function twistCh() { return (C.twist && C.twist.ch) || lastCh() + 1; }
   function totalXP() { return CASES.reduce(function (n, c) { var st = caseState(c.id); return n + (st && st.result && st.result.done ? st.result.xp || 0 : 0) + (st && st.result1 ? st.result1.xp || 0 : 0); }, 0); }
   var RANKS = [[0, "r0"], [150, "r1"], [400, "r2"], [800, "r3"], [1300, "r4"], [2000, "r5"]];
   function rank() { var x = totalXP(), r = RANKS[0]; RANKS.forEach(function (k) { if (x >= k[0]) r = k; }); return r; }
@@ -657,7 +657,7 @@
   function debrief() {
     var R = S.result, D = R.final ? C.debrief2 : C.debrief, R1 = S.result1;
     var idx = CASES.indexOf(C), nx = CASES[idx + 1], ended = R.final || !C.twist;
-    $app.innerHTML = '<div class="screen wrap"><div class="tapeline"></div><div class="mono">' + esc(t("debrief")) + " · " + esc(det()) + "</div><h1>" + esc(R.verdict === "open" ? t("verdictOpen") : R.final ? t("verdictFinal") : R.verdict === "good" ? (C.goodLine ? L(C.goodLine) : t("verdictGood")) : t("verdictPartial")) + "</h1>" +
+    $app.innerHTML = '<div class="screen wrap"><div class="tapeline"></div><div class="mono">' + esc(t("debrief")) + " · " + esc(det()) + "</div><h1>" + esc(R.verdict === "open" ? t("verdictOpen") : R.final ? (D.headline ? L(D.headline) : t("verdictFinal")) : R.verdict === "good" ? (C.goodLine ? L(C.goodLine) : t("verdictGood")) : t("verdictPartial")) + "</h1>" +
       '<div class="card row"><div class="score">' + R.pts + '</div><div class="grow"><div class="mono">' + esc(t("score")) + "</div><p>" + esc(t("d_" + S.diff)) + " x" + DIFF[S.diff].mult + " = <b>" + R.xp + " XP</b></p><p class=\"mute\">" + esc(t("hintsUsedL")) + ": " + S.totalHints + (R1 ? " · " + esc(t("firstClose")) + ": " + R1.pts : "") + "</p></div></div>" +
       '<div class="card col"><h3>' + esc(t("happened")) + "</h3><p>" + esc(L(D.happened)) + "</p></div>" +
       '<div class="card col"><h3>' + esc(t("real")) + "</h3><p>" + esc(L(D.real)) + "</p></div>" +

@@ -428,7 +428,7 @@ window.CASES.push({
   },
 
   twist: {
-    img: "garage.jpg",
+    ch: 4, img: "garage.jpg",
     title: { en: "Case reopened", es: "Caso reabierto" },
     body: { en: "Two days after the charges, Owen Tate is found dead in his truck, engine running, garage shut. He was your only witness to the fake alibi.\n\nLaura Hale and Graham Pike were both locked up. Somebody else wanted him quiet.\n\nThere was a third person in this from the start.", es: "Dos días después de los cargos, Owen Tate aparece muerto en su camioneta, con el motor encendido y el garaje cerrado. Era su único testigo de la coartada falsa.\n\nLaura Hale y Graham Pike estaban encerrados. Alguien más lo quería callado.\n\nHubo una tercera persona en esto desde el principio." }
   },
