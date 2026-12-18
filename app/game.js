@@ -342,7 +342,7 @@
     var d = ["rookie", "detective", "veteran", "cold"].map(function (k) { return '<button class="pick" data-act="diff" data-id="' + k + '" aria-pressed="' + (S.diff === k) + '"><span class="grow"><b>' + esc(t("d_" + k)) + '</b><br><span class="mute">' + esc(t("dd_" + k)) + '</span></span><span class="tag">x' + DIFF[k].mult + "</span></button>"; }).join("");
     if (C.easy) d = '<p class="note lab">' + esc(t("easyNote")) + "</p>";
     $app.innerHTML = '<div class="screen wrap"><div class="spread"><button class="link" data-act="lib">&lt; ' + esc(t("cases")) + '</button><button class="icon" data-act="settings">SET</button></div>' +
-      '<div class="cover"><img src="' + MEDIA + esc(C.cover) + '" alt="" data-miss="1"><div class="over"><div class="mono">' + esc(t("caseFile")) + "</div><h2>" + esc(L(C.title)) + "</h2><p>" + esc(L(C.tagline)) + "</p></div></div>" +
+      '<div class="cover"><img src="' + MEDIA + esc(C.cover) + '" alt="" data-miss="1"><div class="over"><div class="mono">' + esc(t("caseNo") + " " + String(CASES.indexOf(C) + 1).padStart(2, "0")) + "</div><h2>" + esc(L(C.title)) + "</h2><p>" + esc(L(C.tagline)) + "</p></div></div>" +
       '<div class="card col"><div class="mono">' + esc(t("advisory")) + '</div><div class="row">' + L(C.advisory).map(function (a) { return '<span class="tag warn">' + esc(a) + "</span>"; }).join("") + '</div><p class="mute" style="font-size:13px">' + esc(L(C.disclaimer)) + "</p>" + (prot() ? '<p class="note alert">' + esc(t("prot")) + "</p>" : "") + "</div>" +
       '<div class="col"><div class="mono">' + esc(t("difficulty")) + "</div>" + d + '</div><button class="btn" data-act="begin">' + esc(t("begin")) + "</button></div>";
   }
@@ -352,7 +352,7 @@
     var h = (C.intro ? '<div class="media"><video controls autoplay playsinline preload="auto" src="' + MEDIA + esc(C.intro) + '" data-miss="1"></video></div>' : mediaHTML(C.cover, 0, "")) +
       '<div class="mono">' + esc(mentor().name) + '</div><p>' + esc(L(C.briefing)) + '</p>' + (C.officer ? '<p class="note">' + esc(L(C.officer)) + '</p>' : "") +
       '<button class="btn" data-act="startCase">' + esc(t("enter")) + "</button>";
-    $layer.innerHTML = '<div class="modal"><div class="inner"><div class="top wrap"><div class="mono">' + esc(t("caseFile")) + "</div><h2>" + esc(L(C.title)) + '</h2></div><div class="screen wrap" style="padding-bottom:32px">' + h + "</div></div></div>";
+    $layer.innerHTML = '<div class="modal"><div class="inner"><div class="top wrap"><div class="mono">' + esc(t("caseNo") + " " + String(CASES.indexOf(C) + 1).padStart(2, "0")) + "</div><h2>" + esc(L(C.title)) + '</h2></div><div class="screen wrap" style="padding-bottom:32px">' + h + "</div></div></div>";
   }
 
   /* ---------- scene ---------- */

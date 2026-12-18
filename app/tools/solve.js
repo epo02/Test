@@ -9,7 +9,7 @@ const shots = process.env.SHOTS;
     const p = await (await b.newContext({ viewport: { width: 400, height: 820 } })).newPage();
     const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto('http://localhost:8765/index.html');
-    const act = async (a, id) => { await p.evaluate(() => document.querySelectorAll(".push").forEach(x => x.remove())); const l = p.locator(id == null ? `[data-act="${a}"]` : `[data-act="${a}"][data-id="${id}"]`).first(); try { await l.click({ timeout: 3000 }); } catch (e) { throw new Error("cannot click " + a + " " + (id == null ? "" : id)); } };
+    const act = async (a, id) => { await p.evaluate(() => document.querySelectorAll(".push,.toast").forEach(x => x.remove())); const l = p.locator(id == null ? `[data-act="${a}"]` : `[data-act="${a}"][data-id="${id}"]`).first(); try { await l.click({ timeout: 3000 }); } catch (e) { if (shots) await p.screenshot({ path: `${shots}/${cid}-FAIL.png` }); throw new Error("cannot click " + a + " " + (id == null ? "" : id)); } };
     const tryAct = async (a, id) => { try { await act(a, id); return true; } catch (e) { return false; } };
     const C = () => p.evaluate(() => window.__cf.C());
     const S = () => p.evaluate(() => window.__cf.S());
@@ -27,6 +27,7 @@ const shots = process.env.SHOTS;
           if (c.twist && !s.reopened) { await fast(); await p.waitForTimeout(1300); await fast(); await p.waitForTimeout(2600); await shot('4-twist'); if (await tryAct('reopen')) continue; }
           break;
         }
+        await tryAct('tab', 'scene');
         for (const loc of c.locations) {
           if (loc.ch > s.ch) continue;
           if (!(await tryAct('loc', loc.id))) continue;
