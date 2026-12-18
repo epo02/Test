@@ -20,7 +20,7 @@
       caseFile: "Case file 001", open: "Open case", resume: "Resume case", advisory: "Content advisory", difficulty: "Difficulty",
       d_rookie: "Rookie", d_detective: "Detective", d_veteran: "Veteran", d_cold: "Cold Blooded",
       dd_rookie: "Unlimited hints, full guidance.", dd_detective: "3 hints per chapter.", dd_veteran: "1 vague hint per chapter. Suspects can stop talking.", dd_cold: "No hints. A wrong accusation closes the case.",
-      begin: "Begin investigation", briefing: "Briefing", play: "Play", scene: "Scene", evidence: "Evidence", people: "People", board: "Board", mentor: "Partner",
+      begin: "Begin investigation", replayIntro: "Replay intro", lookHint: "Drag to look · pinch to zoom", logged: "Logged", briefing: "Briefing", play: "Play", scene: "Scene", evidence: "Evidence", people: "People", board: "Board", mentor: "Partner",
       chapter: "Chapter", search: "Places to search", locked: "Locked", found: "Logged", nothing: "Nothing useful here.", newEv: "New evidence",
       closer: "Look closer", lab: "Send to lab", labWait: "Lab working", labDone: "Lab result", present: "Present evidence", send: "Send",
       ask: "Ask a question, or type anything", talk: "Interview", composure: "Composure", speakOn: "Voice on", speakOff: "Voice off",
@@ -52,7 +52,7 @@
       caseFile: "Expediente 001", open: "Abrir caso", resume: "Continuar caso", advisory: "Aviso de contenido", difficulty: "Dificultad",
       d_rookie: "Novato", d_detective: "Detective", d_veteran: "Veterano", d_cold: "Sangre Fría",
       dd_rookie: "Pistas ilimitadas, guía completa.", dd_detective: "3 pistas por capítulo.", dd_veteran: "1 pista vaga por capítulo. Los sospechosos pueden dejar de hablar.", dd_cold: "Sin pistas. Una acusación errónea cierra el caso.",
-      begin: "Iniciar investigación", briefing: "Informe", play: "Reproducir", scene: "Escena", evidence: "Evidencia", people: "Personas", board: "Tablero", mentor: "Compañero",
+      begin: "Iniciar investigación", replayIntro: "Ver intro otra vez", lookHint: "Arrastre para mirar · pellizque para zoom", logged: "Registrado", briefing: "Informe", play: "Reproducir", scene: "Escena", evidence: "Evidencia", people: "Personas", board: "Tablero", mentor: "Compañero",
       chapter: "Capítulo", search: "Lugares por registrar", locked: "Bloqueado", found: "Registrado", nothing: "Nada útil aquí.", newEv: "Nueva evidencia",
       closer: "Mirar de cerca", lab: "Enviar al laboratorio", labWait: "Laboratorio trabajando", labDone: "Resultado del laboratorio", present: "Presentar evidencia", send: "Enviar",
       ask: "Haz una pregunta o escribe lo que quieras", talk: "Entrevistar", composure: "Compostura", speakOn: "Voz activada", speakOff: "Voz apagada",
@@ -85,7 +85,7 @@
       diff: "detective", started: false, tab: "scene", speak: true,
       found: {}, seen: {}, closer: {}, lab: {}, labDone: {}, solved: {}, secrets: {}, composure: {}, strikes: {}, shut: {}, met: {},
       chats: {}, mentorChat: [], hintsUsed: {}, hintLevel: {}, totalHints: 0, attach: {}, disp: {}, warrant: false, unlocked: false, recovered: false,
-      ch: 1, reopened: false, result1: null, result: null, wrongAccusations: 0, failed: false, room: "", revealed: {} };
+      ch: 1, reopened: false, result1: null, result: null, wrongAccusations: 0, returns: 0, failed: false, room: "", revealed: {} };
   }
   var PROFILE = ["v", "lang", "birth", "name", "parental", "contentPref", "speak", "room", "revealed", "cur", "saves", "diff"];
   function caseKeys() { return Object.keys(fresh()).filter(function (k) { return PROFILE.indexOf(k) < 0; }); }
@@ -357,7 +357,7 @@
 
   /* ---------- scene ---------- */
   function scene() {
-    var h = '<div class="card col"><div class="spread"><h3>' + esc(t("briefing")) + " · " + esc(mentor().name) + "</h3></div>" + (C.intro ? mediaHTML(C.intro, 0, "", "video") : "") + '<p class="mute" style="font-size:13px">' + esc(L(C.briefing)) + "</p>" + (C.officer ? '<p class="mute" style="font-size:13px">' + esc(L(C.officer)) + "</p>" : "") + "</div>";
+    var h = '<div class="card col"><div class="spread"><h3>' + esc(t("briefing")) + " · " + esc(mentor().name) + "</h3>" + (C.intro ? '<button class="btn small ghost" data-act="replayIntro">&#9654; ' + esc(t("replayIntro")) + "</button>" : "") + "</div>" + '<p class="mute" style="font-size:13px">' + esc(L(C.briefing)) + "</p>" + (C.officer ? '<p class="mute" style="font-size:13px">' + esc(L(C.officer)) + "</p>" : "") + "</div>";
     h += '<div class="mono">' + esc(t("search")) + '</div><div class="list">';
     C.locations.forEach(function (loc) {
       if (loc.ch > lastCh() && !S.reopened) return;
@@ -369,11 +369,65 @@
     if (S.ch >= lastCh()) h += '<button class="btn" data-act="accuse">' + esc(t(C.open ? "theory" : "accuse")) + "</button>";
     return h;
   }
+  /* ---------- 3D look-around scene ---------- */
+  var PANO = { arc: 110, n: 24, view: {} };
+  function spotAt(loc, i) {
+    var a = loc.actions[i], k = loc.actions.length;
+    if (a.at) return a.at;
+    var u = k === 1 ? 0.5 : 0.26 + 0.48 * i / (k - 1);
+    return [u, i % 2 ? 0.62 : 0.76];
+  }
+  function panoHTML(loc) {
+    var A = PANO.arc * Math.PI / 180, n = PANO.n, th = A / n, r = 900, w = 2 * r * Math.tan(th / 2), W = w * n, H = W * 9 / 16, src = MEDIA + loc.img, h = "";
+    for (var i = 0; i < n; i++) {
+      var ang = -(i - (n - 1) / 2) * th;
+      h += '<div class="slice" style="width:' + (w + 1).toFixed(2) + "px;height:" + H.toFixed(1) + "px;margin:" + (-H / 2).toFixed(1) + "px 0 0 " + (-w / 2).toFixed(2) + "px;background-image:url('" + esc(src) + "');background-size:" + W.toFixed(1) + "px " + H.toFixed(1) + "px;background-position:" + (-i * w).toFixed(2) + "px 0;transform:rotateY(" + ang.toFixed(5) + "rad) translateZ(" + (-r) + 'px)"></div>';
+    }
+    var done = 0, total = 0;
+    loc.actions.forEach(function (a, i) {
+      var p = spotAt(loc, i), ang = -(p[0] - 0.5) * A, y = (p[1] - 0.5) * H;
+      var got = (a.gives || []).length ? a.gives.every(has) : !!S.seen["act_" + loc.id + i], need = (a.needs || []).every(has);
+      total++; if (got) done++;
+      h += '<button class="spot' + (got ? " got" : need ? "" : " lock") + '" data-act="spot" data-id="' + loc.id + ":" + i + '"' + (got || !need ? " disabled" : "") + ' style="transform:rotateY(' + ang.toFixed(5) + "rad) translateZ(" + (-r + 40) + "px) translateY(" + y.toFixed(1) + 'px) scale(1.4) translate(-50%,-50%)"><span class="tent">' + (got ? "&#10003;" : i + 1) + '</span><span class="lbl">' + esc(L(a.label)) + "</span></button>";
+    });
+    return '<div class="pano" data-r="' + r + '" data-h="' + H.toFixed(1) + '"><div class="world">' + h + '</div><div class="pano-ui"><span class="mono">' + esc(t("lookHint")) + '</span><span class="tag' + (done === total ? " ok" : "") + '">' + esc(t("logged")) + " " + done + "/" + total + '</span></div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
+  }
+  function initPano(loc) {
+    var el = $layer.querySelector(".pano"); if (!el) return;
+    var world = el.querySelector(".world"), r = +el.dataset.r, H = +el.dataset.h, A = PANO.arc * Math.PI / 180;
+    var v = PANO.view[loc.id] || (PANO.view[loc.id] = { yaw: 0, pitch: 0, zoom: 1 });
+    function fit() { return Math.max(el.clientHeight * r / H, (el.clientWidth / 2) / Math.tan(A / 2 * 0.92)); }
+    function draw() {
+      var vw = el.clientWidth, vh = el.clientHeight; v.zoom = Math.min(3.5, Math.max(1, v.zoom));
+      var P = fit() * v.zoom, hf = Math.atan(vw / 2 / P), vf = Math.atan(vh / 2 / P), my = Math.max(0, A / 2 - hf), mp = Math.max(0, Math.atan(H / 2 / r) - vf);
+      v.yaw = Math.max(-my, Math.min(my, v.yaw)); v.pitch = Math.max(-mp, Math.min(mp, v.pitch));
+      el.style.perspective = P.toFixed(1) + "px";
+      world.style.transform = "translateZ(" + P.toFixed(1) + "px) rotateX(" + (-v.pitch).toFixed(5) + "rad) rotateY(" + v.yaw.toFixed(5) + "rad)";
+    }
+    var pts = {}, moved = 0, last = null, pinch = 0;
+    el.addEventListener("pointerdown", function (e) { if (e.target.closest(".pano-zoom")) return; pts[e.pointerId] = [e.clientX, e.clientY]; moved = 0; last = [e.clientX, e.clientY]; pinch = 0; });
+    el.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId]) return; pts[e.pointerId] = [e.clientX, e.clientY];
+      var ids = Object.keys(pts);
+      if (ids.length >= 2) { var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) v.zoom *= d / pinch; pinch = d; moved = 99; draw(); return; }
+      var dx = e.clientX - last[0], dy = e.clientY - last[1]; last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
+      if (moved > 6) { if (!el.hasPointerCapture(e.pointerId)) try { el.setPointerCapture(e.pointerId); } catch (x) {} var k = 1 / (fit() * v.zoom); v.yaw -= dx * k; v.pitch -= dy * k; draw(); }
+    });
+    function up(e) { delete pts[e.pointerId]; pinch = 0; }
+    el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    el.addEventListener("click", function (e) { if (moved > 6) { e.stopPropagation(); e.preventDefault(); moved = 0; } }, true);
+    el.addEventListener("wheel", function (e) { e.preventDefault(); v.zoom *= Math.exp(-e.deltaY * 0.0015); draw(); }, { passive: false });
+    el.querySelectorAll("[data-zoom]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); var z = +b.dataset.zoom; if (z) v.zoom *= z; else { v.zoom = 1; v.yaw = 0; v.pitch = 0; } draw(); }); });
+    el.tabIndex = 0;
+    el.addEventListener("keydown", function (e) { var s = 0.08, m = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key]; if (m) { e.preventDefault(); v.yaw += m[0]; v.pitch -= m[1]; draw(); } });
+    draw();
+  }
   function locModal(id) {
     var loc = C.locations.filter(function (l) { return l.id === id; })[0]; if (!loc) return;
     var blocked = loc.needsLab && !S.labDone[loc.needsLab];
     var h = "";
-    if (loc.img && !loc.hideImg) h += mediaHTML(loc.img, loc.level || 0, L(loc.name));
+    var flat = (loc.level || 0) >= 2 && (prot() || S.contentPref === "blur" || (S.contentPref === "ask" && !S.revealed[loc.img]));
+    if (loc.img && !loc.hideImg) h += flat ? mediaHTML(loc.img, loc.level || 0, L(loc.name)) : panoHTML(loc);
     if (loc.note) h += '<p class="note">' + esc(L(loc.note)) + "</p>";
     if (blocked) h += '<p class="note alert">' + esc(L(loc.lockedNote)) + "</p>";
     else loc.actions.forEach(function (a, i) {
@@ -382,6 +436,7 @@
       h += '<button class="item" data-act="search" data-id="' + id + ":" + i + '"' + (done || !need ? " disabled" : "") + '><span class="grow"><b>' + esc(L(a.label)) + "</b>" + (a.note && S.seen["act_" + id + i] ? '<br><span class="mute">' + esc(L(a.note)) + "</span>" : "") + "</span>" + (done ? '<span class="tag ok">' + esc(t("found")) + "</span>" : "") + "</button>";
     });
     modal(L(loc.name), h, "loc:" + id);
+    if (loc.img && !loc.hideImg && !flat) initPano(loc);
   }
 
   /* ---------- evidence ---------- */
@@ -635,12 +690,66 @@
       '<button class="btn danger" data-act="submitAcc">' + esc(t("submit")) + "</button>";
     modal(t(C.open ? "theory" : "accuse"), h, "accuse");
   }
+  var PM = {
+    en: { office: "Office of the Prosecutor", from: "From: Deputy Prosecutor R. Adeyemi", re: "RE: Case {n}, charging request",
+      rejected: "REJECTED", returned: "RETURNED", accepted: "ACCEPTED",
+      headBad: "This will not hold up in court.", headRet: "You have the right person, but I can't take this to trial yet.",
+      notes: "Prosecutor's notes",
+      wrong: "I can't charge {name}. Nothing in this file ties them to it, and a defense lawyer would have them home by lunch.",
+      nobody: "You're telling me no crime happened? The file says otherwise. Someone is responsible, and I need a name.",
+      ownEv: "Read your own submission again. The evidence you picked points at someone else.",
+      accomplice: "You have one of them, but this was not done alone. Who helped?",
+      noMotive: "No motive. A jury will ask why, and right now I have no answer.",
+      badMotive: "\"{x}\" as the motive? Nothing in the evidence supports that. The defense will take it apart.",
+      blank: "{label}: you left it blank. I need it to make the charge stick.",
+      badPiece: "{label}: \"{x}\" doesn't prove it. Find the piece that does.",
+      rookie: "Tip: the deductions board shows which pieces connect. Check it before you come back.",
+      retPen: "Each returned file costs 5 points. Come back when it's tight.",
+      okLine: "Good work. Charges are filed." },
+    es: { office: "Oficina del Fiscal", from: "De: Fiscal adjunto R. Adeyemi", re: "REF: Caso {n}, solicitud de cargos",
+      rejected: "RECHAZADO", returned: "DEVUELTO", accepted: "ACEPTADO",
+      headBad: "Esto no se sostiene en un juicio.", headRet: "Tiene a la persona correcta, pero todavía no puedo llevar esto a juicio.",
+      notes: "Notas del fiscal",
+      wrong: "No puedo acusar a {name}. Nada en este expediente lo conecta, y cualquier abogado lo tendría libre antes del almuerzo.",
+      nobody: "¿Me dice que no hubo crimen? El expediente dice otra cosa. Alguien es responsable y necesito un nombre.",
+      ownEv: "Lea de nuevo lo que presentó. La evidencia que eligió apunta a otra persona.",
+      accomplice: "Tiene a uno de ellos, pero esto no lo hizo una sola persona. ¿Quién ayudó?",
+      noMotive: "Sin motivo. El jurado va a preguntar por qué, y ahora mismo no tengo respuesta.",
+      badMotive: "¿\"{x}\" como motivo? Nada en la evidencia lo respalda. La defensa lo va a destrozar.",
+      blank: "{label}: lo dejó en blanco. Lo necesito para que el cargo se sostenga.",
+      badPiece: "{label}: \"{x}\" no lo prueba. Busque la pieza que sí.",
+      rookie: "Consejo: el tablero de deducciones muestra qué piezas se conectan. Revíselo antes de volver.",
+      retPen: "Cada expediente devuelto cuesta 5 puntos. Vuelva cuando esté sólido.",
+      okLine: "Buen trabajo. Los cargos están presentados." }
+  };
+  function pm(k, o) { var s = (PM[S.lang] || PM.en)[k]; Object.keys(o || {}).forEach(function (x) { s = s.split("{" + x + "}").join(o[x]); }); return s; }
+  function review(A) {
+    var LB = A.labels || {}, out = { lines: [], weak: 0 };
+    var nm = function (id) { var s = A.suspects.filter(function (q) { return q.id === id; })[0]; return s ? L(s.name) : id; };
+    var wrong = acc.who.filter(function (w) { return A.guilty.indexOf(w) < 0; }), missing = A.guilty.filter(function (g) { return acc.who.indexOf(g) < 0; });
+    var mot = A.motives.filter(function (m) { return m.id === acc.why; })[0], wOk = acc.weapon === A.weapon, eOk = A.entry.indexOf(acc.entry) >= 0;
+    wrong.forEach(function (w) { out.lines.push(w === "none" ? pm("nobody") : pm("wrong", { name: nm(w) })); });
+    if (wrong.length && (wOk || eOk || (mot && mot.ok))) out.lines.push(pm("ownEv"));
+    if (!wrong.length && missing.length && acc.who.length) out.lines.push(pm("accomplice"));
+    if (!mot) { out.lines.push(pm("noMotive")); out.weak++; } else if (!mot.ok) { out.lines.push(pm("badMotive", { x: L(mot.label) })); out.weak++; }
+    [["weapon", wOk, acc.weapon], ["entry", eOk, acc.entry]].forEach(function (r) {
+      if (r[1]) return; out.weak++;
+      var label = LB[r[0]] ? L(LB[r[0]]) : t(r[0]);
+      out.lines.push(r[2] ? pm("badPiece", { label: label, x: L(ev(r[2]).name) }) : pm("blank", { label: label }));
+    });
+    return out;
+  }
+  function memoHtml(stamp, head, lines, foot) {
+    var n = String(CASES.indexOf(C) + 1); while (n.length < 3) n = "0" + n;
+    return '<div class="paper memo"><div class="stamp ' + stamp + '">' + esc(pm(stamp)) + '</div><div class="mono">' + esc(pm("office")) + "</div><div>" + esc(pm("from")) + "<br>" + esc(pm("re", { n: n })) + "</div><hr><b>" + esc(head) + "</b>" +
+      (lines.length ? "<ul>" + lines.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" : "") + (foot ? "<i>" + esc(foot) + "</i>" : "") + "</div>";
+  }
   function readAcc() { ["why", "weapon", "entry"].forEach(function (k) { var el = document.getElementById(k); if (el) acc[k] = el.value; }); }
   function submitAcc() {
     readAcc(); var A = S.reopened ? C.accuse2 : C.accuse; if (!acc.who.length) return;
     var okWho = acc.who.filter(function (w) { return A.guilty.indexOf(w) >= 0; }).length, bad = acc.who.length - okWho;
     var pts = (bad ? 0 : Math.round(50 * okWho / A.guilty.length)) + ((A.motives.filter(function (m) { return m.id === acc.why; })[0] || {}).ok ? 20 : 0) + (acc.weapon === A.weapon ? 15 : 0) + (A.entry.indexOf(acc.entry) >= 0 ? 15 : 0);
-    pts = Math.max(0, pts - S.totalHints * 3 - S.wrongAccusations * 10);
+    pts = Math.max(0, pts - S.totalHints * 3 - S.wrongAccusations * 10 - (S.returns || 0) * 5);
     var verdict = bad || okWho === 0 ? "bad" : okWho === A.guilty.length ? "good" : "partial";
     if (A.open) {
       var sp = acc.who.reduce(function (m, w) { var x = A.suspects.filter(function (q) { return q.id === w; })[0]; return Math.max(m, x && x.pts || 0); }, 0);
@@ -648,17 +757,23 @@
       pts = Math.max(0, sp + mp + (A.weaponOk && A.weaponOk.indexOf(acc.weapon) >= 0 ? 15 : 0) + (A.entry.indexOf(acc.entry) >= 0 ? 15 : 0) - S.totalHints * 2);
       verdict = "open";
     }
+    var rv = A.open ? { lines: [], weak: 0 } : review(A), tip = C.easy ? pm("rookie") : "";
     if (verdict === "bad") {
       S.wrongAccusations++; if (S.diff === "cold" && !C.easy) S.failed = true;
-      save(); closeModal(); modal(t("accuse"), '<p class="note alert">' + esc(t("verdictBad")) + "</p><p>" + esc(S.failed ? t("closed") : t("retry")) + "</p>" + (S.failed ? '<button class="btn" data-act="reset2">' + esc(t("replay")) + "</button>" : '<button class="btn" data-act="closeModal">' + esc(t("close")) + "</button>")); return;
+      save(); closeModal(); modal(t("accuse"), memoHtml("rejected", pm("headBad"), rv.lines, tip) + "<p>" + esc(S.failed ? t("closed") : t("retry")) + "</p>" + (S.failed ? '<button class="btn" data-act="reset2">' + esc(t("replay")) + "</button>" : '<button class="btn" data-act="closeModal">' + esc(t("close")) + "</button>")); return;
     }
-    S.result = { done: true, final: !!S.reopened, pts: pts, verdict: verdict, xp: Math.round(pts * DIFF[S.diff].mult) }; acc = { who: [], why: "", weapon: "", entry: "" }; save(); closeModal(); render(); window.scrollTo(0, 0);
+    if (!A.open && rv.weak >= 2) {
+      S.returns = (S.returns || 0) + 1;
+      save(); closeModal(); modal(t("accuse"), memoHtml("returned", pm("headRet"), rv.lines, (tip ? tip + " " : "") + pm("retPen")) + '<button class="btn" data-act="closeModal">' + esc(t("close")) + "</button>"); return;
+    }
+    S.result = { done: true, final: !!S.reopened, pts: pts, verdict: verdict, memo: rv.lines, xp: Math.round(pts * DIFF[S.diff].mult) }; acc = { who: [], why: "", weapon: "", entry: "" }; save(); closeModal(); render(); window.scrollTo(0, 0);
   }
   function debrief() {
     var R = S.result, D = R.final ? C.debrief2 : C.debrief, R1 = S.result1;
     var idx = CASES.indexOf(C), nx = CASES[idx + 1], ended = R.final || !C.twist;
     $app.innerHTML = '<div class="screen wrap"><div class="tapeline"></div><div class="mono">' + esc(t("debrief")) + " · " + esc(det()) + "</div><h1>" + esc(R.verdict === "open" ? t("verdictOpen") : R.final ? (D.headline ? L(D.headline) : t("verdictFinal")) : R.verdict === "good" ? (C.goodLine ? L(C.goodLine) : t("verdictGood")) : t("verdictPartial")) + "</h1>" +
       '<div class="card row"><div class="score">' + R.pts + '</div><div class="grow"><div class="mono">' + esc(t("score")) + "</div><p>" + esc(t("d_" + S.diff)) + " x" + DIFF[S.diff].mult + " = <b>" + R.xp + " XP</b></p><p class=\"mute\">" + esc(t("hintsUsedL")) + ": " + S.totalHints + (R1 ? " · " + esc(t("firstClose")) + ": " + R1.pts : "") + "</p></div></div>" +
+      (R.memo && R.memo.length ? '<div class="card col"><h3>' + esc(pm("notes")) + "</h3>" + memoHtml("accepted", pm("okLine"), R.memo) + "</div>" : "") +
       '<div class="card col"><h3>' + esc(t("happened")) + "</h3><p>" + esc(L(D.happened)) + "</p></div>" +
       '<div class="card col"><h3>' + esc(t("real")) + "</h3><p>" + esc(L(D.real)) + "</p></div>" +
       '<div class="card col"><h3>' + esc(t("fact")) + '</h3><p style="white-space:pre-wrap">' + esc(L(D.fact)) + "</p></div>" +
@@ -704,7 +819,7 @@
     regate: function () { S.birth = 0; save(); render(); },
     diff: function (id) { S.diff = id; save(); render(); },
     begin: function () { if (C.easy) S.diff = "rookie"; cinema(); },
-    startCase: function () { S.started = true; Object.keys(C.evidence).forEach(function (id) { if (ev(id).start) addEv(id, true); }); $layer.innerHTML = ""; modalKey = null; save(); render(); window.scrollTo(0, 0); },
+    startCase: function () { S.started = true; S.tab = "scene"; Object.keys(C.evidence).forEach(function (id) { if (ev(id).start) addEv(id, true); }); $layer.innerHTML = ""; modalKey = null; save(); render(); window.scrollTo(0, 0); },
     tab: function (id) { S.tab = id; save(); render(); window.scrollTo(0, 0); },
     settings: settingsModal, partner: partnerModal, inbox: function () { var p = document.querySelector(".push"); if (p) p.remove(); if (cur) return toast(t("msgLater")); inboxModal(); }, closeModal: function () { closeModal(); },
     loc: function (id) { locModal(id); },
@@ -714,6 +829,8 @@
       if (a.meet) S.met[a.meet] = true; if (!got && !a.note) toast(t("nothing"));
       save(); locModal(p[0]);
     },
+    spot: function (id) { ACT.search(id); },
+    replayIntro: function () { modal(t("briefing"), '<div class="media"><video controls autoplay playsinline preload="auto" src="' + MEDIA + esc(C.intro) + '" data-miss="1"></video></div><p>' + esc(L(C.briefing)) + '</p><button class="btn" data-act="closeModal">' + esc(t("close")) + '</button>', "intro"); },
     ev: evModal, closer: function (id) { S.closer[id] = true; save(); evModal(id); },
     lab: function (id) { S.lab[id] = Date.now() + (S.diff === "rookie" ? 15 : ev(id).lab.secs) * 1000; save(); evModal(id); },
     reveal: function (id) { S.revealed[id] = true; save(); if (modalKey) reopen(); else render(); },

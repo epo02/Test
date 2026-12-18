@@ -176,7 +176,7 @@ window.CASES.push({
         { q: { en: "Two walkers saw a man climb out of the ditch.", es: "Dos caminantes vieron a un hombre salir de la zanja." }, a: { en: "Then they saw me being sick in a ditch, which is not a crime in this county last time I checked.", es: "Entonces me vieron vomitando en una zanja, que hasta donde sé no es delito en este condado." } },
         { q: { en: "Who registered at the guest house as K. Harland?", es: "¿Quién se registró en la casa de huéspedes como K. Harland?" }, a: { en: "I did. I was a dead man, detective. Dead men do not sign their own names in a visitors' book.", es: "Yo. Yo era un muerto, detective. Los muertos no firman su propio nombre en un libro de visitas." } }
       ] },
-    nadia: { ch: 1, img: "nadia.jpg", voice: "glassy", name: "Nadia Vale", age: 36,
+    nadia: { ch: 1, img: "nadia.jpg", loops: { calm: "nadia_calm.mp4", nervous: "nadia_nervous.mp4" }, voice: "glassy", name: "Nadia Vale", age: 36,
       role: { en: "Dermot's wife", es: "Esposa de Dermot" },
       persona: "Nadia Vale, 36, a school kitchen supervisor. Quiet, exact, holding herself together with routine; she answers in short true sentences and goes very still when something hurts. She has been a widow for three days and then stopped being one. She did not know about the policy, the flat or the other houses.",
       story: "Dermot left the house at about six on bonfire night and said he had a late call to make. You identified his ring, his keys and his sample case the next morning. You were told he was dead and then, three days later, that he was alive and under arrest in Carrow Bay. You knew the business had failed and that men came to the door, but not how much was owed.",
@@ -195,7 +195,7 @@ window.CASES.push({
         { q: { en: "How certain were you about the ring?", es: "¿Qué tan segura estaba del anillo?" }, a: { en: "It was his ring. I bought it. They showed it to me on a tray and I said yes, and that was all anybody asked me.", es: "Era su anillo. Yo lo compré. Me lo mostraron en una bandeja y dije que sí, y eso fue todo lo que alguien me preguntó." } },
         { q: { en: "Did you know how much he owed?", es: "¿Sabía cuánto debía?" }, a: { en: "I knew men came to the door and I knew not to open it. I did not know they were taking the house.", es: "Sabía que venían hombres a la puerta y sabía que no había que abrir. No sabía que nos quitaban la casa." } }
       ] },
-    shelby: { ch: 2, hidden: true, img: "shelby.jpg", voice: "airy", name: "Shelby Cain", age: 29,
+    shelby: { ch: 2, hidden: true, img: "shelby.jpg", loops: { calm: "shelby_calm.mp4", nervous: "shelby_nervous.mp4" }, voice: "airy", name: "Shelby Cain", age: 29,
       role: { en: "Partner, Ashbury Cross", es: "Pareja, Ashbury Cross" },
       persona: "Shelby Cain, 29, a veterinary nurse. Bright, fast, trusting, and very badly hurt; she talks over the question and then stops dead when the answer arrives. She thought she was going abroad with him next month. She knew nothing about any fire and nothing about a wife.",
       story: "You have lived at the flat in Ashbury Cross for nineteen months. 'Dermot Vale' stayed two or three nights a week and said the rest of his time was on the road for work. He told you he was single, that his money was tied up in a dissolved company, and that in the new year the two of you were leaving the country for good. He said he had 'sorted all of it'.",
@@ -211,7 +211,7 @@ window.CASES.push({
         { q: { en: "Did he ever mention money trouble?", es: "¿Alguna vez habló de problemas de dinero?" }, a: { en: "The opposite. He said there was money coming and we would not have to think about it again. I never asked from where.", es: "Al contrario. Decía que venía dinero y que no íbamos a tener que pensar más en eso. Nunca pregunté de dónde." } },
         { q: { en: "Do you know a woman called Nadia?", es: "¿Conoce a una mujer llamada Nadia?" }, a: { en: "No. Who is... no. You are going to have to show me that on paper, detective, because I will not take it from you spoken.", es: "No. ¿Quién es... no. Me va a tener que mostrar eso por escrito, detective, porque hablado no se lo acepto." } }
       ] },
-    hollis: { ch: 2, hidden: true, img: "hollis.jpg", loops: { calm: "hollis_calm.mp4" }, voice: "rounded", name: "Hollis Pike", age: 44,
+    hollis: { ch: 2, hidden: true, img: "hollis.jpg", loops: { calm: "hollis_calm.mp4", nervous: "hollis_nervous.mp4" }, voice: "rounded", name: "Hollis Pike", age: 44,
       role: { en: "Plant hire owner, creditor", es: "Dueño de alquiler de maquinaria, acreedor" },
       persona: "Hollis Pike, 44, runs a plant hire yard. Big, loud, blunt and completely unbothered about how any of it sounds. He is owed 18,700 he will never see, he said something stupid in public about it, and he knows exactly how that looks. He is innocent and he is in no doubt that he can prove it.",
       story: "Dermot Vale owed you 18,700 for hire on a job that never got paid. You went to his house twice and shouted in his garden, and three weeks ago in the Netherby pub you told him in front of a room that he would be better off dead than owing you. On bonfire night you were marshalling the display, vest number 7, from ten to eight until gone one. You ran down the lane with an extinguisher when you saw the glow and the heat turned you back.",
@@ -227,7 +227,7 @@ window.CASES.push({
         { q: { en: "Where were you at nine?", es: "¿Dónde estaba a las nueve?" }, a: { en: "Post B, the field gate, vest seven, on the committee's own camera. Then running down that lane with an extinguisher like an idiot.", es: "Puesto B, el portón del campo, chaleco siete, en la cámara del propio comité. Y después bajando ese camino con un extintor como un tonto." } },
         { q: { en: "Will you see your money now?", es: "¿Va a ver su dinero ahora?" }, a: { en: "Not a penny, alive or dead. I'd rather he was in a cell than in that car, if you want the truth of it.", es: "Ni un centavo, vivo o muerto. Prefiero que esté en una celda y no en ese auto, si quiere la verdad." } }
       ] },
-    teo: { ch: 2, hidden: true, img: "teo.jpg", voice: "airy", name: "Teo Brandt", age: 22,
+    teo: { ch: 2, hidden: true, img: "teo.jpg", loops: { calm: "teo_calm.mp4", nervous: "teo_nervous.mp4" }, voice: "airy", name: "Teo Brandt", age: 22,
       role: { en: "Witness on the lane", es: "Testigo en el camino" },
       persona: "Teo Brandt, 22, an apprentice electrician. Polite, careful, keen to get it right and anxious about getting it wrong; he corrects himself a lot and will not guess. He saw a man climb out of a ditch beside a burning car and say something about a bonfire.",
       story: "You and your friend Jules Mwangi walked home from the Netherby display along Pike Hollow Road at about nine. The car was already well alight. A man climbed out of the ditch about forty metres back from it, brushed himself off, said 'Looks like somebody's having a bonfire' and walked away towards the main road without looking back. He wore no coat, carried a flat case, was out of breath, and smelled of petrol.",

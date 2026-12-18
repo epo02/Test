@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Cold Files</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Special+Elite&display=swap">
@@ -76,6 +77,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .note{border-left:3px solid var(--marker);padding:8px 12px;background:var(--ink3);border-radius:0 6px 6px 0}
 .note.lab{border-left-color:var(--ok)}
 .note.alert{border-left-color:var(--alert)}
+.memo{position:relative;white-space:normal;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.memo hr{border:0;border-top:1px dashed #9c916f;width:100%;margin:4px 0}
+.memo ul{margin:4px 0 0 18px;padding:0;display:flex;flex-direction:column;gap:6px}
+.memo .mono{color:#5b5440}
+.stamp{position:absolute;top:12px;right:10px;transform:rotate(-8deg);border:3px solid;border-radius:4px;padding:2px 8px;font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.08em;opacity:.85}
+.pano{position:relative;height:58vh;min-height:300px;max-height:620px;overflow:hidden;border-radius:6px;background:radial-gradient(ellipse at center,#1b2230,#05070a);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.pano:active{cursor:grabbing}
+.pano:focus-visible{box-shadow:inset 0 0 0 2px var(--marker)}
+.pano .world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+.pano .slice{position:absolute;left:0;top:0;background-repeat:no-repeat;backface-visibility:hidden}
+.pano .spot{position:absolute;left:0;top:0;transform-origin:0 0;display:flex;align-items:center;gap:10px;background:none;border:0;padding:10px;min-height:80px;color:#fff;cursor:pointer}
+.pano .tent{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:rgba(5,7,10,.55);border:3px solid #fff;color:#fff;font-family:var(--mono);font-weight:700;font-size:24px;box-shadow:0 0 0 6px rgba(255,255,255,.22),0 4px 10px #000}
+.pano .lbl{background:rgba(5,7,10,.8);border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:6px 12px;font-size:22px;max-width:240px;text-align:left;line-height:1.25}
+.pano .spot.got .tent{background:var(--ok);border-color:var(--ok);color:#05210f}
+.pano .spot.got .lbl{border-color:var(--ok);opacity:.75}
+.pano .spot.lock{opacity:.45;cursor:default}
+.pano .spot:not([disabled]) .tent{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,255,255,0),0 4px 10px #000}}
+@media (prefers-reduced-motion:reduce){.pano .spot .tent{animation:none!important}}
+.pano-ui{position:absolute;left:8px;right:8px;top:8px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.pano-ui .mono{background:rgba(5,7,10,.7);padding:4px 8px;border-radius:4px;color:#cfd6e0}
+.pano-zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}
+.pano-zoom .chip{min-width:44px;min-height:44px;background:rgba(5,7,10,.75)}
+.stamp.rejected{color:#b3261e}.stamp.returned{color:#a8650a}.stamp.accepted{color:#2c7a4b}
 
 .modal{position:fixed;inset:0;z-index:20;background:var(--ink);overflow-y:auto;display:flex;flex-direction:column}
 .modal .inner{max-width:520px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column}

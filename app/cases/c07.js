@@ -200,7 +200,7 @@ window.CASES.push({
         { q: { en: "What do you keep at the Saltby workshop?", es: "¿Qué guarda en el taller de Saltby?" }, a: { en: "Tools. Prototypes. Chemicals for treating metal. Nothing that would interest a policeman.", es: "Herramientas. Prototipos. Químicos para tratar metal. Nada que le interese a la policía." } }
       ] },
 
-    hilda: { ch: 1, img: "hilda.jpg", voice: "glassy", name: "Hilda Penrose", age: 74,
+    hilda: { ch: 1, img: "hilda.jpg", loops: { calm: "hilda_calm.mp4", nervous: "hilda_nervous.mp4" }, voice: "glassy", name: "Hilda Penrose", age: 74,
       role: { en: "Evelyn's friend, hotel resident", es: "Amiga de Evelyn, residente del hotel" },
       persona: "Hilda Penrose, 74, retired piano teacher, a long-stay resident at the Carrow Court Hotel and Evelyn Sowerby's closest friend there. Brisk, precise, a little old-fashioned, fiercely loyal. Frightened for Evelyn but not easily flustered.",
       story: "You and Evelyn eat at neighbouring tables every night. On Thursday at lunch Evelyn told you she was going with Mr Crane to see his workshop that afternoon, about his fingernail idea, and you told her to wrap up warm. She never came to dinner. On Friday Mr Crane told you she had not turned up to meet him. On Saturday he offered to drive you to the police station and did most of the talking. You find him charming and are now ashamed of it. You sewed a patch under the left arm of Evelyn's black Persian lamb coat at Christmas.",
@@ -212,7 +212,7 @@ window.CASES.push({
         { q: { en: "Would you know Evelyn's coat?", es: "¿Reconocería el abrigo de Evelyn?" }, a: { en: "Anywhere. I sewed a patch under the left arm at Christmas because she would not buy a new one.", es: "En cualquier parte. Le cosí un parche bajo el brazo izquierdo en Navidad porque no quería comprarse otro." } }
       ] },
 
-    rupert: { ch: 1, img: "rupert.jpg", loops: { calm: "rupert_calm.mp4" }, voice: "rounded", name: "Rupert Sowerby", age: 46,
+    rupert: { ch: 1, img: "rupert.jpg", loops: { calm: "rupert_calm.mp4", nervous: "rupert_nervous.mp4" }, voice: "rounded", name: "Rupert Sowerby", age: 46,
       role: { en: "Evelyn's nephew and heir", es: "Sobrino y heredero de Evelyn" },
       persona: "Rupert Sowerby, 46, owner of The Cellar Door, a struggling wine bar in Halden. Defensive, sarcastic, tired, quick to take offence; under it, genuinely fond of his aunt. You are innocent. You lied at first about when you last saw her because you are ashamed of the quarrel.",
       story: "At first you say you have not seen your aunt for a couple of months. The truth: on Wednesday evening you visited her at the hotel to ask for 40,000 to keep your bar open, she refused, and you raised your voice and left at about 19:45. On Thursday you were at a council licensing hearing about your bar from 14:00 to 17:25, then behind your own bar until after 01:00. You know you are her heir and you know how that looks.",
@@ -232,7 +232,7 @@ window.CASES.push({
         { q: { en: "Do you know Julian Crane?", es: "¿Conoce a Julian Crane?" }, a: { en: "Some smoothie at the hotel. Aunt Evelyn said he was 'an engineer with lovely manners'. I said that's what they all say.", es: "Un tipo muy zalamero del hotel. La tía Evelyn decía que era \"un ingeniero con muy buenos modales\". Yo le dije que eso dicen todos." } }
       ] },
 
-    dennis: { ch: 2, hidden: true, img: "dennis.jpg", voice: "rounded", name: "Dennis Rook", age: 61,
+    dennis: { ch: 2, hidden: true, img: "dennis.jpg", loops: { calm: "dennis_calm.mp4", nervous: "dennis_nervous.mp4" }, voice: "rounded", name: "Dennis Rook", age: 61,
       role: { en: "Owner of the unit next door", es: "Dueño de la unidad vecina" },
       persona: "Dennis Rook, 61, owner of Rook Fabrications, a small metalwork shop on the Marsh Lane estate. Plain spoken, gruff, practical, a little guilty that he took cash and asked no questions. Honest witness.",
       story: "You let your back storeroom to Julian Crane for sixty a week, cash, for about two months. On Thursday at about 15:45 you saw his car arrive with an older lady in a long black fur coat. You left at 16:30. On Friday morning Crane was in the storeroom in a rubber apron and gas mask and the smell was terrible; he said it was an experiment. By Monday the lined drum was empty and he had tipped sludge onto the rubble by the yard wall. You once saw a leather hatbox on his shelf; he said it held drawing instruments.",

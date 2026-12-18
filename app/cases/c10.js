@@ -163,7 +163,7 @@ window.CASES.push({
         { q: { en: "Where were you on Monday night?", es: "¿Dónde estuvo el lunes en la noche?" }, a: { en: "Home. With my husband. I was off shift. Bed by ten. I heard nothing.", es: "En casa. Con mi marido. No tenía turno. A las diez en la cama. No oí nada." } },
         { q: { en: "Why would your number be in his book?", es: "¿Por qué estaría su número en su libro?" }, a: { en: "I've worked at three hospitals, detective. Half the city has had my number at some point. Ask them.", es: "He trabajado en tres hospitales, detective. Media ciudad ha tenido mi número alguna vez. Pregúnteles a ellos." } }
       ] },
-    voss: { ch: 2, hidden: true, img: "voss.jpg", loops: { calm: "voss_calm.mp4" }, voice: "buttery", name: "Peter Voss", age: 56,
+    voss: { ch: 2, hidden: true, img: "voss.jpg", loops: { calm: "voss_calm.mp4", nervous: "voss_nervous.mp4" }, voice: "buttery", name: "Peter Voss", age: 56,
       role: { en: "Former ship's officer, harbour night watchman", es: "Ex oficial de barco, sereno del puerto" },
       persona: "Peter Voss, 56, former third officer on cargo ships, now night watchman at the Port Elden harbour gate. Weathered, unhurried, dry humour, a little sad. You are innocent and alive, and slightly amused to be thought dead.",
       story: "Twenty-two years ago, when you were at sea, a young nurse called Dana gave you a copy of 'A Garden of Quatrains' with an inscription. You still have it, last page and all. You have not seen her in twenty years. On Monday night you were on duty at the harbour gate from 18:00 to 06:00; the badge reader logs you every hour. If asked about the stencil brush in the suitcase: third officers on cargo ships use them to mark cargo, but so do sign painters and plenty of others.",

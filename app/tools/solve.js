@@ -72,6 +72,16 @@ const shots = process.env.SHOTS;
         const ready = c.deductions.filter(d => (twistOn ? d.ch === c.twist.ch : d.ch <= last)).every(d => s.solved[d.id]);
         if (ready && s.ch >= (twistOn ? c.twist.ch : last)) {
           await act('tab', 'board'); await shot('3-board' + (twistOn ? '-twist' : ''));
+          if (process.env.MEMO && !A.open) {
+            const inn = A.suspects.find(x => A.guilty.indexOf(x.id) < 0);
+            await act('accuse'); await act('who', inn.id); await p.selectOption('#entry', A.entry[0]); await act('submitAcc'); await p.waitForTimeout(300);
+            await shot('4-memo-rejected'); console.log(cid, 'MEMO', (await p.textContent('.memo')).replace(/\s+/g, ' '));
+            await act('closeModal'); await act('accuse'); await act('who', inn.id);
+            for (const w of A.guilty) await act('who', w);
+            await p.selectOption('#why', ''); await p.selectOption('#weapon', ''); await act('submitAcc'); await p.waitForTimeout(300);
+            await shot('4-memo-returned'); console.log(cid, 'MEMO', (await p.textContent('.memo')).replace(/\s+/g, ' '));
+            await act('closeModal'); await act('accuse'); for (const w of A.guilty) await act('who', w); await act('closeModal');
+          }
           await act('accuse');
           const who = A.open ? [A.suspects.slice().sort((x, y) => (y.pts || 0) - (x.pts || 0))[0].id] : A.guilty;
           for (const w of who) await act('who', w);

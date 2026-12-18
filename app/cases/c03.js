@@ -113,7 +113,7 @@ window.CASES.push({
   ],
 
   people: {
-    marcus: { ch: 1, img: "marcus.jpg", voice: "rounded", name: "Marcus Webb", age: 45,
+    marcus: { ch: 1, img: "marcus.jpg", loops: { calm: "marcus_calm.mp4", nervous: "marcus_nervous.mp4" }, voice: "rounded", name: "Marcus Webb", age: 45,
       role: { en: "Former delivery driver for the shop", es: "Ex chofer de reparto de la tienda" },
       persona: "Marcus Webb, 45, former delivery driver for Pell's Paint & Oil, now on night shifts at a warehouse. Gruff, tired, bitter about money, but honest. You did not kill anyone. You are touchy about an old theft conviction from eight years ago and would rather not bring it up.",
       story: "Walter Pell let you go three months ago after a row about overtime. You say he owes you 600 in wages and you had a solicitor send a letter. On Friday night you clocked in at Harrow Logistics in Kelby at 21:56 and clocked out at 08:04 on Saturday; your supervisor worked beside you on the loading bay all night. Kelby is 40 minutes from Grenford. You liked Agnes; she used to slip you a sandwich.",
@@ -129,7 +129,7 @@ window.CASES.push({
         { q: { en: "Where were you early on Saturday?", es: "¿Dónde estuvo el sábado temprano?" }, a: { en: "Loading bay at Harrow, Kelby. Ten till eight, clocked in and out. Ask my supervisor, we were two men short and he never left my side.", es: "En el andén de carga de Harrow, en Kelby. De diez a ocho, con entrada y salida marcadas. Pregúntele a mi supervisor, nos faltaban dos y no se me despegó." } },
         { q: { en: "Who else had trouble with Walter?", es: "¿Quién más tenía problemas con Walter?" }, a: { en: "Half the decorators in town ran tabs with him. He'd cut you off and write it in that book of his. Those Tarrant lads were always behind.", es: "La mitad de los pintores del pueblo le debían. Te cortaba el crédito y lo anotaba en su libro. Esos chicos Tarrant siempre andaban atrasados." } }
       ] },
-    doreen: { ch: 1, hidden: true, img: "doreen.jpg", voice: "glassy", name: "Doreen Platt", age: 58,
+    doreen: { ch: 1, hidden: true, img: "doreen.jpg", loops: { calm: "doreen_calm.mp4", nervous: "doreen_nervous.mp4" }, voice: "glassy", name: "Doreen Platt", age: 58,
       role: { en: "Bakery delivery driver", es: "Repartidora de panadería" },
       persona: "Doreen Platt, 58, has driven the early bread round for Ashby's Bakery for twenty years. Brisk, practical, proud of being exact. She will not guess about faces.",
       story: "At 07:12 on Saturday, by your delivery tablet, you were dropping bread at the café two doors from Pell's. Two young men came out of Pell's door, heads down, walked to the corner, then ran down the alley toward the canal. The taller wore a brown jacket, the shorter a grey hoodie with the hood up. Both in their twenties. You did not see their faces clearly. Walter often had decorators knocking early on Saturdays.",
@@ -140,7 +140,7 @@ window.CASES.push({
         { q: { en: "Describe them.", es: "Descríbalos." }, a: { en: "Taller one, brown jacket, corduroy maybe. Shorter one, grey hoodie, hood up. Young. Twenties. I won't swear to faces, love, I was carrying trays.", es: "El más alto, chaqueta café, de pana tal vez. El más bajo, sudadera gris, con capucha. Jóvenes. Veintitantos. No voy a jurar caras, corazón, iba cargando bandejas." } },
         { q: { en: "Is it unusual to see people at Pell's that early?", es: "¿Es raro ver gente en lo de Pell tan temprano?" }, a: { en: "Not on a Saturday. Walter opens up for the decorators if they knock. They buy their paint before a job. Everyone knows that.", es: "No los sábados. Walter les abre a los pintores si tocan. Compran la pintura antes de un trabajo. Todo el mundo lo sabe." } }
       ] },
-    kayla: { ch: 2, img: "kayla.jpg", voice: "airy", name: "Kayla Dunn", age: 23,
+    kayla: { ch: 2, img: "kayla.jpg", loops: { calm: "kayla_calm.mp4", nervous: "kayla_nervous.mp4" }, voice: "airy", name: "Kayla Dunn", age: 23,
       role: { en: "Jamie Tarrant's girlfriend", es: "Novia de Jamie Tarrant" },
       persona: "Kayla Dunn, 23, works at a nail bar. Loyal to Jamie out of habit and fear, defensive, tired of his temper. You did not take part in anything and did not know what he planned.",
       story: "Jamie stayed at your flat on Brook Road on Friday night and you both slept till nine. He was with you the whole time.",
@@ -175,7 +175,7 @@ window.CASES.push({
         { q: { en: "Where did the 480 come from?", es: "¿De dónde salieron los 480?" }, a: { en: "Fence job. Cash. Some bloke off the estate. I dunno his name.", es: "Un trabajo de una cerca. En efectivo. Un tipo del barrio. No sé cómo se llama." } },
         { q: { en: "Did you know Walter Pell?", es: "¿Conocía a Walter Pell?" }, a: { en: "Everyone knows Pell. We bought our paint there. He stopped our tab. Jamie was proper fuming.", es: "Todos conocen a Pell. Comprábamos la pintura ahí. Nos cortó el crédito. Jamie estaba furioso." } }
       ] },
-    jamie: { ch: 2, img: "jamie.jpg", loops: { calm: "jamie_calm.mp4" }, voice: "rounded", name: "Jamie Tarrant", age: 24,
+    jamie: { ch: 2, img: "jamie.jpg", loops: { calm: "jamie_calm.mp4", nervous: "jamie_nervous.mp4" }, voice: "rounded", name: "Jamie Tarrant", age: 24,
       role: { en: "Decorator, Connor's older brother", es: "Pintor, hermano mayor de Connor" },
       persona: "Jamie Tarrant, 24, self-employed decorator, older brother of Connor. Cocky, cold, smirks, answers in as few words as possible and turns questions back on the detective. You are guilty: you planned the robbery, struck Walter Pell with the pry bar and emptied the cash box. You will never confess.",
       story: "You spent Friday night at your girlfriend Kayla Dunn's flat on Brook Road and did not leave until after nine. Your phone will show it. You have bought paint at Pell's for two years.",

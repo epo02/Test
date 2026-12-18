@@ -83,7 +83,7 @@ window.CASES.push({
         { q: { en: "Why is her passport still in the house?", es: "¿Por qué su pasaporte sigue en la casa?" }, a: { en: "She must have had another one. Or used her ID card. I do not know how these things work.", es: "Debió tener otro. O usó su cédula. No sé cómo funcionan esas cosas." } },
         { q: { en: "Tell me about Ethel Lane.", es: "Hábleme de Ethel Lane." }, a: { en: "My assistant. Very capable. I do not see why she matters.", es: "Mi asistente. Muy capaz. No veo por qué importa." } }
       ] },
-    ethel: { ch: 1, img: "ethel.jpg", loops: { calm: "ethel_calm.mp4" }, voice: "airy", name: "Ethel Lane", age: 27,
+    ethel: { ch: 1, img: "ethel.jpg", loops: { calm: "ethel_calm.mp4", nervous: "ethel_nervous.mp4" }, voice: "airy", name: "Ethel Lane", age: 27,
       role: { en: "Henry's assistant", es: "Asistente de Henry" },
       persona: "Ethel Lane, 27, pharmacy assistant. Shy, anxious, eager to please. You are in love with Henry. You did not kill anyone and you do not know what happened to Cora; Henry told you she left him.",
       story: "You work at Henry's pharmacy. You and Henry have grown close since Cora left. He told you she went away and was not coming back.",
@@ -98,7 +98,7 @@ window.CASES.push({
         { q: { en: "How long have you known Henry?", es: "¿Hace cuánto conoce a Henry?" }, a: { en: "Two years. I work at the counter. He is a kind man.", es: "Dos años. Trabajo en el mostrador. Es un hombre amable." } },
         { q: { en: "When did you last see Cora?", es: "¿Cuándo vio a Cora por última vez?" }, a: { en: "A month ago, at the shop. She did not like me much.", es: "Hace un mes, en la tienda. No le caía muy bien." } }
       ] },
-    lillian: { ch: 1, img: "lillian.jpg", voice: "glassy", name: "Lillian Marsh", age: 46,
+    lillian: { ch: 1, img: "lillian.jpg", loops: { calm: "lillian_calm.mp4", nervous: "lillian_nervous.mp4" }, voice: "glassy", name: "Lillian Marsh", age: 46,
       role: { en: "Cora's friend, singer", es: "Amiga de Cora, cantante" },
       persona: "Lillian Marsh, 46, jazz singer and Cora's best friend. Warm, blunt, worried sick. You filed the missing person report.",
       story: "Cora was your closest friend for fifteen years. She hated flying and has no sister in Argentina. Three weeks ago she missed rehearsal for the first time ever. At a charity dinner two weeks ago you saw Henry's assistant Ethel wearing Cora's diamond sunburst brooch.",

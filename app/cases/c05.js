@@ -167,7 +167,7 @@ window.CASES.push({
         { q: { en: "Who took care of her those last two weeks?", es: "¿Quién la cuidó esas últimas dos semanas?" }, a: { en: "I did, mostly. Vera was on nights. I took her tray up every evening and sat with her. I would do it again.", es: "Yo, casi siempre. Vera estaba en turnos de noche. Le subía la bandeja todas las noches y me sentaba con ella. Lo volvería a hacer." } },
         { q: { en: "Why wasn't her cousin told?", es: "¿Por qué no le avisaron a su prima?" }, a: { en: "Because Esther never spoke of her. You are asking me to have known something nobody told me.", es: "Porque Esther nunca la mencionaba. Me está pidiendo que supiera algo que nadie me dijo." } }
       ] },
-    vera: { ch: 1, img: "vera.jpg", loops: { calm: "vera_calm.mp4" }, voice: "glassy", name: "Vera Marrow", age: 43,
+    vera: { ch: 1, img: "vera.jpg", loops: { calm: "vera_calm.mp4", nervous: "vera_nervous.mp4" }, voice: "glassy", name: "Vera Marrow", age: 43,
       role: { en: "Dennis's wife, night shift supervisor", es: "Esposa de Dennis, supervisora de turno nocturno" },
       persona: "Vera Marrow, 43, shift supervisor at a packing plant. Tired, flat, practical; she answers in short household facts and resents being handled. She is not a poisoner, but she signed and bought what her husband put in front of her, and she is beginning to work out what that means.",
       story: "Esther Dowd lodged with you for nine years and you did her washing and her meals. You went back on night shifts in the second week of her illness and Dennis took over her suppers. You bought fly papers at Pell's because the kitchen was full of flies from the yard; you bought a window screen the same day. You did not know the papers had arsenic in them until the detective told you, and you never hung them because the screen fixed the problem.",
@@ -186,7 +186,7 @@ window.CASES.push({
         { q: { en: "Who signed the paperwork about her money?", es: "¿Quién firmó los papeles de su dinero?" }, a: { en: "Dennis handles all that. I do not go near his files. I would not understand half of it.", es: "Dennis se encarga de todo eso. Yo no me meto con sus archivos. No entendería ni la mitad." } },
         { q: { en: "Were you in the house when she got worse?", es: "¿Estaba usted en la casa cuando empeoró?" }, a: { en: "Not at night. I was back on six till six from the second week. I would come in at seven and she would be asleep.", es: "De noche no. Volví a seis a seis desde la segunda semana. Llegaba a las siete y ella ya estaba dormida." } }
       ] },
-    sloane: { ch: 1, img: "sloane.jpg", voice: "airy", name: "Dr. Harriet Sloane", age: 58,
+    sloane: { ch: 1, img: "sloane.jpg", loops: { calm: "sloane_calm.mp4", nervous: "sloane_nervous.mp4" }, voice: "airy", name: "Dr. Harriet Sloane", age: 58,
       role: { en: "General practitioner, signed the certificate", es: "Médica general, firmó el certificado" },
       persona: "Dr. Harriet Sloane, 58, a tired single-handed GP with far too many patients. Defensive in a weary, professional way; she reaches for clinical language when she is ashamed. She is not a killer and not in anyone's pay. She certified a death she never properly investigated and she knows it.",
       story: "You saw Esther Dowd three times in her last illness and recorded gastroenteritis each time. On the third visit she was clearly failing, and the family told you they did not want her moved to hospital. You were called to the house after she died, saw the body, and certified acute gastroenteritis. You ordered no tests at any point.",
@@ -202,7 +202,7 @@ window.CASES.push({
         { q: { en: "Why no hospital?", es: "¿Por qué no la hospitalizó?" }, a: { en: "The family said she had been clear she did not want to be moved. I recorded that. I did not verify it, and I should have.", es: "La familia dijo que ella había sido clara en que no quería que la movieran. Lo registré. No lo verifiqué, y debí hacerlo." } },
         { q: { en: "Did anyone pressure you to sign?", es: "¿Alguien la presionó para firmar?" }, a: { en: "Nobody paid me and nobody leaned on me. That is the part I would like you to write down. The rest of it is worse.", es: "Nadie me pagó y nadie me presionó. Esa es la parte que quisiera que anote. El resto es peor." } }
       ] },
-    rowan: { ch: 2, hidden: true, img: "rowan.jpg", voice: "buttery", name: "Rowan Tilbury", age: 36,
+    rowan: { ch: 2, hidden: true, img: "rowan.jpg", loops: { calm: "rowan_calm.mp4", nervous: "rowan_nervous.mp4" }, voice: "buttery", name: "Rowan Tilbury", age: 36,
       role: { en: "Home care aide", es: "Auxiliar de cuidados a domicilio" },
       persona: "Rowan Tilbury, 36, home care aide. Open, talkative, a little too eager to be helpful, and genuinely upset. He borrowed money from Esther Dowd and has not finished paying it back, which he knows looks bad and tells you anyway.",
       story: "You bathed and shopped for Esther Dowd twice a week for two years and she was your favourite client. Four days before her illness began you started a three week residential course at Thornbury College, 240 km away, and relief staff covered your visits. You came back to find her buried. Esther lent you 2,000 for your mother's roof eighteen months ago and you have paid back about half.",
@@ -218,7 +218,7 @@ window.CASES.push({
         { q: { en: "How was her health before you left?", es: "¿Cómo estaba de salud antes de que usted se fuera?" }, a: { en: "Better than mine. She walked to the library every day and complained about the steps on the way back. That was it.", es: "Mejor que la mía. Caminaba a la biblioteca todos los días y se quejaba de los escalones a la vuelta. Nada más." } },
         { q: { en: "Did she ever talk about her money?", es: "¿Alguna vez habló de su dinero?" }, a: { en: "Once. She said Mr. Marrow had taken it all off her hands and she never had to think about it again. She said it like it was a kindness.", es: "Una vez. Dijo que el señor Marrow se había hecho cargo de todo y que ya no tenía que pensar en eso nunca más. Lo dijo como si fuera un favor." } }
       ] },
-    corinne: { ch: 1, img: "corinne.jpg", voice: "glassy", name: "Corinne Dowd-Vale", age: 51,
+    corinne: { ch: 1, img: "corinne.jpg", loops: { calm: "corinne_calm.mp4", nervous: "corinne_nervous.mp4" }, voice: "glassy", name: "Corinne Dowd-Vale", age: 51,
       role: { en: "Esther's cousin, complainant", es: "Prima de Esther, denunciante" },
       persona: "Corinne Dowd-Vale, 51, a school administrator and Esther's closest living relative. Controlled, formal, furious underneath. She has read everything she could get and brings her own notes.",
       story: "Esther was your father's cousin and you saw her three or four times a year, less once she stopped travelling. You last spoke to her by phone about six weeks before she fell ill and she was fine. You learned she was dead nine days after her burial, from a neighbour on Culvert Street. Mr. Marrow then rang you for forty one seconds. You want to know what she died of.",

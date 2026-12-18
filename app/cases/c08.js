@@ -179,7 +179,7 @@ window.CASES.push({
         { q: { en: "Who is Tamsin Doyle?", es: "¿Quién es Tamsin Doyle?" }, a: { en: "My partner. She used to work with the horses. Ros and I were more friends than anything by the end.", es: "Mi pareja. Trabajaba con los caballos. Ros y yo éramos más amigos que otra cosa al final." } }
       ] },
 
-    dale: { ch: 1, img: "dale.jpg", loops: { calm: "dale_calm.mp4" }, voice: "buttery", name: "Dale Haskins", age: 52,
+    dale: { ch: 1, img: "dale.jpg", loops: { calm: "dale_calm.mp4", nervous: "dale_nervous.mp4" }, voice: "buttery", name: "Dale Haskins", age: 52,
       role: { en: "Neighbouring farmer", es: "Granjero vecino" },
       persona: "Dale Haskins, 52, farms Lower Fen Farm next to Clayhithe. Big, slow, plain spoken, quick to bristle when accused, honest to a fault. You are innocent.",
       story: "Your family has used the track along Clayhithe's east ditch for twenty years. That spring Callum Rees blocked it, and you had your solicitor write to Rosalind and offered to buy the east strip. You met her once at the gate and raised your voice; you think now that it was him, not her, who blocked the track. On 16 May four years ago you went into Brayford General for a knee replacement, had the operation on the 17th and came home on the 20th on a walking frame. When you came home the east ditch had been filled in, which annoyed you because it drained your field. Rees told you she had gone to London.",
@@ -196,7 +196,7 @@ window.CASES.push({
         { q: { en: "Did anything change at Clayhithe that spring?", es: "¿Cambió algo en Clayhithe esa primavera?" }, a: { en: "When I got home from hospital, that east ditch was filled in flat. It used to drain my bottom field. Rees said he was tidying. Funny time to tidy.", es: "Cuando volví del hospital, esa zanja este estaba rellena y pareja. Antes drenaba mi potrero de abajo. Rees dijo que estaba ordenando. Raro momento para ordenar." } }
       ] },
 
-    harriet: { ch: 1, img: "harriet.jpg", voice: "glassy", name: "Harriet Lowe", age: 63,
+    harriet: { ch: 1, img: "harriet.jpg", loops: { calm: "harriet_calm.mp4", nervous: "harriet_nervous.mp4" }, voice: "glassy", name: "Harriet Lowe", age: 63,
       role: { en: "Rosalind's sister", es: "Hermana de Rosalind" },
       persona: "Harriet Lowe, 63, Rosalind's older sister, a retired magistrates' clerk. Precise, dry, controlled; the worry shows only in how tightly she holds her phone. She has blamed herself for four years for believing the messages.",
       story: "Rosalind, a retired headmistress, came into money from your late father's engineering firm. That spring she bought Clayhithe Farm with Callum Rees, a younger ex-soldier, and you did not like him. Since late May four years ago you have only had messages, never a call. They call you 'Hattie', which she never did, and use words like 'lol'. Every code Rosalind ever had was your mother's birthday, 19 June, written 1906. Rosalind broke her left wrist skiing in her thirties. Her will, as far as you know, left things to you.",
@@ -208,7 +208,7 @@ window.CASES.push({
         { q: { en: "Would you know her phone code?", es: "¿Sabría la clave de su teléfono?" }, a: { en: "Mum's birthday. The nineteenth of June: one nine, oh six. She used it for everything so she would never forget it.", es: "El cumpleaños de mamá. Diecinueve de junio: uno nueve, cero seis. La usaba para todo para no olvidarla." } }
       ] },
 
-    nell: { ch: 2, hidden: true, img: "nell.jpg", voice: "airy", name: "Nell Garside", age: 61,
+    nell: { ch: 2, hidden: true, img: "nell.jpg", loops: { calm: "nell_calm.mp4", nervous: "nell_nervous.mp4" }, voice: "airy", name: "Nell Garside", age: 61,
       role: { en: "Former housekeeper at Clayhithe", es: "Exama de llaves de Clayhithe" },
       persona: "Nell Garside, 61, cleaner and cook in Little Ansford, housekeeper at Clayhithe Farm for seven weeks four years ago. Warm, chatty, a born worrier, has carried this for four years and is relieved someone finally asked.",
       story: "You worked at Clayhithe from April. Miss Ashcombe was kind and particular. On Friday 17 May Mr Rees sent you home at six with a pie still in the oven. At about half past eight, walking down the lane, you heard one shot from the farm. Next morning he said it was a fox. That same morning a small digger came on a trailer and by evening the old ditch on the east side by the moat was filled in. He said she had gone to London in a temper, leaving everything. You gave notice three weeks later. You also knew he was seeing a young woman from the riding school.",
@@ -220,7 +220,7 @@ window.CASES.push({
         { q: { en: "Why did you leave?", es: "¿Por qué se fue?" }, a: { en: "The house felt wrong. Her reading glasses on the table for a fortnight, her tablets in the bathroom. A woman doesn't go to London without her glasses.", es: "La casa se sentía mal. Sus lentes de lectura en la mesa durante dos semanas, sus pastillas en el baño. Una mujer no se va a Londres sin sus lentes." } }
       ] },
 
-    tamsin: { ch: 2, hidden: true, img: "tamsin.jpg", voice: "airy", name: "Tamsin Doyle", age: 31,
+    tamsin: { ch: 2, hidden: true, img: "tamsin.jpg", loops: { calm: "tamsin_calm.mp4", nervous: "tamsin_nervous.mp4" }, voice: "airy", name: "Tamsin Doyle", age: 31,
       role: { en: "Callum's partner", es: "Pareja de Callum" },
       persona: "Tamsin Doyle, 31, former stable hand at a riding school near Brayford, now lives with Callum Rees at Clayhithe. Guarded, loyal at first, increasingly frightened as she understands what she has been living next to. She knew nothing of the killing.",
       story: "You met Callum four years ago when he came to the riding school to buy a horse. He told you Rosalind was an older cousin who had moved abroad and left him to run the farm. He has paid for holidays and a horse for you. He keeps something wrapped in oilcloth up in the barn roof above the tack room and told you never to go up there. He never lets anyone plant or park on the east side of the moat.",

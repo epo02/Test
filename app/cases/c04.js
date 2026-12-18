@@ -150,7 +150,7 @@ window.CASES.push({
         { q: { en: "How did you two meet?", es: "¿Cómo se conocieron?" }, a: { en: "At her library. I was looking for a book on clocks. Six weeks later we were married. When you know, you know.", es: "En su biblioteca. Buscaba un libro sobre relojes. Seis semanas después nos casamos. Cuando uno sabe, sabe." } },
         { q: { en: "Have you been married before?", es: "¿Había estado casado antes?" }, a: { en: "Never. Clara was the first woman I ever asked.", es: "Nunca. Clara fue la primera mujer a la que se lo pedí." } }
       ] },
-    beth: { ch: 1, img: "beth.jpg", voice: "glassy", name: "Beth Whitlow", age: 33,
+    beth: { ch: 1, img: "beth.jpg", loops: { calm: "beth_calm.mp4", nervous: "beth_nervous.mp4" }, voice: "glassy", name: "Beth Whitlow", age: 33,
       role: { en: "Clara's sister", es: "Hermana de Clara" },
       persona: "Beth Whitlow, 33, primary school receptionist, Clara's younger sister. Raw with grief, sharp, protective. She never trusted Adrian and feels guilty she did not stop the wedding.",
       story: "Clara met Adrian at the library six weeks before the wedding. He was charming but vague about his family and his past. Clara was fit and healthy; she ran a half marathon in September and never had headaches. At 10:24 on Saturday Clara texted you that Adrian was running her a bath and fussing over the temperature. She never called back. Clara's ex-fiancé Daniel Croft took the wedding badly.",
@@ -166,7 +166,7 @@ window.CASES.push({
         { q: { en: "What did you think of Adrian?", es: "¿Qué pensaba de Adrian?" }, a: { en: "Lovely manners. No family at the wedding, no friends, no past you could pin down. Six weeks. I told her to wait. She was so happy.", es: "Muy buenos modales. Ni familia en la boda, ni amigos, ni un pasado concreto. Seis semanas. Le dije que esperara. Estaba tan feliz." } },
         { q: { en: "Was Clara ever ill?", es: "¿Clara estuvo enferma alguna vez?" }, a: { en: "Never. She swam, she ran. I can't remember her taking so much as a paracetamol.", es: "Nunca. Nadaba, corría. No recuerdo que haya tomado ni un paracetamol." } }
       ] },
-    callum: { ch: 1, img: "callum.jpg", voice: "buttery", name: "Daniel Croft", age: 38,
+    callum: { ch: 1, img: "callum.jpg", loops: { calm: "callum_calm.mp4", nervous: "callum_nervous.mp4" }, voice: "buttery", name: "Daniel Croft", age: 38,
       role: { en: "Clara's ex-fiancé, firefighter", es: "Ex prometido de Clara, bombero" },
       persona: "Daniel Croft, 38, firefighter. Blunt, proud, still hurt. You and Clara were engaged until a year ago; she ended it. You are innocent and furious that anyone thinks otherwise, but you are ashamed of the text you sent the night before her wedding.",
       story: "The night before the wedding you sent Clara a drunk message: 'You've known him six weeks. You'll regret this.' She asked you to stop and you did. On Saturday 8 November you were on duty with Red Watch from 08:00 and at 10:12 your engine went out to a car fire on the Harrow Bypass; you were on scene from 10:31 until about 11:10. The watch log and the engine GPS show it.",
@@ -182,7 +182,7 @@ window.CASES.push({
         { q: { en: "Why did you message Clara before her wedding?", es: "¿Por qué le escribió a Clara antes de su boda?" }, a: { en: "Because six weeks isn't long enough to know anyone. I said it badly. I'd say it again.", es: "Porque seis semanas no alcanzan para conocer a nadie. Lo dije mal. Lo volvería a decir." } },
         { q: { en: "Did you ever meet Adrian?", es: "¿Conoció a Adrian alguna vez?" }, a: { en: "Once, outside the library. Firm handshake, big smile, eyes that never stopped working out what you're worth.", es: "Una vez, afuera de la biblioteca. Apretón firme, gran sonrisa y unos ojos que no dejaban de calcular cuánto valías." } }
       ] },
-    gordon: { ch: 2, img: "gordon.jpg", voice: "rounded", name: "Gordon Ames", age: 66,
+    gordon: { ch: 2, img: "gordon.jpg", loops: { calm: "gordon_calm.mp4", nervous: "gordon_nervous.mp4" }, voice: "rounded", name: "Gordon Ames", age: 66,
       role: { en: "Father of Rachel Ames, Bramford", es: "Padre de Rachel Ames, Bramford" },
       persona: "Gordon Ames, 66, retired railway signalman from Bramford. Quiet, precise, worn down by two years of not being believed. He speaks slowly and does not exaggerate.",
       story: "Your daughter Rachel, 31, married Neil Barrow after a short courtship. Within days he had her make a will in his favour and took her to a doctor about 'fits' she never had. Twenty-three days after the wedding he said he came back from the chemist and found her drowned in the bath of their rented flat. The inquest said accident. Barrow left the week after the funeral. This week you read a newspaper report about Clara Shaw in Halford and recognised every detail. Barrow had a thin scar through his left eyebrow; he wore a beard then.",
@@ -193,7 +193,7 @@ window.CASES.push({
         { q: { en: "Tell me about Neil Barrow.", es: "Hábleme de Neil Barrow." }, a: { en: "Charming. Said he dealt in antiques. Never met his family. Beard, glasses, a little scar through his left eyebrow. He cried at the funeral. Then he was gone.", es: "Encantador. Decía que era anticuario. Nunca conocí a su familia. Barba, lentes, una pequeña cicatriz en la ceja izquierda. Lloró en el funeral. Después desapareció." } },
         { q: { en: "Did Rachel have fits?", es: "¿Rachel tenía convulsiones?" }, a: { en: "Never in her life. He told the doctor she did. The doctor wrote it down, and the coroner believed the doctor.", es: "Nunca en su vida. Él le dijo al médico que sí. El médico lo anotó, y el forense le creyó al médico." } }
       ] },
-    halloran: { ch: 3, img: "halloran.jpg", loops: { calm: "halloran_calm.mp4" }, voice: "airy", name: "Dr. Ruth Halloran", age: 52,
+    halloran: { ch: 3, img: "halloran.jpg", loops: { calm: "halloran_calm.mp4", nervous: "halloran_nervous.mp4" }, voice: "airy", name: "Dr. Ruth Halloran", age: 52,
       role: { en: "Forensic pathologist", es: "Patóloga forense" },
       persona: "Dr. Ruth Halloran, 52, forensic pathologist. Calm, exact, dry, explains things simply and refuses to go beyond her evidence.",
       story: "Clara Shaw drowned. She was healthy: no sign of epilepsy, heart trouble or anything that would make her faint, no drugs or alcohol, no defensive injuries, only two small fresh bruises on the outer ankles. The bath is 1.52 m long and she was 1.70 m. A person who faints in a short bath slumps with the head up against the sloping end. You tested it with a trained swimmer and paramedics present: pushing on the shoulders failed completely, but lifting the feet suddenly drew the head under, water rushed into the nose and throat and she lost consciousness within seconds. It needs a second person. You cannot say who that person was.",
