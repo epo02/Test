@@ -135,7 +135,7 @@
   var DIFF = { rookie: { hints: Infinity, depth: 3, mult: 1, shut: false }, detective: { hints: 3, depth: 2, mult: 1.5, shut: false },
     veteran: { hints: 1, depth: 1, mult: 2.5, shut: true }, cold: { hints: 0, depth: 0, mult: 4, shut: true } };
   function cleanName(v) { return String(v || "").replace(/[^\p{L}\p{N} .'-]/gu, "").trim().slice(0, 24); }
-  function toast(msg) { var old = document.querySelector(".toast"); if (old) old.remove(); var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+  function toast(msg, ms) { var old = document.querySelector(".toast"); if (old) old.remove(); var d = document.createElement("div"); d.className = "toast"; d.setAttribute("role", "status"); d.textContent = msg; document.body.appendChild(d); setTimeout(function () { d.remove(); }, ms || 2600); }
   function kindTag(e) { return { doc: t("doc"), audio: t("aud"), video: t("vid"), device: t("dev"), statement: t("stm"), clip: t("clp") }[e.kind] || ""; }
 
   function addEv(id, quiet) {
@@ -247,38 +247,72 @@
   }
   /* Speak a live reply in the character's own voice. First choice: the same ElevenLabs voice as the recorded lines,
      through the viewer's ElevenLabs connector. Otherwise a Claude voice or a system voice that matches the gender. */
-  var EL = { ok: true, server: "ElevenLabs" }, sayToken = 0;
+  var EL = { ok: true, server: "ElevenLabs", fails: 0, told: false }, sayToken = 0;
+  /* Errors that will not fix themselves this visit: stop asking ElevenLabs and tell the detective once. */
+  var EL_STOP = { not_granted: 1, consent_required: 1, approval_required: 1, not_in_manifest: 1, server_not_connected: 1, blocked_by_policy: 1, capability_disabled: 1, capability_removed: 1 };
+  function elFailed(e) {
+    var code = e && e.code;
+    if (EL_STOP[code] || ++EL.fails >= 3) EL.ok = false;
+    if (!EL.told && (EL_STOP[code] || !EL.ok)) {
+      EL.told = true;
+      var es = S.lang === "es";
+      toast(code === "server_not_connected"
+        ? (es ? "Para escuchar la voz real de cada personaje, conecta ElevenLabs en los conectores de Claude." : "To hear each character's real voice, connect ElevenLabs in your Claude connectors.")
+        : (EL_STOP[code]
+          ? (es ? "Permite ElevenLabs para este juego (menú Permisos) y las respuestas tendrán la voz del personaje." : "Allow ElevenLabs for this game (Permissions menu) so replies use the character's own voice.")
+          : (es ? "La voz del personaje no está disponible ahora; se usa una voz de respaldo." : "The character's voice is unavailable right now, so a backup voice is speaking.")), 7000);
+    }
+  }
+  /* Play a remote mp3; if the page cannot play the link directly, load it as data first. */
+  function playUrl(url) {
+    return new Promise(function (ok, no) {
+      var a = new Audio(url), tried = false;
+      var viaBlob = function () {
+        if (tried) return no(new Error("play")); tried = true;
+        fetch(url).then(function (r) { if (!r.ok) throw new Error("fetch"); return r.blob(); }).then(function (b) {
+          a = new Audio(URL.createObjectURL(b)); a.onerror = function () { no(new Error("play")); };
+          a.play().then(function () { ok(a); }, no);
+        }).catch(no);
+      };
+      a.onerror = viaBlob;
+      a.play().then(function () { ok(a); }, function (e) { if (e && e.name === "NotAllowedError") no(e); else viaBlob(); });
+    });
+  }
   function say(k, text) {
     var p = C.people[k], my = ++sayToken;
     if (!S.speak) { vstate("idle"); return; }
+    var backup = function () { if (my === sayToken && cur === k) speak(text, p.voice, moodRate(k), p.gender); };
     if (cap.mcp && EL.ok && p.voiceId && text) {
       vstate("thinking");
       return liveVoice(p, text, mood(k)).then(function (url) {
         if (my !== sayToken || cur !== k) return;
-        stopSpeak(); lineAudio = new Audio(url);
-        var done = function () { if (cur && vnow === "speaking") vstate("idle"); };
-        lineAudio.onended = done; lineAudio.onerror = function () { EL.ok = false; speak(text, p.voice, moodRate(k), p.gender); };
-        vstate("speaking"); return lineAudio.play().catch(function () { speak(text, p.voice, moodRate(k), p.gender); });
-      }).catch(function () { EL.ok = false; if (my === sayToken && cur === k) speak(text, p.voice, moodRate(k), p.gender); });
+        stopSpeak(); my = sayToken;
+        return playUrl(url).then(function (a) {
+          if (my !== sayToken || cur !== k) { a.pause(); return; }
+          EL.fails = 0; lineAudio = a; vstate("speaking");
+          a.onended = function () { if (cur && vnow === "speaking") vstate("idle"); };
+        }, function (e) { if (!(e && e.name === "NotAllowedError")) elFailed(e); backup(); });
+      }).catch(function (e) { elFailed(e); backup(); });
     }
     speak(text, p.voice, moodRate(k), p.gender);
   }
+  function plOf(r) { var pl = r && (r.payload !== undefined ? r.payload : r.structuredContent); if (typeof pl === "string") { try { pl = JSON.parse(pl); } catch (e) { pl = null; } } return pl; }
   function liveVoice(p, text, m) {
     var tag = m === "angry" ? "angry" : m === "nervous" ? "nervous" : p.tone || "calm";
     return cap.mcp.callTool(EL.server, "creative_generate_speech", { prompt: "[" + tag + "] " + String(text).slice(0, 600), model_id: "eleven_v4", voice_id: p.voiceId, generations_count: 1 }, { cache: false })
       .then(function (r) {
-        var pl = r && r.payload; if (!pl || !pl.flow_id || !pl.session_ids) throw new Error("no session");
+        var pl = plOf(r); if (!pl || !pl.flow_id || !pl.session_ids) throw new Error("no session");
         var t0 = Date.now();
         return new Promise(function (ok, no) {
           (function poll() {
-            if (Date.now() - t0 > 45000) return no(new Error("timeout"));
+            if (Date.now() - t0 > 60000) return no(new Error("timeout"));
             cap.mcp.callTool(EL.server, "creative_get_flow_run_status", { flow_id: pl.flow_id, session_ids: pl.session_ids }, { cache: false }).then(function (s) {
-              var d = s && s.payload, g = d && d.generations && d.generations[0];
+              var d = plOf(s), g = d && d.generations && d.generations[0];
               if (d && d.has_failures) return no(new Error("failed"));
               var url = g && (g.content_url || g.download_url) || (d && d.generation_links && d.generation_links[0] && d.generation_links[0].download_url);
               if (d && d.all_completed && url && /^https:\/\//.test(url)) return ok(url);
-              setTimeout(poll, 1200);
-            }, no);
+              setTimeout(poll, 1000);
+            }, function (e) { if (e && e.retryable && Date.now() - t0 < 50000) setTimeout(poll, 1500); else no(e); });
           })();
         });
       });
