@@ -20,7 +20,7 @@
       caseFile: "Case file 001", open: "Open case", resume: "Resume case", advisory: "Content advisory", difficulty: "Difficulty",
       d_rookie: "Rookie", d_detective: "Detective", d_veteran: "Veteran", d_cold: "Cold Blooded",
       dd_rookie: "Unlimited hints, full guidance.", dd_detective: "3 hints per chapter.", dd_veteran: "1 vague hint per chapter. Suspects can stop talking.", dd_cold: "No hints. A wrong accusation closes the case.",
-      begin: "Begin investigation", replayIntro: "Replay intro", cleared: "cleared", lookHint: "Drag to look · pinch to zoom", logged: "Logged", briefing: "Briefing", play: "Play", scene: "Scene", evidence: "Evidence", people: "People", board: "Board", mentor: "Partner",
+      begin: "Begin investigation", replayIntro: "Replay intro", cleared: "cleared", lookHint: "Drag to look · pinch to zoom", seeEv: "See evidence", logged: "Logged", briefing: "Briefing", play: "Play", scene: "Scene", evidence: "Evidence", people: "People", board: "Board", mentor: "Partner",
       chapter: "Chapter", search: "Places to search", locked: "Locked", found: "Logged", nothing: "Nothing useful here.", newEv: "New evidence",
       closer: "Look closer", lab: "Send to lab", labWait: "Lab working", labDone: "Lab result", present: "Present evidence", send: "Send",
       ask: "Ask a question, or type anything", talk: "Interview", composure: "Composure", speakOn: "Voice on", speakOff: "Voice off",
@@ -52,7 +52,7 @@
       caseFile: "Expediente 001", open: "Abrir caso", resume: "Continuar caso", advisory: "Aviso de contenido", difficulty: "Dificultad",
       d_rookie: "Novato", d_detective: "Detective", d_veteran: "Veterano", d_cold: "Sangre Fría",
       dd_rookie: "Pistas ilimitadas, guía completa.", dd_detective: "3 pistas por capítulo.", dd_veteran: "1 pista vaga por capítulo. Los sospechosos pueden dejar de hablar.", dd_cold: "Sin pistas. Una acusación errónea cierra el caso.",
-      begin: "Iniciar investigación", replayIntro: "Ver intro otra vez", cleared: "completados", lookHint: "Arrastre para mirar · pellizque para zoom", logged: "Registrado", briefing: "Informe", play: "Reproducir", scene: "Escena", evidence: "Evidencia", people: "Personas", board: "Tablero", mentor: "Compañero",
+      begin: "Iniciar investigación", replayIntro: "Ver intro otra vez", cleared: "completados", lookHint: "Arrastre para mirar · pellizque para zoom", seeEv: "Ver evidencia", logged: "Registrado", briefing: "Informe", play: "Reproducir", scene: "Escena", evidence: "Evidencia", people: "Personas", board: "Tablero", mentor: "Compañero",
       chapter: "Capítulo", search: "Lugares por registrar", locked: "Bloqueado", found: "Registrado", nothing: "Nada útil aquí.", newEv: "Nueva evidencia",
       closer: "Mirar de cerca", lab: "Enviar al laboratorio", labWait: "Laboratorio trabajando", labDone: "Resultado del laboratorio", present: "Presentar evidencia", send: "Enviar",
       ask: "Haz una pregunta o escribe lo que quieras", talk: "Entrevistar", composure: "Compostura", speakOn: "Voz activada", speakOff: "Voz apagada",
@@ -397,7 +397,7 @@
       var m = spotMark(loc, i, "rotateY(" + (-sp[0]) + "deg) rotateX(" + (-sp[1]) + "deg) translateZ(" + (-S2 / 2 + 40) + "px) scale(1.15) translate(-50%,-50%)"); if (m.got) done++; h += m.html.replace('<button class="spot', '<button data-yp="' + sp[0] + "," + sp[1] + '" class="spot');
     });
     var chips = R.length > 1 ? '<div class="rooms">' + R.map(function (r, j) { var n = 0, g = 0; r.acts.forEach(function (i) { n++; var a = loc.actions[i]; if ((a.gives || []).length ? a.gives.every(has) : S.seen["act_" + loc.id + i]) g++; }); return '<button class="chip' + (j === ri ? " on" : "") + '" data-act="room" data-id="' + loc.id + ":" + j + '">' + esc(L(r.name)) + (g === n ? " &#10003;" : "") + "</button>"; }).join("") + "</div>" : "";
-    return chips + '<div class="pano" data-mode="cube" data-key="' + loc.id + ":" + room.id + '"><div class="world">' + h + '</div><div class="pano-ui"><span class="mono">' + esc(L(room.name)) + " · " + esc(t("lookHint")) + '</span></div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
+    return chips + '<p class="panohint mono">' + esc(L(room.name)) + " · " + esc(t("lookHint")) + '</p><div class="pano" data-mode="cube" data-key="' + loc.id + ":" + room.id + '"><div class="world">' + h + '</div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
   }
   function panoHTML(loc) {
     var A = PANO.arc * Math.PI / 180, n = PANO.n, th = A / n, r = 900, w = 2 * r * Math.tan(th / 2), W = w * n, H = W * 9 / 16, src = MEDIA + loc.img, h = "";
@@ -412,7 +412,7 @@
       total++; if (got) done++;
       h += '<button class="spot' + (got ? " got" : need ? "" : " lock") + '" data-act="spot" data-id="' + loc.id + ":" + i + '"' + (got || !need ? " disabled" : "") + ' style="transform:rotateY(' + ang.toFixed(5) + "rad) translateZ(" + (-r + 40) + "px) translateY(" + y.toFixed(1) + 'px) scale(1.4) translate(-50%,-50%)"><span class="tent">' + (got ? "&#10003;" : i + 1) + '</span><span class="lbl">' + esc(L(a.label)) + "</span></button>";
     });
-    return '<div class="pano" data-r="' + r + '" data-h="' + H.toFixed(1) + '"><div class="world">' + h + '</div><div class="pano-ui"><span class="mono">' + esc(t("lookHint")) + '</span></div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
+    return '<p class="panohint mono">' + esc(t("lookHint")) + '</p><div class="pano" data-r="' + r + '" data-h="' + H.toFixed(1) + '"><div class="world">' + h + '</div><div class="pano-zoom"><button class="chip" data-zoom="1.25" aria-label="Zoom in">+</button><button class="chip" data-zoom="0.8" aria-label="Zoom out">&minus;</button><button class="chip" data-zoom="0" aria-label="Reset view">&#8634;</button></div></div>';
   }
   /* WebGL cube renderer: per-pixel ray lookup, so no CSS 3D clipping gaps on phones. v.pitch > 0 looks down. */
   function glCube(el, world) {
@@ -513,7 +513,10 @@
     else loc.actions.forEach(function (a, i) {
       var done = (a.gives || []).length ? a.gives.every(has) : !!S.seen["act_" + id + i];
       var need = (a.needs || []).every(has);
-      h += '<button class="item" data-act="search" data-id="' + id + ":" + i + '"' + (done || !need ? " disabled" : "") + '><span class="grow"><b>' + esc(L(a.label)) + "</b>" + (a.note && S.seen["act_" + id + i] ? '<br><span class="mute">' + esc(L(a.note)) + "</span>" : "") + "</span>" + (done ? '<span class="tag ok">' + esc(t("found")) + "</span>" : "") + "</button>";
+      var txt = '<span class="grow"><b>' + esc(L(a.label)) + "</b>" + (a.note && S.seen["act_" + id + i] ? '<br><span class="mute">' + esc(L(a.note)) + "</span>" : "") + "</span>";
+      var g = (a.gives || []).filter(has);
+      if (done) h += '<div class="item done">' + txt + '<span class="col endc"><span class="tag ok">' + esc(t("found")) + "</span>" + g.map(function (e) { return '<button class="btn small ghost seeev" data-act="seeEv" data-id="' + esc(e) + '"' + (g.length > 1 ? ' title="' + esc(L(ev(e).name)) + '"' : "") + ">" + esc(g.length > 1 ? L(ev(e).name) : t("seeEv")) + " &rsaquo;</button>"; }).join("") + "</span></div>";
+      else h += '<button class="item" data-act="search" data-id="' + id + ":" + i + '"' + (!need ? " disabled" : "") + ">" + txt + "</button>";
     });
     modal(L(loc.name), h, "loc:" + id);
     if (R || (loc.img && !loc.hideImg && !flat)) initPano(loc);
@@ -886,7 +889,10 @@
     modalKey = key || null;
     $layer.innerHTML = '<div class="modal"><div class="inner"><div class="top wrap"><div class="spread"><h2 class="grow">' + esc(title) + '</h2><button class="icon" data-act="closeModal" aria-label="' + esc(t("close")) + '">X</button></div></div><div class="screen wrap" style="padding-bottom:32px">' + body + "</div></div></div>";
   }
+  var backLoc = null;
   function closeModal(keepUnder) {
+    if (backLoc && modalKey && modalKey.indexOf("ev:") === 0) { var bl = backLoc; backLoc = null; locModal(bl); return; }
+    backLoc = null;
     if (under != null) { $layer.innerHTML = under; under = null; if (cur) { drawChat(); var q = document.getElementById("q"); if (q) q.addEventListener("keydown", function (e) { if (e.key === "Enter") sendQ(); }); } return; }
     $layer.innerHTML = ""; modalKey = null; cur = null; phoneApp = ""; pin = ""; render();
   }
@@ -910,6 +916,7 @@
       save(); locModal(p[0]);
     },
     spot: function (id) { ACT.search(id); },
+    seeEv: function (id) { backLoc = modalKey && modalKey.indexOf("loc:") === 0 ? modalKey.slice(4) : null; evModal(id); },
     room: function (id) { var p = id.split(":"); PANO.room[p[0]] = +p[1]; locModal(p[0]); },
     replayIntro: function () { modal(t("briefing"), '<div class="media"><video controls autoplay playsinline preload="auto" src="' + MEDIA + esc(C.intro) + '" data-miss="1"></video></div><p>' + esc(L(C.briefing)) + '</p><button class="btn" data-act="closeModal">' + esc(t("close")) + '</button>', "intro"); },
     ev: evModal, closer: function (id) { S.closer[id] = true; save(); evModal(id); },
